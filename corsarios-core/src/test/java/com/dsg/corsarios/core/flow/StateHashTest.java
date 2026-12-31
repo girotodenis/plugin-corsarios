@@ -42,13 +42,13 @@ class StateHashTest {
     @Test
     void jsonCanonicoEHashGoldenDoEstadoInicial() {
         MatchState initial = MatchState.initial(42L, "layout_01");
-        String expectedJson = "{\"activePlayer\":-1,\"activeShipId\":null,\"board\":null,\"eventSeq\":0,"
+        String expectedJson = "{\"activePlayer\":-1,\"activeShipId\":null,\"arena\":null,\"board\":null,\"eventSeq\":0,"
                 + "\"fleets\":[[],[]],\"initiativePlayer\":-1,\"mapId\":\"layout_01\",\"phase\":\"FLEET_BUILD\","
                 + "\"rngCounters\":{\"counters\":{}},\"round\":0,\"schemaVersion\":\"1.0\",\"seed\":42,"
                 + "\"ships\":[],\"stats\":{\"engagements\":0,\"missionsCollected\":0,\"missionsSpawned\":0,"
                 + "\"moves\":0}}";
         assertEquals(expectedJson, StateHash.canonicalJson(initial));
-        assertEquals("fd938c79bdaa4c83fe20c10dd1f8c74ae5df892fadf826fc58c94084f998297f", StateHash.of(initial));
+        assertEquals("09afe147148d82a9c8279f5b0537070acc5ede5a096e8ae50d11d6dbff91a19a", StateHash.of(initial));
         assertEquals(64, StateHash.of(initial).length());
     }
 
@@ -62,7 +62,7 @@ class StateHashTest {
         assertEquals(2, state.board().missions().size());
         assertEquals(7L, state.eventSeq());
         assertEquals(2, state.stats().missionsSpawned());
-        assertEquals("5c2dae3b70b9dca7217ead31d6d3a68e2aa46069397e6d3a9b802826e5db66ae", StateHash.of(state));
+        assertEquals("f76cfbebc066b7ae1de3d13b73a58b46b458300d59e49b01826c4c09ada9fb16", StateHash.of(state));
         // O JSON canonico cobre frotas, navios, tabuleiro, missoes, estatisticas e RNG.
         String json = StateHash.canonicalJson(state);
         assertTrue(json.contains("\"fleets\":"), json);
@@ -196,9 +196,9 @@ class StateHashTest {
         assertThrows(IllegalArgumentException.class, () -> MatchStateCodec.fromJson(""));
         assertThrows(IllegalArgumentException.class, () -> new MatchState("1.0", 1L, "layout_01",
                 MatchPhase.FLEET_BUILD, -1, -1, -1, null, 0L, RngCounters.empty(),
-                List.of(List.of(), List.of()), List.of(), null, MatchStats.empty()));
+                List.of(List.of(), List.of()), List.of(), null, MatchStats.empty(), null));
         assertThrows(IllegalArgumentException.class, () -> new MatchState("1.0", 1L, "layout_01",
                 MatchPhase.FLEET_BUILD, 0, -1, -1, null, 0L, RngCounters.empty(),
-                List.of(List.of()), List.of(), null, MatchStats.empty()));
+                List.of(List.of()), List.of(), null, MatchStats.empty(), null));
     }
 }

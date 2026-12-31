@@ -116,10 +116,51 @@ verificada por `DamageVectorsFixtureTest`.
   `previewMatchesDeclaration`) e cenários JSON em `fixtures/scenarios/`: `board_basic`, `missions_powder`,
   `engagement_basic`, `engagement_preview_matches`, `engagement_contact_mission`.
 
+## F1-S4 — Núcleo da arena (working tree, sem commit até validação do Arquiteto)
+
+- `DECLARE_ENGAGEMENT` agora transita de verdade `BOARD_TURN → ARENA_DEPLOY`: coleta a missão do
+  setor de contato antes da declaração (`MissionCollected` → `EngagementDeclared` → `ArenaStarted` →
+  `ArenaRosterBuilt` → `ActivationEnded`), herda o blueprint 12×12 do `sectorBlueprint` do contato,
+  monta o roster dos participantes (ambos os lados a ≤2 setores) e a ordem de implantação
+  (defensor primeiro, alternando com o atacante). O atacante (quem declarou) age primeiro.
+- Modelo: `ArenaState` (grade 12×12, `blueprintId`, `sourceSector`, atacante/defensor, borda do
+  defensor, ordem/índice de implantação, roster `ArenaShipState`, jogador ativo, rodada e turnos),
+  `ArenaShipState` (posição/proa na arena, PA restante/máximo, bônus de PA e Sobrecarga como campos
+  prontos para F2 — 0 na F1, giro grátis, armas disparadas no turno, Evasão, Brace, flag de ativação)
+  e `ArenaEdge` (N/E/S/W). `MatchState.arena` entra no codec/`StateHash` (null explícito fora da arena).
+- Comandos novos: `PlaceShip{shipId, edge, cell, proa}`, `RotateShip{shipId, delta90}`,
+  `FireWeapon{shipId, weaponSlot, targetCell}`, `UseSkill{shipId, skillSlot}`. `MOVE_SHIP`,
+  `END_ACTIVATION` e `END_TURN` passam a atuar também em `ARENA_TURNS` conforme a fase.
+- Implantação (D11): defensor escolhe a borda no primeiro `PLACE_SHIP`; atacante usa a oposta; cada
+  navio em uma das `arena.deployRows` (3) fileiras da sua borda, célula livre e navegável; proa em 8
+  direções; ordem defensor→atacante alternada; ao completar: `DeployPhaseChanged` +
+  `TurnStarted` (atacante age primeiro) → `ARENA_TURNS`.
+- Ativação/turnos: a ativação começa implicitamente no primeiro comando do navio no turno (não há
+  comando `ACTIVATE_SHIP` no contrato §1.6); `PA_turno = PA_Base + apBonus`, `PA_movimento_máx =
+  min(PA_Base, max(0, Velame − Sobrecarga))`; `MOVE_SHIP` em grade (8 vizinhos, 1 PA por passo, ilha
+  bloqueia, não entra em célula ocupada por outro navio, vários `MOVE_SHIP` por ativação dentro do
+  teto); `ROTATE_SHIP` ±90° (±1 apenas), 90° grátis por ativação + 1 PA por 90° extra.
+- Armas F1 (`WeaponRules`): `canhao_leve` (direto, LoS por ilha, alcance 5, ângulo D1, alvo inimigo
+  vivo) e `morteiro` (arco, alcance 8, sem LoS, 3×3 recortado, atinge todos os navios vivos na área
+  incluindo aliados e o próprio atirador se estiver nela, ignora ângulo/Armadura). Demais armas da
+  config são rejeitadas com `ARMA_NAO_SUPORTADA` (F2). Dano via `DamageCalculator` (Evasão/Brace do
+  alvo; Pólvora do atirador); todas as cargas de Brace do alvo são consumidas no ataque recebido
+  mesmo com dano 0; `ShipSunk` quando Casco ≤ 0; `ArenaEnded` + `ARENA_HARVEST` quando um lado fica
+  sem navios vivos em arena (retorno/colheita = F1-S5, stub).
+- Skill F1 (`USE_SKILL`): somente `manobra_evasao` (1 PA, +3 Defesa da config, 1 uso/turno, expira no
+  início do próximo turno do dono; `SkillUsed` → `EvasionApplied` → `APSpent`). `Brace`: ao
+  `END_ACTIVATION`, cada PA não gasto vira 1 carga (`BraceGained`); sem teto extra além do próprio PA
+  do turno; expira no início da próxima ativação; `-4` por carga (config) no próximo ataque recebido.
+- Cenários novos em `fixtures/scenarios/`: `arena_duel` (Canhão Leve + ângulo + LoS bloqueada por
+  ilha + rejeição esperada), `arena_mortar_friendly_fire` (3×3 com aliado e recorte de borda),
+  `arena_brace` (acúmulo, consumo total com dano 0 e segundo tiro), `arena_evasion` (Evasão, dano
+  reduzido, expiração e reuso) e `arena_deploy` (2×2, borda/3 fileiras/alternância/proa/atacante age
+  primeiro + rejeições esperadas). Cenários da F1-S3 de engajamento passam a terminar em `ARENA_DEPLOY`.
+
 ## Pendências declaradas
 
 - **Smoke visual no host NexusMod real** (carregar o JAR, abrir `corsarios.tela` e ver a tela vazia)
   não foi executado neste ambiente: o app host não está buildado/instalado aqui. O contrato foi
   verificado por testes e inspeção do JAR.
 - Módulo GDX apenas como esqueleto compilando; execução com display fica para F1-S6/F2.
-- F1-S4 em diante ainda não implementadas — aguardando validação do Arquiteto.
+- F1-S5 em diante (colheita/retorno, VictoryChecker, Resultado) ainda não implementadas — aguardando validação do Arquiteto.

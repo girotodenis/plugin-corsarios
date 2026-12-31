@@ -100,20 +100,14 @@
       "payload": {
         "shipId": "p0_escuna_1"
       }
-    },
-    {
-      "type": "END_TURN",
-      "payload": {
-        "player": 0
-      }
     }
   ],
   "expect": {
-    "finalPhase": "BOARD_TURN",
+    "finalPhase": "ARENA_DEPLOY",
     "round": 2,
     "activePlayer": 1,
     "missionCount": 3,
     "previewMatchesDeclaration": true,
-    "finalHash": "34eaed285b9ebc283a127264ad483f0d92daf51cc624ad69304ecf4dbfb46c76"
+    "finalHash": "f2ea66e4f3e3ecd57a2a3b640f01782a60ef420efc29d2ac68590bdbfcdc16d2"
   }
 }

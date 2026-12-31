@@ -6,6 +6,7 @@ import com.dsg.corsarios.core.command.DeclareEngagement;
 import com.dsg.corsarios.core.command.EndActivation;
 import com.dsg.corsarios.core.command.EndTurn;
 import com.dsg.corsarios.core.command.MoveShip;
+import com.dsg.corsarios.core.command.PlaceShip;
 import com.dsg.corsarios.core.config.GameConfig;
 import com.dsg.corsarios.core.config.TestStates;
 import com.dsg.corsarios.core.event.DomainEvent;
@@ -25,6 +26,7 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -324,7 +326,7 @@ class ActionResolverTest {
     // ------------------------------------------------------------------ DECLARE_ENGAGEMENT / previa
 
     @Test
-    void declaracaoDeEngajamentoRegistraParticipantesBlueprintEEncerraAtivacao() {
+    void declaracaoDeEngajamentoRegistraParticipantesCriaArenaEEncerraAtivacao() {
         // seed 1 (init 0): P0 move (4,8)->(4,4); P1 move (4,0)->(4,3); P0 declara no turno 2.
         MatchState s = TestStates.board1v1(1L);
         s = TestStates.mustResolve(s,
@@ -349,8 +351,9 @@ class ActionResolverTest {
         assertEquals(3L, s.rngCounters().get("mission_spawn"));
 
         Resolution r = TestStates.apply(s, new DeclareEngagement("p0_escuna_1"));
-        assertEquals(List.of(EventType.ActivationStarted, EventType.EngagementDeclared, EventType.ActivationEnded),
-                types(r));
+        // F1-S4: transicao real para ARENA_DEPLOY com ArenaStarted/ArenaRosterBuilt antes do ActivationEnded.
+        assertEquals(List.of(EventType.ActivationStarted, EventType.EngagementDeclared, EventType.ArenaStarted,
+                EventType.ArenaRosterBuilt, EventType.ActivationEnded), types(r));
         DomainEvent declared = r.events().get(1);
         assertEquals("p0_escuna_1", declared.get("shipId"));
         assertEquals(Map.of("x", 4, "y", 4), declared.get("contactSector"));
@@ -364,14 +367,60 @@ class ActionResolverTest {
                 "1", preview.participantsByPlayer().get(1).stream().map(c -> c.shipId()).toList());
         assertEquals(declared.get("participantsByPlayer"), previewIds);
 
+        DomainEvent started = r.events().get(2);
+        assertEquals(0, started.get("attackerPlayer"));
+        assertEquals(1, started.get("defenderPlayer"));
+        assertEquals("bp_lighthouse", started.get("blueprintId"));
+        assertEquals(Map.of("x", 4, "y", 4), started.get("sourceSector"));
+        DomainEvent roster = r.events().get(3);
+        assertEquals(List.of("p0_escuna_1", "p1_escuna_1"), roster.get("roster"));
+        assertEquals(List.of("p1_escuna_1", "p0_escuna_1"), roster.get("deploymentOrder"));
+
         MatchState next = r.state();
-        assertEquals(MatchPhase.BOARD_TURN, next.phase(), "F1-S3 sem arena: permanece em BOARD_TURN");
+        assertEquals(MatchPhase.ARENA_DEPLOY, next.phase());
         assertEquals(null, next.activeShipId());
         assertTrue(next.findShip("p0_escuna_1").orElseThrow().activatedThisTurn());
         assertEquals(1, next.stats().engagements());
         assertEquals(s.rngCounters(), next.rngCounters(), "declaracao nao consome RNG");
-        // Turno pode ser encerrado normalmente depois da declaracao.
-        assertEquals(EventType.TurnStarted, TestStates.apply(next, new EndTurn(0)).events().get(1).type());
+        assertNotNull(next.arena());
+        assertEquals(12, next.arena().size());
+        assertEquals("bp_lighthouse", next.arena().blueprintId());
+        assertEquals(144, next.arena().cells().size());
+        assertEquals(0, next.arena().attackerPlayer());
+        assertEquals(1, next.arena().defenderPlayer());
+        assertEquals(null, next.arena().defenderEdge());
+        assertEquals(List.of("p1_escuna_1", "p0_escuna_1"), next.arena().deploymentOrder());
+        assertEquals(0, next.arena().deploymentIndex());
+        assertEquals(1, next.arena().activePlayer(), "defensor posiciona primeiro");
+        assertEquals(1, next.activePlayer());
+        assertEquals(1, next.arena().round());
+        assertEquals(0, next.arena().turnsTaken());
+        assertEquals(2, next.arena().ships().size());
+        // O tabuleiro permanece com as naves nos setores de origem (retorno e F1-S5).
+        assertEquals(new Sector(4, 4), next.findShip("p0_escuna_1").orElseThrow().boardPos());
+        assertEquals(new Sector(4, 3), next.findShip("p1_escuna_1").orElseThrow().boardPos());
+
+        // Defensor escolhe a borda no primeiro PLACE_SHIP e posiciona primeiro.
+        Resolution placeDef = TestStates.apply(next,
+                new PlaceShip("p1_escuna_1", com.dsg.corsarios.core.model.ArenaEdge.S, new Sector(5, 11),
+                        Direction.N));
+        assertEquals(List.of(EventType.ShipPlaced), types(placeDef));
+        assertEquals(com.dsg.corsarios.core.model.ArenaEdge.S, placeDef.state().arena().defenderEdge());
+        assertEquals(1, placeDef.state().arena().deploymentIndex());
+        assertEquals(0, placeDef.state().arena().activePlayer(), "vez do atacante posicionar");
+        // Atacante na borda oposta (N), alternando.
+        Resolution placeAtt = TestStates.apply(placeDef.state(),
+                new PlaceShip("p0_escuna_1", com.dsg.corsarios.core.model.ArenaEdge.N, new Sector(4, 1),
+                        Direction.S));
+        assertEquals(List.of(EventType.ShipPlaced, EventType.DeployPhaseChanged, EventType.TurnStarted),
+                types(placeAtt));
+        MatchState turns = placeAtt.state();
+        assertEquals(MatchPhase.ARENA_TURNS, turns.phase());
+        assertEquals(0, turns.activePlayer(), "atacante age primeiro");
+        assertEquals(0, turns.arena().activePlayer());
+        assertEquals(1, turns.arena().round());
+        assertEquals(null, turns.activeShipId());
+        assertEquals(2, turns.arena().deploymentIndex());
     }
 
     @Test
@@ -418,9 +467,9 @@ class ActionResolverTest {
         assertFalse(s.findShip("p0_escuna_1").orElseThrow().missionBonuses().contains("polvora"));
 
         Resolution r = TestStates.apply(s, new DeclareEngagement("p0_escuna_1"));
-        // Ordem deterministica: coleta ANTES da declaracao; declaracao; fim da ativacao.
-        assertEquals(List.of(EventType.MissionCollected, EventType.EngagementDeclared, EventType.ActivationEnded),
-                types(r));
+        // Ordem deterministica: coleta ANTES da declaracao; declaracao; arena (F1-S4); fim da ativacao.
+        assertEquals(List.of(EventType.MissionCollected, EventType.EngagementDeclared, EventType.ArenaStarted,
+                EventType.ArenaRosterBuilt, EventType.ActivationEnded), types(r));
         DomainEvent collected = r.events().get(0);
         assertEquals("p0_escuna_1", collected.get("shipId"));
         assertEquals("m1", collected.get("missionId"));
@@ -443,12 +492,26 @@ class ActionResolverTest {
         assertEquals(null, next.activeShipId());
         assertEquals(1, next.stats().missionsCollected());
         assertEquals(1, next.stats().engagements());
+        assertEquals(MatchPhase.ARENA_DEPLOY, next.phase());
+        assertNotNull(next.arena());
+        assertEquals("bp_08", next.arena().blueprintId());
+        assertEquals(7, next.arena().sourceSector().x());
+        assertEquals(4, next.arena().sourceSector().y());
         assertEquals(spawnCounters, next.rngCounters().get("mission_spawn"), "coleta/declaracao nao consomem RNG");
         assertEquals(s.rngCounters(), next.rngCounters());
-        // Turno do oponente: P1 encerra ativacao no proprio setor e nao ha missao para coletar.
-        MatchState p1Turn = TestStates.mustResolve(next, new EndTurn(0));
-        Resolution p1End = TestStates.apply(p1Turn, new EndActivation("p1_escuna_1"));
-        assertEquals(List.of(EventType.ActivationStarted, EventType.ActivationEnded), types(p1End));
+
+        // Implanta (P1 defensor borda S; P0 atacante borda N) e, no turno de P1, a nave de P1 encerra
+        // ativacao sem coletar nada: a missao ja saiu do tabuleiro e o bonus de P1 fica vazio.
+        MatchState turns = TestStates.mustResolve(next,
+                new PlaceShip("p1_escuna_1", com.dsg.corsarios.core.model.ArenaEdge.S, new Sector(5, 11),
+                        Direction.N),
+                new PlaceShip("p0_escuna_1", com.dsg.corsarios.core.model.ArenaEdge.N, new Sector(4, 1),
+                        Direction.S),
+                new EndTurn(0));
+        assertEquals(1, turns.activePlayer(), "turno de P1 na arena");
+        Resolution p1End = TestStates.apply(turns, new EndActivation("p1_escuna_1"));
+        assertEquals(List.of(EventType.ActivationStarted, EventType.BraceGained, EventType.ActivationEnded),
+                types(p1End));
         assertTrue(p1End.state().findShip("p1_escuna_1").orElseThrow().missionBonuses().isEmpty());
         assertEquals(1, p1End.state().stats().missionsCollected());
 
@@ -466,7 +529,12 @@ class ActionResolverTest {
                     new EndTurn(1),
                     new MoveShip("p0_escuna_1", List.of(new Sector(7, 4))),
                     new DeclareEngagement("p0_escuna_1"),
-                    new EndTurn(0));
+                    new PlaceShip("p1_escuna_1", com.dsg.corsarios.core.model.ArenaEdge.S, new Sector(5, 11),
+                            Direction.N),
+                    new PlaceShip("p0_escuna_1", com.dsg.corsarios.core.model.ArenaEdge.N, new Sector(4, 1),
+                            Direction.S),
+                    new EndTurn(0),
+                    new EndActivation("p1_escuna_1"));
             hashes.add(StateHash.of(x));
         }
         assertEquals(hashes.get(0), hashes.get(1));

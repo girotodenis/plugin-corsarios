@@ -1,8 +1,12 @@
 package com.dsg.corsarios.core.flow;
 
+import com.dsg.corsarios.core.model.ArenaEdge;
+import com.dsg.corsarios.core.model.Direction;
 import com.dsg.corsarios.core.model.MissionState;
 import com.dsg.corsarios.core.model.Sector;
 import com.dsg.corsarios.core.model.ShipState;
+import com.dsg.corsarios.core.rules.DamageCalculator;
+import com.dsg.corsarios.core.rules.WeaponRules;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -29,6 +33,8 @@ final class FlowPayloads {
     static Map<String, Object> sector(Sector s) {
         return of("x", s.x(), "y", s.y());
     }
+
+    // ------------------------------------------------------------------ F1-S3 tabuleiro
 
     static Map<String, Object> fleetValidated(int player, int totalCost, List<String> shipIds) {
         return of("player", player, "totalCost", totalCost, "shipIds", List.copyOf(shipIds));
@@ -91,5 +97,75 @@ final class FlowPayloads {
 
     /** Par participante usado apenas para montar o payload de EngagementDeclared. */
     record EngagementParticipant(String shipId, int owner, int distance) {
+    }
+
+    // ------------------------------------------------------------------ F1-S4 arena
+
+    static Map<String, Object> arenaStarted(int attackerPlayer, int defenderPlayer, Sector sourceSector,
+                                            String blueprintId) {
+        return of("attackerPlayer", attackerPlayer, "defenderPlayer", defenderPlayer,
+                "sourceSector", sector(sourceSector), "blueprintId", blueprintId);
+    }
+
+    static Map<String, Object> arenaRosterBuilt(int attackerPlayer, int defenderPlayer, String blueprintId,
+                                                List<String> roster, List<String> deploymentOrder) {
+        return of("attackerPlayer", attackerPlayer, "defenderPlayer", defenderPlayer, "blueprintId", blueprintId,
+                "roster", List.copyOf(roster), "deploymentOrder", List.copyOf(deploymentOrder));
+    }
+
+    static Map<String, Object> shipPlacedArena(String shipId, int owner, ArenaEdge edge, Sector cell,
+                                               Direction bow) {
+        return of("shipId", shipId, "owner", owner, "edge", edge.name(), "sector", sector(cell),
+                "bow", bow.name());
+    }
+
+    static Map<String, Object> deployPhaseChanged(String from, String to) {
+        return of("from", from, "to", to);
+    }
+
+    static Map<String, Object> shipRotated(String shipId, int owner, Direction fromBow, Direction toBow,
+                                           int delta90, int paCost) {
+        return of("shipId", shipId, "owner", owner, "fromBow", fromBow.name(), "toBow", toBow.name(),
+                "delta90", delta90, "paCost", paCost);
+    }
+
+    static Map<String, Object> weaponFired(String shipId, int owner, int weaponSlot, String weaponId,
+                                           Sector targetCell, int paCost) {
+        return of("shipId", shipId, "owner", owner, "weaponSlot", weaponSlot, "weaponId", weaponId,
+                "targetCell", sector(targetCell), "paCost", paCost);
+    }
+
+    static Map<String, Object> apSpent(String shipId, int amount, int apRemaining) {
+        return of("shipId", shipId, "amount", amount, "apRemaining", apRemaining);
+    }
+
+    static Map<String, Object> skillUsed(String shipId, int owner, int skillSlot, String skillId) {
+        return of("shipId", shipId, "owner", owner, "skillSlot", skillSlot, "skillId", skillId);
+    }
+
+    static Map<String, Object> evasionApplied(String shipId, int defense, String until) {
+        return of("shipId", shipId, "defense", defense, "until", until);
+    }
+
+    static Map<String, Object> braceGained(String shipId, int owner, int charges) {
+        return of("shipId", shipId, "owner", owner, "charges", charges);
+    }
+
+    static Map<String, Object> damageApplied(WeaponRules.Hit hit, String sourceShipId) {
+        return of("targetId", hit.targetShipId(), "amount", hit.finalDamage(),
+                "breakdown", breakdown(hit.breakdown()), "hpBefore", hit.hpBefore(), "hpAfter", hit.hpAfter(),
+                "sourceId", sourceShipId, "isFire", false, "cell", sector(hit.cell()));
+    }
+
+    static Map<String, Object> shipSunk(String shipId, int owner, Sector cell) {
+        return of("shipId", shipId, "owner", owner, "cell", sector(cell));
+    }
+
+    private static Map<String, Object> breakdown(DamageCalculator.Breakdown b) {
+        return of("baseDamage", b.baseDamage(), "angle", b.angle().name(), "angleFactor", b.angleFactor(),
+                "powder", b.powder(), "powderFactor", b.powderFactor(), "evasion", b.evasion(),
+                "defense", b.defense(), "braceCharges", b.braceCharges(),
+                "bracePerCharge", b.bracePerCharge(), "braceReduction", b.braceReduction(),
+                "flooredBase", b.flooredBase(), "finalDamage", b.finalDamage());
     }
 }

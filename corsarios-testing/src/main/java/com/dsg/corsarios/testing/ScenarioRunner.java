@@ -6,7 +6,11 @@ import com.dsg.corsarios.core.command.ConfirmResult;
 import com.dsg.corsarios.core.command.DeclareEngagement;
 import com.dsg.corsarios.core.command.EndActivation;
 import com.dsg.corsarios.core.command.EndTurn;
+import com.dsg.corsarios.core.command.FireWeapon;
 import com.dsg.corsarios.core.command.MoveShip;
+import com.dsg.corsarios.core.command.PlaceShip;
+import com.dsg.corsarios.core.command.RotateShip;
+import com.dsg.corsarios.core.command.UseSkill;
 import com.dsg.corsarios.core.config.ConfigLoader;
 import com.dsg.corsarios.core.config.GameConfig;
 import com.dsg.corsarios.core.config.MapLayout;
@@ -15,6 +19,8 @@ import com.dsg.corsarios.core.event.EventType;
 import com.dsg.corsarios.core.flow.ActionResolver;
 import com.dsg.corsarios.core.flow.Resolution;
 import com.dsg.corsarios.core.flow.StateHash;
+import com.dsg.corsarios.core.model.ArenaEdge;
+import com.dsg.corsarios.core.model.Direction;
 import com.dsg.corsarios.core.model.MatchState;
 import com.dsg.corsarios.core.model.Sector;
 import com.dsg.corsarios.core.model.ShipState;
@@ -64,7 +70,12 @@ public final class ScenarioRunner {
             SCENARIO_DIR + "missions_powder.json",
             SCENARIO_DIR + "engagement_basic.json",
             SCENARIO_DIR + "engagement_preview_matches.json",
-            SCENARIO_DIR + "engagement_contact_mission.json"
+            SCENARIO_DIR + "engagement_contact_mission.json",
+            SCENARIO_DIR + "arena_duel.json",
+            SCENARIO_DIR + "arena_mortar_friendly_fire.json",
+            SCENARIO_DIR + "arena_brace.json",
+            SCENARIO_DIR + "arena_evasion.json",
+            SCENARIO_DIR + "arena_deploy.json"
     );
     public static final int RUNS = 3;
 
@@ -72,9 +83,11 @@ public final class ScenarioRunner {
     }
 
     public record Execution(MatchState finalState, String finalHash, List<String> rejections,
-                            int previewChecks, List<String> previewMismatches, int eventCount) {
+                            List<String> rejectionCodes, int previewChecks, List<String> previewMismatches,
+                            int eventCount) {
         public Execution {
             rejections = List.copyOf(rejections);
+            rejectionCodes = List.copyOf(rejectionCodes);
             previewMismatches = List.copyOf(previewMismatches);
         }
     }
@@ -100,6 +113,7 @@ public final class ScenarioRunner {
         MatchState state = MatchState.initial(seed, mapId);
         List<DomainEvent> allEvents = new ArrayList<>();
         List<String> rejections = new ArrayList<>();
+        List<String> rejectionCodes = new ArrayList<>();
         List<String> previewMismatches = new ArrayList<>();
         int previewChecks = 0;
 
@@ -115,6 +129,7 @@ public final class ScenarioRunner {
                 allEvents.addAll(r.events());
                 if (r.rejected()) {
                     rejections.add("BUILD_FLEET(player=" + player + "): " + r.events().get(0).payload());
+                    rejectionCodes.add(String.valueOf(r.events().get(0).get("reasonCode")));
                 }
                 state = r.state();
             }
@@ -154,6 +169,7 @@ public final class ScenarioRunner {
                 allEvents.addAll(r.events());
                 if (r.rejected()) {
                     rejections.add(commandType(command) + ": " + r.events().get(0).payload());
+                    rejectionCodes.add(String.valueOf(r.events().get(0).get("reasonCode")));
                 } else if (previewIds != null) {
                     DomainEvent declared = r.events().stream()
                             .filter(e -> e.type() == EventType.EngagementDeclared)
@@ -185,8 +201,8 @@ public final class ScenarioRunner {
                 state = r.state();
             }
         }
-        return new Execution(state, StateHash.of(state), rejections, previewChecks, previewMismatches,
-                allEvents.size());
+        return new Execution(state, StateHash.of(state), rejections, rejectionCodes, previewChecks,
+                previewMismatches, allEvents.size());
     }
 
     /** Executa o cenario 3x, valida determinismo e compara com o bloco {@code expect}. */
@@ -239,8 +255,15 @@ public final class ScenarioRunner {
             }
             boolean allowRejections = expect.has("allowRejections")
                     && expect.get("allowRejections").getAsBoolean();
-            if (!allowRejections && !first.rejections().isEmpty()) {
-                failures.add("comandos rejeitados: " + first.rejections());
+            List<String> expectedCodes = new ArrayList<>();
+            if (expect.has("expectedRejectionCodes")) {
+                for (JsonElement el : expect.getAsJsonArray("expectedRejectionCodes")) {
+                    expectedCodes.add(el.getAsString());
+                }
+            }
+            if (!allowRejections && !expectedCodes.equals(first.rejectionCodes())) {
+                failures.add("comandos rejeitados: esperado " + expectedCodes + " obtido "
+                        + first.rejectionCodes() + " detalhes=" + first.rejections());
             }
             boolean checkPreview = expect.has("previewMatchesDeclaration")
                     && expect.get("previewMatchesDeclaration").getAsBoolean();
@@ -299,6 +322,17 @@ public final class ScenarioRunner {
             case "DECLARE_ENGAGEMENT" -> new DeclareEngagement(require(payload, "shipId").getAsString());
             case "END_TURN" -> new EndTurn(require(payload, "player").getAsInt());
             case "CONFIRM_RESULT" -> new ConfirmResult();
+            case "PLACE_SHIP" -> new PlaceShip(require(payload, "shipId").getAsString(),
+                    ArenaEdge.valueOf(require(payload, "edge").getAsString()),
+                    parseSector(require(payload, "cell")),
+                    Direction.valueOf(require(payload, "proa").getAsString()));
+            case "ROTATE_SHIP" -> new RotateShip(require(payload, "shipId").getAsString(),
+                    require(payload, "delta90").getAsInt());
+            case "FIRE_WEAPON" -> new FireWeapon(require(payload, "shipId").getAsString(),
+                    require(payload, "weaponSlot").getAsInt(),
+                    parseSector(require(payload, "targetCell")));
+            case "USE_SKILL" -> new UseSkill(require(payload, "shipId").getAsString(),
+                    require(payload, "skillSlot").getAsInt());
             default -> throw new IllegalArgumentException("tipo de comando desconhecido no cenario: " + type);
         };
     }
@@ -312,6 +346,11 @@ public final class ScenarioRunner {
             out.add(new ShipSelection(require(obj, "shipId").getAsString(), weapons, skills));
         }
         return out;
+    }
+
+    private static Sector parseSector(JsonElement el) {
+        JsonObject obj = el.getAsJsonObject();
+        return new Sector(require(obj, "x").getAsInt(), require(obj, "y").getAsInt());
     }
 
     private static List<Sector> parsePath(JsonArray array) {
@@ -349,6 +388,10 @@ public final class ScenarioRunner {
             case DeclareEngagement ignored -> "DECLARE_ENGAGEMENT";
             case EndTurn ignored -> "END_TURN";
             case ConfirmResult ignored -> "CONFIRM_RESULT";
+            case PlaceShip ignored -> "PLACE_SHIP";
+            case RotateShip ignored -> "ROTATE_SHIP";
+            case FireWeapon ignored -> "FIRE_WEAPON";
+            case UseSkill ignored -> "USE_SKILL";
         };
     }
 

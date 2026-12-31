@@ -21,6 +21,7 @@ import java.util.Optional;
  * @param ships todas as embarcacoes da partida (ordem deterministica: P0 depois P1, ordem da frota)
  * @param board estado do tabuleiro (null em FLEET_BUILD)
  * @param stats estatisticas minimas
+ * @param arena estado da arena quando a partida esta em ARENA_DEPLOY/ARENA_TURNS/ARENA_HARVEST (null fora dela)
  */
 public record MatchState(
         String schemaVersion,
@@ -36,7 +37,8 @@ public record MatchState(
         List<List<FleetEntry>> fleets,
         List<ShipState> ships,
         BoardState board,
-        MatchStats stats
+        MatchStats stats,
+        ArenaState arena
 ) {
 
     public static final String SCHEMA_VERSION = "1.0";
@@ -79,7 +81,7 @@ public record MatchState(
     /** Estado inicial de uma partida (FLEET_BUILD, rodada 0, sem RNG consumido). */
     public static MatchState initial(long seed, String mapId) {
         return new MatchState(SCHEMA_VERSION, seed, mapId, MatchPhase.FLEET_BUILD, 0, -1, -1, null, 0L,
-                RngCounters.empty(), List.of(List.of(), List.of()), List.of(), null, MatchStats.empty());
+                RngCounters.empty(), List.of(List.of(), List.of()), List.of(), null, MatchStats.empty(), null);
     }
 
     public List<FleetEntry> fleetOf(int player) {
@@ -101,37 +103,37 @@ public record MatchState(
 
     public MatchState withRngCounters(RngCounters counters) {
         return new MatchState(schemaVersion, seed, mapId, phase, round, initiativePlayer, activePlayer, activeShipId,
-                eventSeq, counters, fleets, ships, board, stats);
+                eventSeq, counters, fleets, ships, board, stats, arena);
     }
 
     public MatchState withPhase(MatchPhase newPhase, int newRound, int newInitiativePlayer, int newActivePlayer) {
         return new MatchState(schemaVersion, seed, mapId, newPhase, newRound, newInitiativePlayer, newActivePlayer,
-                activeShipId, eventSeq, rngCounters, fleets, ships, board, stats);
+                activeShipId, eventSeq, rngCounters, fleets, ships, board, stats, arena);
     }
 
     public MatchState withActive(int newActivePlayer, String newActiveShipId) {
         return new MatchState(schemaVersion, seed, mapId, phase, round, initiativePlayer, newActivePlayer,
-                newActiveShipId, eventSeq, rngCounters, fleets, ships, board, stats);
+                newActiveShipId, eventSeq, rngCounters, fleets, ships, board, stats, arena);
     }
 
     public MatchState withRoundPhase(int newRound, MatchPhase newPhase, int newActivePlayer) {
         return new MatchState(schemaVersion, seed, mapId, newPhase, newRound, initiativePlayer, newActivePlayer,
-                null, eventSeq, rngCounters, fleets, ships, board, stats);
+                null, eventSeq, rngCounters, fleets, ships, board, stats, arena);
     }
 
     public MatchState withEventSeq(long newEventSeq) {
         return new MatchState(schemaVersion, seed, mapId, phase, round, initiativePlayer, activePlayer, activeShipId,
-                newEventSeq, rngCounters, fleets, ships, board, stats);
+                newEventSeq, rngCounters, fleets, ships, board, stats, arena);
     }
 
     public MatchState withFleetsAndShips(List<List<FleetEntry>> newFleets, List<ShipState> newShips) {
         return new MatchState(schemaVersion, seed, mapId, phase, round, initiativePlayer, activePlayer, activeShipId,
-                eventSeq, rngCounters, newFleets, newShips, board, stats);
+                eventSeq, rngCounters, newFleets, newShips, board, stats, arena);
     }
 
     public MatchState withShips(List<ShipState> newShips) {
         return new MatchState(schemaVersion, seed, mapId, phase, round, initiativePlayer, activePlayer, activeShipId,
-                eventSeq, rngCounters, fleets, newShips, board, stats);
+                eventSeq, rngCounters, fleets, newShips, board, stats, arena);
     }
 
     /** Substitui um navio por sua versao atualizada, preservando a ordem da lista. */
@@ -154,12 +156,17 @@ public record MatchState(
 
     public MatchState withBoard(BoardState newBoard) {
         return new MatchState(schemaVersion, seed, mapId, phase, round, initiativePlayer, activePlayer, activeShipId,
-                eventSeq, rngCounters, fleets, ships, newBoard, stats);
+                eventSeq, rngCounters, fleets, ships, newBoard, stats, arena);
     }
 
     public MatchState withStats(MatchStats newStats) {
         return new MatchState(schemaVersion, seed, mapId, phase, round, initiativePlayer, activePlayer, activeShipId,
-                eventSeq, rngCounters, fleets, ships, board, newStats);
+                eventSeq, rngCounters, fleets, ships, board, newStats, arena);
+    }
+
+    public MatchState withArena(ArenaState newArena) {
+        return new MatchState(schemaVersion, seed, mapId, phase, round, initiativePlayer, activePlayer, activeShipId,
+                eventSeq, rngCounters, fleets, ships, board, stats, newArena);
     }
 
     private static void requirePlayer(int player) {

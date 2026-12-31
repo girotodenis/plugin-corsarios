@@ -116,7 +116,7 @@ verificada por `DamageVectorsFixtureTest`.
   `previewMatchesDeclaration`) e cenários JSON em `fixtures/scenarios/`: `board_basic`, `missions_powder`,
   `engagement_basic`, `engagement_preview_matches`, `engagement_contact_mission`.
 
-## F1-S4 — Núcleo da arena (working tree, sem commit até validação do Arquiteto)
+## F1-S4 — Núcleo da arena (commit local e08362b)
 
 - `DECLARE_ENGAGEMENT` agora transita de verdade `BOARD_TURN → ARENA_DEPLOY`: coleta a missão do
   setor de contato antes da declaração (`MissionCollected` → `EngagementDeclared` → `ArenaStarted` →
@@ -157,10 +157,166 @@ verificada por `DamageVectorsFixtureTest`.
   reduzido, expiração e reuso) e `arena_deploy` (2×2, borda/3 fileiras/alternância/proa/atacante age
   primeiro + rejeições esperadas). Cenários da F1-S3 de engajamento passam a terminar em `ARENA_DEPLOY`.
 
+## F1-S5 — Colheita/Retorno/Fim (commit local 3262d88)
+
+- **Colheita automática da arena:** ao terminar a arena (`ARENA_HARVEST`), a resolução do disparo que
+  zerou um lado executa a colheita de forma determinística: emite `ArenaEnded` → `ArenaHarvested` →
+  (`MatchEnded` se a partida acabar); `ArenaState` é limpo (`MatchState.arena=null`). Se a frota global
+  de um lado não zerou, volta a `BOARD_TURN` do mesmo jogador ativo (atacante que declarou), com
+  `activeShipId=null`, para continuar ativando os navios restantes; se zerou, vai a `RESULT`.
+  Comandos de arena em `ARENA_HARVEST` (estado transitório/manual) são rejeitados com `FASE_INVALIDA`.
+- **Retorno:** navios afundados saem de `ships` e das `fleets`; sobreviventes mantêm Casco/Velame no
+  `ShipState` (fonte única) e posição/proa no tabuleiro; PA/Brace/Evasão são de `ArenaShipState`
+  (descartado, portanto resetados). Bônus de missão de tipo `COMBAT` (na F1: `polvora`) são
+  consumidos ao fim da arena para os navios que participaram, mesmo sem uso; quem não participou
+  mantém o bônus.
+- **VictoryChecker** (`core.rules.VictoryChecker.evaluate(state) → {result, winner, reason}`, visão P0
+  `VICTORY/DEFEAT/DRAW/NONE`; `winner` 0/1, 2 empate, -1 em andamento): frota de P1 zerada → `VICTORY`
+  (`FROTA_INIMIGA_ANULADA`); frota de P0 zerada → `DEFEAT` (`FROTA_PROPRIA_ANULADA`); as duas frotas
+  globais zeradas no mesmo evento → `DRAW` (`AMBAS_AS_FROTAS_ANULADAS`). O empate/fim da arena
+  (`winner=-1`/`AMBOS_ANULADOS` ou `FROTA_ANULADA`) é distinto do empate da partida.
+- **`MatchState`:** campos novos `winner` (-1/0/1/2) e `endReason` (null em andamento), incluídos no
+  codec/`StateHash` (goldens atualizados). `RESULT` congela o estado: `activePlayer=-1`,
+  `activeShipId=null`, `arena=null`; somente `CONFIRM_RESULT` é aceito (emite `MatchClosed`, novo tipo
+  em `EventType`, e avança `eventSeq`); demais comandos são rejeitados com `FASE_INVALIDA`/
+  `RESULTADO_NAO_DISPONIVEL`.
+- **`MatchStats` mínimo ampliado:** `arenasPlayed`, `shipsSunk`, `damageDealt` (dano efetivo ao Casco =
+  Σ(hpBefore−hpAfter), ambos os lados; golpe final limitado ao Casco restante), `rounds` (maior rodada
+  de tabuleiro na colheita), além de `missionsSpawned/Collected`, `moves` (tabuleiro + arena),
+  `engagements`.
+- **Cenários novos:** `slice_full_match` (montagem → tabuleiro → 2 arenas com retorno no meio →
+  `RESULT` com `CONFIRM_RESULT`; CA-F1-09, hash estável em 3 execuções) e `return_persistence`
+  (Casco/Velame persistem, afundado não volta, Pólvora consumida ao fim da arena, Evasão/Brace
+  resetam via descarte da arena). Todos os 12 cenários tiveram goldens atualizados (novos campos de
+  estado/estatísticas) e seguem determinísticos em 3 execuções.
+
+## F1-S6 — Apresentação greybox Java2D/Swing (aprovada pelo Arquiteto; commit local)
+
+- **`corsarios-app` (sem Swing/host):** portas `InputSource`/`RenderPort`/`AudioPort`/`ClockPort`/
+  `StoragePort` + `SwitchableRenderPort` (delegate trocável); `MatchController` (resolve via
+  `ActionResolver`, publica estado/eventos, registra rejeição e hash/JSON para debug);
+  `HumanInputSource` (fila de comandos); `ReplayLog` (delega ao `MatchEventLog(Format.JSON)` do
+  `core.debug` — F1-P6 — uma linha JSON canônica por evento com `stateHash`, persistível via
+  `StoragePort`); **`GameSession` é a dona do `MatchController`/`HumanInputSource`/`SwitchableRenderPort`
+  da partida em andamento** (sem Swing/JPanel): sobrevive ao descarte do controller da tela pelo host
+  (arquitetura 02 §6 / ADR-0009).
+- **Ciclo de vida / reabertura da tela (correção obrigatória do Arquiteto):** `GameRootPanel` se
+  registra como `RenderPort` ativo em `GameSession.attachRenderPort(this)` e, no `dispose()`, remove
+  seu listener do `MatchController` e se desregistra (`detachRenderPort(this)`, sem derrubar um painel
+  mais novo); a `GameSession` guarda apenas estado/aplicação e não retém painel Swing descartado.
+  Quando o host cria um novo `CorsariosScreenController`/`GameRootPanel` com a mesma sessão, o painel
+  se re-vincula ao mesmo `MatchController` e retoma a tela/fase/seed/hash do `MatchState` em que estava
+  (Menu sem partida; Montagem/Tabuleiro/Arena/Resultado conforme a fase), inclusive com partida em
+  andamento na Arena; comandos do novo painel seguem no mesmo estado.
+- **`corsarios-presentation-java2d`:** `CorsariosScreenController` agora entrega o `GameRootPanel`
+  com `CardLayout` nas 5 telas greybox + `DebugConsolePanel`:
+  - **Menu** (`Jogar` e botão secundário "Sair do jogo (pelo NexusMod)", seed padrão visível; no modo
+    embutido o botão orienta a usar a navegação do host e informa que a partida fica guardada — não
+    promete fechar o aplicativo); **Montagem** (J1 depois J2, 4 cascos, 1–5 navios,
+    orçamento 100 pts, armas/skills F1, validação pelo `FleetValidator` do core); **Tabuleiro 9×9**
+    (seleção/movimento, encerrar ativação com coleta de Pólvora, encerrar turno, prévia de
+    engajamento com Confirmar/Cancelar, Mesa Aberta, HUD de frota/missões/log); **Arena 12×12**
+    (implantação com borda/proa/zona de 3 fileiras, turnos, PA total × movimento em pips, giro
+    Q/E, armas 1–5, skills 6–9, Brace/Evasão, prévia de tiro, Mesa Aberta, HUD da ficha do navio
+    ativo); **Resultado** (vitória/derrota/empate 0×0 via `winner`/`endReason`, estatísticas,
+    Revanche/Menu).
+  - **Render:** `IsoMath` 2:1 + picking exato, `Camera2D` (fit inicial, pan WASD/setas/arrastar botão
+    do meio, zoom na roda 0.4–1.25/2.5, Home), `BoardRenderer`/`ArenaRenderer`, `PreviewRenderer`
+    (destaques verdes/âmbar/coral), `TargetPreview` (alcance, LoS, área 3×3, custo PA, ângulo e dano
+    estimado usando `RangeRules`/`LineOfSight`/`WeaponRules.computeHit` — mesma regra do
+    `ActionResolver`, garantindo prévia = dano aplicado), `Pathfinder` (caminho mínimo para `MOVE_SHIP`).
+  - **Widgets:** `ShipStatePanel` (Mesa Aberta F1, somente leitura: armas já disparadas, Evasão,
+    Brace, Pólvora, Casco/Velame/proa, PA; no Tabuleiro só navio visível pela `VisibilityRules`),
+    `EngagementPreviewOverlay` (contadores “Você leva N · Inimigo leva M”, contato, blueprint,
+    distância 0/1/2 por candidato, aviso de Neblina reservado), `ApPips`, `DebugOverlayPanel`
+    (consome `DebugOverlayModel.of(state, selectedId).text()` do `core.debug` — F1-P6; F3/botão Debug).
+  - **Input:** HumanInputSource → `MatchController`; teclas: `Tab` próximo navio, `Espaço` encerrar
+    ativação, `E` engajar/prévia, `T` encerrar turno, `Q/E` girar, `1–5` armas, `6–9` skills, `Esc`
+    cancela, `WASD`/setas câmera, roda zoom, `Home` centra, `F1` ajuda, `F3` debug.
+  - **Debug:** `DebugConsolePanel` (seed/estado/hash/JSON canônico/últimas linhas do ReplayLog e nova
+    partida com seed escolhida) — sem `JFrame` top-level (modo embutido do host). `GameRootPanel`
+    mantém o console aberto quando um comando muda o estado mas NÃO a fase (apenas atualiza o texto) e
+    só sai para a tela da nova fase quando `phase` muda (`debugPhase` capturado na abertura).
+- **Testes (`corsarios-presentation-java2d`, JUnit 5 headless):** `PresentationFlowTest` (Menu →
+  Montagem J1/J2 → Tabuleiro → Debug), `BoardPanelTest` (prévia = participantes reais, cancelar não
+  altera estado, movimento/coleta/Pólvora, Mesa Aberta oculta inimigo fora da visão), `ArenaPanelTest`
+  (implantação, giro grátis/pago, movimento, prévia = dano aplicado com Canhão Leve e Morteiro com
+  fogo amigo/Brace, Evasão, encerrar ativação/turno), `RenderMathTest` (IsoMath/câmera/textos),
+  `HeadlessPaintTest` (pinta as 5 telas em 1280×800 e 1920×1080 em `BufferedImage`; com
+  `-Dcorsarios.screenshots.dir=<pasta>` salva PNGs), **`PresentationLifecycleTest` (5)**: dispose →
+  nova abertura com a mesma `GameSession` preservando `MatchState`/hash/tela/fase no Tabuleiro e na
+  Arena (e continuando a partida pelo novo painel), remoção de listener/renderPort do painel antigo,
+  `DebugConsole` só sai quando a fase muda, `DebugOverlayPanel` consumindo `DebugOverlayModel` e
+  rótulo/texto do botão secundário do Menu no modo embutido.
+- **Evidência local:** capturas headless geradas em 1280×800 e 1920×1080 (menu, montagem, tabuleiro
+  com prévia de engajamento + Mesa Aberta, arena em implantação, arena com prévia de tiro, resultado)
+  — pasta fora do repositório `Documentos/corsarios_vs_bucaneiros/evidencias/` (ver
+  `EVIDENCIAS_F1-S6.md`) e reproduzíveis por `HeadlessPaintTest` com `-Dcorsarios.screenshots.dir`.
+- **Persistência (escopo):** a partida é preservada **em memória** enquanto o plugin/carregamento
+  durar (sessão do host); não há snapshot em disco — persistência em disco/save é F2 (ADR-0009).
+- **Validação visual no host real:** o smoke visual no NexusMod AppImage (carregar o JAR, abrir
+  `corsarios.tela`, jogar as duas partidas hotseat e capturar evidências) segue **pendente** neste
+  ambiente — CA-F1-10/F1-S7.
+
+## F1-P6 — Instrumentação de debug no core (working tree, sem commit até validação do Arquiteto)
+
+- **Core puro (`corsarios-core`, novo pacote `core.debug`, sem I/O/Swing):**
+  - `EventLogFormatter`: `formatLine(state, stateHash, event)` e `formatJsonLine(...)` determinísticos com
+    `seq`, `type`, `phase`, `round`, `activePlayer`, `payload` resumido (chaves ordenadas; texto
+    truncado em 120 chars) e `stateHash` (calcula `StateHash.of(state)` se nulo).
+  - `MatchEventLog`: logger determinístico em memória (modo `TEXT`/`JSON`), agrupa um lote de eventos
+    com fase/rodada/ativo/hash do estado resultante; `lines()`, `text()`, `clear()`; sem I/O.
+  - `DebugSnapshot`: snapshot imutável somente-leitura (`of(state)`) com seed, mapa, fase, rodada,
+    jogador/navio ativo, `eventSeq`, `stateHash`, `winner`/`endReason`, contagens de frota, `MatchStats`,
+    status de cada navio (Casco/Velame/posição/proa/bônus/flags) e runtime de arena (PA/movimento/Brace/
+    Evasão/armas) + metadados da arena; `toText()` determinístico.
+  - `DebugOverlayModel`: modelo somente-leitura do overlay (`of(state, shipId)`) com `snapshot()`,
+    `selectedShip()` e `text()` (inclui PA/status do navio selecionado na arena ou no tabuleiro).
+- **Testes (`corsarios-core`):** `EventLogFormatterTest` (5), `MatchEventLogTest` (5) e
+  `DebugSnapshotTest` (6). **Integração na apresentação (F1-S6):** `DebugOverlayPanel` consome
+  `DebugOverlayModel.of(state, selectedId).text()` e o `ReplayLog`/`MatchController` delega ao
+  `MatchEventLog(Format.JSON)` — sem acoplar Swing ao core.
+
+## F1-P7 — Pipeline de assets: atlas JSON+PNG, âncoras/pivôs e validação (aprovada pelo Arquiteto; branch `feat/f1-p7-assets`, aguardando rebase/integração na main)
+
+- Implementada em worktree separado (`plugin-corsarios-p7`, branch `feat/f1-p7-assets`, sem misturar
+  com app/presentation da F1-S6), sem push. O detalhamento completo fica no `README_DEV.md` dessa
+  branch; em resumo:
+  - **`corsarios-app` — `com.dsg.corsarios.app.assets`:** modelo puro `AtlasFrame`/`AtlasMeta`/
+    `AtlasDocument`; `AtlasParser` estrito (JSON via `JsonReader` `lenient=false`, detecção de chaves
+    duplicadas em `frames`/`corsarios.frames`, `Reader` do chamador não é fechado); `AssetIds`
+    (convenção Guia §11: `ship_`, `tile_`, `icon_`, `vfx_` e `logicalId` canônico); `AssetValidator`
+    (`AssetValidationResult`/`AssetIssue` com severidade/código estável): ids duplicados (frame e
+    logicalId), `MISSING_ATLAS_FRAME`, `ORPHAN_FRAME` (erro), `PIVOT_OUT_OF_BOUNDS`, aviso
+    `ANCHOR_PIVOT_MISMATCH`, `ANCHOR_OUT_OF_RANGE`/`MISSING_ANCHOR`, padding mínimo de navio 16 px
+    configurável (`Options.withShipMinPadding`), `FACING_*`, `INVALID_FRAME_NAME`,
+    `INVALID_LOGICAL_ID`, `INVALID_FRAME_RECT`, `schemaVersion` 1.0 e lote de 8 direções por
+    `Options.requireShipBatch`/`requireShipStates` (vazio por padrão no greybox/F1).
+  - **`corsarios-presentation-java2d` — `com.dsg.corsarios.java2d.assets`:** `J2dAtlasLoader`
+    (`fromResources`/`fromStreams`, `ImageIO` headless, validação na carga, cache por `logicalId`,
+    overloads com `Options`), `AtlasRegion` (desenho em `(cx - pivotX, cy - pivotY)`, `anchorPoint`,
+    `Graphics2D`, conversão y-up libGDX → y-down Java2D, desrotação 90°/270°), `AtlasLoadException`
+    com mensagens claras.
+  - **Testes (22 novos):** `AssetIdsTest` (3), `AtlasParserValidatorTest` (12) e
+    `J2dAtlasLoaderTest` (8), com fixture JSON+PNG 128×128 em
+    `corsarios-presentation-java2d/src/test/resources/fixtures/atlas/`.
+  - `corsarios-app/pom.xml` declara explicitamente `com.google.code.gson:gson` (mesmo artefato já
+    gerenciado no parent; sem nova dependência externa; relocado no shade do plugin).
+- Status: aprovada pelo Arquiteto; após o commit da F1-S6 a branch será rebaseada sobre a `main`
+  atualizada e a suíte/build do worktree p7 reexecutada; merge/push na `main` somente com aval do
+  Coordenador.
+
 ## Pendências declaradas
 
-- **Smoke visual no host NexusMod real** (carregar o JAR, abrir `corsarios.tela` e ver a tela vazia)
-  não foi executado neste ambiente: o app host não está buildado/instalado aqui. O contrato foi
-  verificado por testes e inspeção do JAR.
-- Módulo GDX apenas como esqueleto compilando; execução com display fica para F1-S6/F2.
-- F1-S5 em diante (colheita/retorno, VictoryChecker, Resultado) ainda não implementadas — aguardando validação do Arquiteto.
+- **Smoke visual no host NexusMod real** (carregar o JAR, abrir `corsarios.tela` e jogar as duas
+  partidas hotseat de aceite) não foi executado neste ambiente: o app host não está buildado/instalado
+  aqui. O contrato foi verificado por testes headless, pintura offscreen e inspeção do JAR.
+- Módulo GDX apenas como esqueleto compilando; execução com display fica para F2.
+- **F1-S7** (estabilização, relatório de aceite CA-F1-01..12, tag `v0.1.0`) ainda pendente.
+- **F1-P7** (pipeline de importação de atlas JSON+PNG): implementado e aprovado na branch
+  `feat/f1-p7-assets` (worktree `plugin-corsarios-p7`), aguardando rebase sobre a `main` atualizada e
+  aval para merge; a apresentação greybox da F1-S6 ainda desenha formas geométricas da paleta do
+  Guia de Arte (a troca por atlas finais fica para F2/F3).
+- **Observações do Arquiteto (F1-S6):** persistência da partida é em memória por carregamento do
+  plugin (snapshot em disco/save = F2, ADR-0009); validação visual no AppImage real do NexusMod
+  continua pendente (CA-F1-10/F1-S7).

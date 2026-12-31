@@ -1,19 +1,29 @@
 package com.dsg.corsarios.app;
 
+import com.dsg.corsarios.app.input.HumanInputSource;
+import com.dsg.corsarios.app.ports.RenderPort;
+import com.dsg.corsarios.app.ports.SwitchableRenderPort;
 import com.dsg.corsarios.core.config.ConfigLoader;
 import com.dsg.corsarios.core.config.GameConfig;
 import com.dsg.corsarios.core.config.LayoutLoader;
 import com.dsg.corsarios.core.config.MapLayout;
 
 /**
- * Sessao viva do jogo no plugin (sobrevive a troca de tela do host; guardada no PluginRuntime).
- * Na F1-S1 e minima: carrega e valida a config e o {@code layout_01} do classpath e expoe o
- * resultado; nenhuma regra de jogo ou mutacao de partida existe ainda.
+ * Sessao viva do jogo no plugin (sobrevive a navegacao para fora da tela; guardada no
+ * {@code PluginRuntime}/escopo do host). Na F1-S6, alem de config + {@code layout_01} validados,
+ * a sessao e a DONA do {@link MatchController} e do {@link HumanInputSource} da partida em
+ * andamento: o host pode descartar o {@code CorsariosScreenController}/painel Swing ao navegar e
+ * criar um novo controller depois; o novo painel apenas se registra como {@link RenderPort} ativo
+ * (via {@link #attachRenderPort(RenderPort)}) e reexibe o mesmo estado/fase. Nenhuma referencia a
+ * Swing/JPanel/host e mantida aqui; apenas estado/aplicacao pura.
  */
 public final class GameSession {
 
     private final ConfigLoader.LoadResult configResult;
     private final LayoutLoader.LayoutLoadResult layout01Result;
+    private final HumanInputSource input = new HumanInputSource();
+    private final SwitchableRenderPort renderPort = new SwitchableRenderPort();
+    private MatchController controller;
 
     private GameSession(ConfigLoader.LoadResult configResult, LayoutLoader.LayoutLoadResult layout01Result) {
         this.configResult = configResult;
@@ -47,6 +57,49 @@ public final class GameSession {
 
     public LayoutLoader.LayoutLoadResult layout01Result() {
         return layout01Result;
+    }
+
+    /**
+     * Fila de entrada humana da sessao (mesma usada pelo controller persistente). A apresentacao
+     * enfileira comandos aqui e drena via {@link MatchController#pumpInput()}.
+     */
+    public HumanInputSource input() {
+        return input;
+    }
+
+    /**
+     * Controller unico e persistente da sessao (criado sob demanda). O {@code RenderPort} dele e o
+     * {@link SwitchableRenderPort} interno: a apresentacao ativa se registra com
+     * {@link #attachRenderPort(RenderPort)} e o painel descartado se desregistra com
+     * {@link #detachRenderPort(RenderPort)}. Sessao invalida (config/layout) lanca excecao clara.
+     */
+    public synchronized MatchController matchController() {
+        if (!ok()) {
+            throw new IllegalStateException("Sessao invalida - nao ha partida: " + errorSummary());
+        }
+        if (controller == null) {
+            controller = new MatchController(config(), layout01(), input, renderPort, null);
+        }
+        return controller;
+    }
+
+    /** Registra a porta de saida da apresentacao ativa (substitui a anterior, se houver). */
+    public synchronized void attachRenderPort(RenderPort port) {
+        renderPort.attach(port);
+    }
+
+    /** Remove a porta de saida informada (somente se ainda for a ativa). */
+    public synchronized void detachRenderPort(RenderPort port) {
+        renderPort.detach(port);
+    }
+
+    public synchronized boolean hasRenderPort() {
+        return renderPort.hasDelegate();
+    }
+
+    /** true se a porta informada e atualmente a porta de saida ativa da sessao. */
+    public synchronized boolean isAttached(RenderPort port) {
+        return port != null && renderPort.delegate() == port;
     }
 
     /** Texto curto de status para a tela placeholder. */

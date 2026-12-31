@@ -1,20 +1,22 @@
-# plugin-corsarios — Corsários vs Bucaneiros (Fase 1 · F1-S1)
+# plugin-corsarios — Corsários vs Bucaneiros (Fase 1 · release v0.1.0)
 
 Plugin JAR do NexusMod (PF4J) com núcleo de regras determinístico em Java 25 e apresentação
 Java2D/Swing embutida no host. Build Maven multi-módulo alinhado ao `PLANO_EXECUCAO_TECNICA_v2.md`
 (§1.3 módulos/pacotes, §1.7 config v2) e à pasta `arquitetura/` (docs 01, 02, 05, 08, 13).
 
+Histórico local na `main` (sem push): F1-S1 `264466e` · F1-S2 `c214ffd` · F1-S3 `0fd05dc` · F1-S4 `e08362b` · F1-S5 `3262d88` · F1-S6 `d1c3124` · F1-P5 `4180bce` · F1-P6 `30755a1` · F1-P7 `5ca922f`. Preparação da release `v0.1.0` na árvore de trabalho (`README_DEV.md` + 8 poms `0.1.0`; commit/tag aguardam parecer do Arquiteto).
+
 ## Estrutura
 
 | Módulo | Papel |
 | :--- | :--- |
-| `corsarios-core` | Núcleo puro: config (`GameConfig`, `ConfigLoader`, `ConfigValidator`, `GameConfigCodec`), layout (`MapLayout`, `LayoutLoader`), modelo `Sector`. Guarda os dados versionados `src/main/resources/game_config.json` e `src/main/resources/maps/layout_01.json` (vão para a raiz do JAR do plugin). |
-| `corsarios-app` | `GameSession` (bootstrap: carrega e valida config + `layout_01`; sessão viva do plugin). Sem Swing/host. |
+| `corsarios-core` | Núcleo puro: config/layout (`GameConfig`, `ConfigLoader`, `ConfigValidator`, `LayoutLoader`), modelo (`MatchState`, `ArenaState`, `ShipState`, `BoardState`...), comandos/eventos, regras F1 (`core.rules`), fluxo (`ActionResolver`, `MatchFlow`, `StateHash`) e debug (`core.debug`). Dados versionados `src/main/resources/game_config.json` e `maps/layout_01.json` (raiz do JAR do plugin). |
+| `corsarios-app` | `GameSession` (dona do `MatchController`/`HumanInputSource`/`SwitchableRenderPort` da partida em memória), `MatchController`, `ReplayLog` (delega ao `MatchEventLog` JSON do core), portas/`HumanInputSource`, pipeline de assets F1-P7 (`app.assets`). Sem Swing/host. |
 | `corsarios-bot` | Esqueleto vazio do bot heurístico (F2). |
-| `corsarios-presentation-java2d` | `com.dsg.corsarios.java2d.CorsariosScreenController` (`ControllerContent<JPanel>`) e painel placeholder `com.dsg.corsarios.java2d.screens.MainPanel`. |
+| `corsarios-presentation-java2d` | `CorsariosScreenController` (`ControllerContent<JPanel>`) + `GameRootPanel` com 5 telas greybox (Menu, Montagem, Tabuleiro, Arena, Resultado) + `DebugConsolePanel`, widgets (Mesa Aberta, Prévia de Engajamento, DebugOverlay, PA), render isométrico/câmera/`TargetPreview`, `J2dAtlasLoader` (F1-P7). |
 | `corsarios-presentation-gdx` | Esqueleto libGDX/LWJGL3 compilando (`com.dsg.corsarios.gdx.GdxMatchApp`, `Lwjgl3Launcher`); sem renderização. |
-| `corsarios-testing` | Apoio a fixtures/cenários (`TestSupport`). |
-| `corsarios-plugin` | Adaptador NexusMod/PF4J: `CorsariosPlugin`, `CorsariosScreenProvider` (`@Extension`), `HostAdapter`, `PluginRuntime`; `plugin.properties`; shade final. **artifactId `plugin-corsarios`** → `target/plugin-corsarios-0.1.0-SNAPSHOT.jar`. |
+| `corsarios-testing` | `ScenarioRunner` (13 cenários determinísticos em 3 execuções, hash golden), `TestSupport` e fixtures (`damage_vectors`, `movement_vectors`, `fleet_vectors`, 3 blueprints de teste, cenários). |
+| `corsarios-plugin` | Adaptador NexusMod/PF4J: `CorsariosPlugin`, `CorsariosScreenProvider` (`@Extension`), `HostAdapter`, `PluginRuntime`; `plugin.properties`; shade final. **artifactId `plugin-corsarios`** → `target/plugin-corsarios-0.1.0.jar`. |
 | `tools/` | `test.sh`, `build.sh` e `settings.xml` do projeto. |
 
 ## Como rodar
@@ -24,7 +26,7 @@ Java2D/Swing embutida no host. Build Maven multi-módulo alinhado ao `PLANO_EXEC
 ./tools/build.sh     # clean verify: testes + package + shade + JarContentTest (fase verify)
 ```
 
-O JAR final sai em `corsarios-plugin/target/plugin-corsarios-0.1.0-SNAPSHOT.jar`.
+O JAR final sai em `corsarios-plugin/target/plugin-corsarios-0.1.0.jar`.
 Instalação no host: copiar para `<NexusMod>/dist/target/NexusMod-app/plugins/` (hot deploy em até
 ~2 s) ou Configurações → Plugins → instalar por upload.
 
@@ -57,7 +59,7 @@ aproveitar o cache local) resolvendo pelo Maven Central. O artefato
   `open`, sem ilha/obstáculo); os terrenos `cove`/`reef`/`fog`/`wind`/`storm` continuam na config
   para F2, mas não são adiantados no mapa da F1.
 
-## Verificação (F1-S1)
+## Verificação (build/testes · F1-S7: 287 testes no verify)
 
 - `./tools/test.sh`: ConfigValidator/ConfigLoader/LayoutLoader (aceita config/layout reais e
   rejeita inválidos), GameSession, contrato do plugin (descritor, `extensions.idx`, provider,
@@ -66,7 +68,7 @@ aproveitar o cache local) resolvendo pelo Maven Central. O artefato
   Gson→`com.dsg.corsarios.shaded.gson`, `META-INF/services`, ausência de classes do host/PF4J/
   SLF4J/FlatLaf/libGDX/LWJGL e de Gson sem relocação, recursos obrigatórios).
 
-## F1-S2 — Regras puras (working tree, sem commit até validação do Arquiteto)
+## F1-S2 — Regras puras (commit local c214ffd)
 
 Implementadas em `corsarios-core` (Java puro, sem IO/relógio/RNG de JDK):
 
@@ -89,7 +91,7 @@ Implementadas em `corsarios-core` (Java puro, sem IO/relógio/RNG de JDK):
 Fixture reutilizável: `corsarios-testing/src/main/resources/fixtures/damage_vectors.json` (Anexo A.1, vetores 1–12),
 verificada por `DamageVectorsFixtureTest`.
 
-## F1-S3 — Núcleo do tabuleiro (working tree, sem commit até validação do Arquiteto)
+## F1-S3 — Núcleo do tabuleiro (commit local 0fd05dc)
 
 - Modelo: `MatchState` ampliado (frotas, navios, tabuleiro, jogador ativo/navio ativo, `eventSeq`,
   `rngCounters`, estatísticas mínimas), `BoardState`, `ShipState`, `MissionState`, `FleetEntry`,
@@ -190,7 +192,7 @@ verificada por `DamageVectorsFixtureTest`.
   resetam via descarte da arena). Todos os 12 cenários tiveram goldens atualizados (novos campos de
   estado/estatísticas) e seguem determinísticos em 3 execuções.
 
-## F1-S6 — Apresentação greybox Java2D/Swing (aprovada pelo Arquiteto; commit local)
+## F1-S6 — Apresentação greybox Java2D/Swing (aprovada pelo Arquiteto; commit local d1c3124)
 
 - **`corsarios-app` (sem Swing/host):** portas `InputSource`/`RenderPort`/`AudioPort`/`ClockPort`/
   `StoragePort` + `SwitchableRenderPort` (delegate trocável); `MatchController` (resolve via
@@ -258,7 +260,22 @@ verificada por `DamageVectorsFixtureTest`.
   `corsarios.tela`, jogar as duas partidas hotseat e capturar evidências) segue **pendente** neste
   ambiente — CA-F1-10/F1-S7.
 
-## F1-P6 — Instrumentação de debug no core (working tree, sem commit até validação do Arquiteto)
+## F1-P5 — Fixtures e cenários de regressão (commit local 4180bce)
+
+- **Fixtures em `corsarios-testing/src/main/resources/fixtures/`:** `damage_vectors.json` (12 vetores
+  do Anexo A.1; revisado, sem alteração desde a F1-S2), `movement_vectors.json` (tabuleiro A3-21/22,
+  arena PA/movimento A3-23/24, rotação D4-01..06 e `f2Pending`), `fleet_vectors.json` (10 vetores de
+  frotas válidas/inválidas para CA-F1-01), 3 blueprints 12×12 de teste em `blueprints/`
+  (`bp_teste_aberto`, `bp_teste_corredor`, `bp_teste_arquipelago`) e 13 cenários em `scenarios/`.
+- **Cenário novo `arena_mortar_mutual_draw`:** 0×0 no mesmo Morteiro → `RESULT` com winner=2 e
+  `AMBAS_AS_FROTAS_ANULADAS` (hash `1126306a3147e94897039b2568da5abc6f0668e6afc164279750e1fa5ed33021`),
+  somando 13 cenários determinísticos em 3 execuções (`ScenarioRunnerTest`).
+- **Testes de fixture:** `FleetVectorsFixtureTest`, `MovementVectorsFixtureTest`,
+  `TestBlueprintsFixtureTest` (4) e `DamageVectorsFixtureTest`.
+- **Fechamento D1–D22:** conferência registrada em `DECISOES_TECNICAS.md` §§8–9 e validada pelo
+  GD/Produtor (`ATA_VALIDACAO_D1_D22.md`); ver seção de pendências.
+
+## F1-P6 — Instrumentação de debug no core (commit local 30755a1; integrada à apresentação na F1-S6 d1c3124)
 
 - **Core puro (`corsarios-core`, novo pacote `core.debug`, sem I/O/Swing):**
   - `EventLogFormatter`: `formatLine(state, stateHash, event)` e `formatJsonLine(...)` determinísticos com
@@ -272,14 +289,14 @@ verificada por `DamageVectorsFixtureTest`.
     Evasão/armas) + metadados da arena; `toText()` determinístico.
   - `DebugOverlayModel`: modelo somente-leitura do overlay (`of(state, shipId)`) com `snapshot()`,
     `selectedShip()` e `text()` (inclui PA/status do navio selecionado na arena ou no tabuleiro).
-- **Testes (`corsarios-core`):** `EventLogFormatterTest` (5), `MatchEventLogTest` (5) e
-  `DebugSnapshotTest` (6). **Integração na apresentação (F1-S6):** `DebugOverlayPanel` consome
+- **Testes (`corsarios-core`):** `EventLogFormatterTest` (6), `MatchEventLogTest` (5) e
+  `DebugSnapshotTest` (6) = 17 testes. **Integração na apresentação (F1-S6, commit d1c3124):** `DebugOverlayPanel` consome
   `DebugOverlayModel.of(state, selectedId).text()` e o `ReplayLog`/`MatchController` delega ao
   `MatchEventLog(Format.JSON)` — sem acoplar Swing ao core.
 
-## F1-P7 — Pipeline de assets: atlas JSON+PNG, âncoras/pivôs e validação (aprovada pelo Arquiteto; branch `feat/f1-p7-assets`, rebaseada sobre a main pós-F1-S6, aguardando merge)
+## F1-P7 — Pipeline de assets: atlas JSON+PNG, âncoras/pivôs e validação (aprovada pelo Arquiteto; integrada à main no commit 5ca922f)
 
-Implementado em worktree próprio (`plugin-corsarios-p7`, branch `feat/f1-p7-assets`) para não colidir com o working tree principal e, após aprovação do Arquiteto, rebaseado sobre a `main` atualizada (pós-F1-S6) para revisão/integração — sem push e sem merge na `main`.
+Implementado em worktree próprio (`plugin-corsarios-p7`, branch `feat/f1-p7-assets`), rebaseado sobre a `main` pós-F1-S6 e integrado à `main` local no commit `5ca922f` (sem push). A apresentação greybox continua desenhando formas geométricas da paleta; a troca por atlas fica para F2/F3.
 
 - **Modelo/parser/validador sem IO de arquivo nem Swing/GL (`corsarios-app`, pacote `com.dsg.corsarios.app.assets`):**
   - `AtlasFrame` (x,y,w,h,rotate?,pivot? em convenção libGDX y-up), `AtlasMeta` (logicalId, anchor normalizada 0..1, facing, padding, sizeClass), `AtlasDocument` (frames físicos + metadados + `parseIssues`).
@@ -297,18 +314,30 @@ Implementado em worktree próprio (`plugin-corsarios-p7`, branch `feat/f1-p7-ass
 - **Testes novos (23):** `corsarios-app` — `AssetIdsTest` (3) e `AtlasParserValidatorTest` (12: inclui Reader do chamador não fechado); `corsarios-presentation-java2d` — `J2dAtlasLoaderTest` (8: carrega/corta o fixture e confere cores/dimensões, cache, coordenadas de desenho/âncora, desenho em `Graphics2D`, rotação 90° e 270°, streams do chamador não fechados + overload com `Options`, erros claros). Cobertura dos casos inválidos pedidos: id duplicado (frame e logicalId), frame referenciado inexistente, órfão, pivô fora do frame, âncora fora de 0..1, padding insuficiente/ausente/excedido, direção faltando em lote de navios, nome fora da convenção, `logicalId` inválido, JSON malformado.
 - **Dependência:** `corsarios-app/pom.xml` declara explicitamente `com.google.code.gson:gson` (mesmo artefato/versão já gerenciado no parent e já usado pelo core; continua relocado no shade do plugin — sem nova dependência externa).
 
-## Pendências declaradas
+## Pendências e status (F1-S7 / release v0.1.0)
 
-- **Smoke visual no host NexusMod real** (carregar o JAR, abrir `corsarios.tela` e jogar as duas
-  partidas hotseat de aceite) não foi executado neste ambiente: o app host não está buildado/instalado
-  aqui. O contrato foi verificado por testes headless, pintura offscreen e inspeção do JAR.
-- Módulo GDX apenas como esqueleto compilando; execução com display fica para F2.
-- **F1-S7** (estabilização, relatório de aceite CA-F1-01..12, tag `v0.1.0`) ainda pendente.
-- **F1-P7** (pipeline de importação de atlas JSON+PNG): implementado e aprovado na branch
-  `feat/f1-p7-assets` (worktree `plugin-corsarios-p7`), rebaseada sobre a `main` atualizada (pós-F1-S6)
-  e com build verde no worktree; aguardando aval do Coordenador para merge (sem push). A apresentação
-  greybox da F1-S6 ainda desenha formas geométricas da paleta do Guia de Arte (a troca por atlas
-  finais fica para F2/F3).
-- **Observações do Arquiteto (F1-S6):** persistência da partida é em memória por carregamento do
-  plugin (snapshot em disco/save = F2, ADR-0009); validação visual no AppImage real do NexusMod
-  continua pendente (CA-F1-10/F1-S7).
+- **F1-P9 (GD/Produtor) — concluída em 31/12/2026:** D1–D22 ratificadas/assinadas na
+  `ATA_VALIDACAO_D1_D22.md` e em `DECISOES_TECNICAS.md` §9 (20 decisões aprovadas; D20/D21 com
+  ajuste de redação para a F2, sem impacto na F1; D5 prevalece com erratum do GDD §5.2/§I.3 para a
+  próxima revisão do GDD); `layout_01`, os 3 blueprints de teste e os nomes canônicos (Posto de
+  Vigia / Farol do Arquipélago / Vigia do Farol) validados; confirmados Reparo de Emergência
+  (1 uso por navio por arena, redefinido ao entrar em nova arena) e Farol no MVP como módulo
+  opcional/desligável com `lighthouse.enabled=true` por padrão. O Guia de Arte v1.2.2 corrigiu o
+  texto de "Reparo de Emergência" para "1 uso por arena, redefinido ao entrar em nova arena".
+  Notas remanescentes para a F2 (não bloqueiam a F1): incorporar os ajustes de redação de D20/D21
+  na matriz §2 antes de implementar essas camadas; erratum do GDD §5.2/§I.3; migrar
+  `MIN_SPAWN_DISTANCE_FROM_SHIPS=3` para config na F2-S1; revisar tuning da poça de piche.
+- **CA-F1-10 — pendência de ambiente:** o smoke visual no AppImage real do NexusMod (carregar o JAR
+  `plugin-corsarios-0.1.0.jar`, abrir `corsarios.tela`, jogar as duas partidas hotseat de aceite a
+  60 fps estáveis em 1920×1080, log limpo, captura/vídeo) não é executável neste ambiente e deve ser
+  executado na máquina de desenvolvimento antes do relatório final/tag. Evidência local provisória
+  aceita: `JarContentTest` 4/4, JAR do plugin gerado, build verify com 287 testes, 13 cenários
+  determinísticos, pintura headless e 12 PNGs em `Documentos/corsarios_vs_bucaneiros/evidencias/`
+  (`EVIDENCIAS_F1-S6.md`), com `F1-S6` commitada (`d1c3124`) e `F1-P7` integrada (`5ca922f`).
+- **libGDX desktop:** apenas esqueleto compilando = dívida da Fase 2 (não bloqueia o gate da F1).
+- **Persistência:** a partida é preservada em memória por carregamento do plugin/sessão do host;
+  snapshot em disco/save = F2 (ADR-0009).
+- **F1-S7 (estabilização/entrega):** relatório de aceite em `RELATORIO_ACEITE_F1.md` (fora do repo);
+  versão `0.1.0` preparada nos 8 poms (JAR `plugin-corsarios-0.1.0.jar`); commit final de release e
+  tag anotada `v0.1.0` (local, sem push) aguardam parecer do Arquiteto; fechamento condicional ao
+  smoke CA-F1-10 na máquina de dev e à aprovação final do relatório.

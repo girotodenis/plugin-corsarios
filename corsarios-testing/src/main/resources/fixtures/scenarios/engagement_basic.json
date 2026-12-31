@@ -1,0 +1,119 @@
+{
+  "id": "engagement_basic",
+  "seed": 1,
+  "mapId": "layout_01",
+  "frotas": [
+    [
+      {
+        "shipId": "escuna",
+        "weaponIds": [
+          "canhao_leve"
+        ],
+        "skillIds": [
+          "manobra_evasao"
+        ]
+      }
+    ],
+    [
+      {
+        "shipId": "escuna",
+        "weaponIds": [
+          "canhao_leve"
+        ],
+        "skillIds": [
+          "manobra_evasao"
+        ]
+      }
+    ]
+  ],
+  "commands": [
+    {
+      "type": "MOVE_SHIP",
+      "payload": {
+        "shipId": "p0_escuna_1",
+        "path": [
+          {
+            "x": 4,
+            "y": 7
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      }
+    },
+    {
+      "type": "END_ACTIVATION",
+      "payload": {
+        "shipId": "p0_escuna_1"
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 0
+      }
+    },
+    {
+      "type": "MOVE_SHIP",
+      "payload": {
+        "shipId": "p1_escuna_1",
+        "path": [
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 3
+          }
+        ]
+      }
+    },
+    {
+      "type": "END_ACTIVATION",
+      "payload": {
+        "shipId": "p1_escuna_1"
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 1
+      }
+    },
+    {
+      "type": "DECLARE_ENGAGEMENT",
+      "payload": {
+        "shipId": "p0_escuna_1"
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 0
+      }
+    }
+  ],
+  "expect": {
+    "finalPhase": "BOARD_TURN",
+    "round": 2,
+    "activePlayer": 1,
+    "missionCount": 3,
+    "previewMatchesDeclaration": true,
+    "finalHash": "34eaed285b9ebc283a127264ad483f0d92daf51cc624ad69304ecf4dbfb46c76"
+  }
+}

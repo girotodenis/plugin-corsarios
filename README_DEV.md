@@ -89,10 +89,37 @@ Implementadas em `corsarios-core` (Java puro, sem IO/relógio/RNG de JDK):
 Fixture reutilizável: `corsarios-testing/src/main/resources/fixtures/damage_vectors.json` (Anexo A.1, vetores 1–12),
 verificada por `DamageVectorsFixtureTest`.
 
+## F1-S3 — Núcleo do tabuleiro (working tree, sem commit até validação do Arquiteto)
+
+- Modelo: `MatchState` ampliado (frotas, navios, tabuleiro, jogador ativo/navio ativo, `eventSeq`,
+  `rngCounters`, estatísticas mínimas), `BoardState`, `ShipState`, `MissionState`, `FleetEntry`,
+  `MatchStats`, `MatchStateCodec` (`toJson`/`fromJson` + JSON canônico). `StateHash` cobre o estado completo.
+- Comandos/eventos: `command/` (`BuildFleet`, `MoveShip`, `EndActivation`, `DeclareEngagement`, `EndTurn`,
+  `ConfirmResult`), `event/` (`EventType`, `DomainEvent`) e `flow/ActionResolver` (única porta de mutação;
+  rejeição emite `CommandRejected{reasonCode, details, command}` sem mutar estado).
+- Fluxo: `MatchFlow` + `TurnScheduler` — `FLEET_BUILD → BOARD_SETUP → BOARD_TURN`, alternância de turnos
+  completos, início de rodada F1 (spawn de missão → primeiro turno), `END_TURN`, flags de ativação/movimento.
+  Posicionamento inicial determinístico (interpretação documentada): P0 nas 3 fileiras sul, P1 nas 3
+  fileiras norte, colunas centro-para-fora, proa N/S. `BOARD_SETUP` roda dentro da resolução que completa
+  as duas frotas (eventos `ShipPlaced`, `MissionSpawned`, `TurnStarted`).
+- Regras: `VisibilityRules` (visão base `board.visionRadius`), `MissionRules` (Pólvora: spawn 2 iniciais,
+  máx. 3, +1/rodada, ≥3 setores de navios, navegável/livre, ≠ Farol, stream `mission_spawn`; coleta ao
+  terminar ativação; bônus no navio sem acumular por tipo), `EngagementRules` (`canDeclare`, `participants`,
+  `preview(state, attackerId, viewerPlayer)` com contadores/distâncias/contato/blueprint, sem RNG).
+  `DECLARE_ENGAGEMENT` na F1-S3 valida, coleta a missão do setor de contato ANTES de declarar
+  (`MissionCollected` → `EngagementDeclared` → `ActivationEnded`, aplicando o bônus ao navio e
+  removendo a missão do tabuleiro), registra participantes e encerra a ativação permanecendo em
+  `BOARD_TURN` (a transição a `ARENA_DEPLOY` e a arena entram na F1-S4, stub temporário).
+  O auto-deploy determinístico do `BOARD_SETUP` está registrado em `DECISOES_TECNICAS.md` (nota
+  de implementação F1-S3) porque afeta goldens.
+- `corsarios-testing`: `ScenarioRunner` (3 execuções, comparação de hash/expect, checagem opcional
+  `previewMatchesDeclaration`) e cenários JSON em `fixtures/scenarios/`: `board_basic`, `missions_powder`,
+  `engagement_basic`, `engagement_preview_matches`, `engagement_contact_mission`.
+
 ## Pendências declaradas
 
 - **Smoke visual no host NexusMod real** (carregar o JAR, abrir `corsarios.tela` e ver a tela vazia)
   não foi executado neste ambiente: o app host não está buildado/instalado aqui. O contrato foi
   verificado por testes e inspeção do JAR.
 - Módulo GDX apenas como esqueleto compilando; execução com display fica para F1-S6/F2.
-- F1-S3 em diante ainda não implementadas — aguardando validação do Arquiteto.
+- F1-S4 em diante ainda não implementadas — aguardando validação do Arquiteto.

@@ -35,6 +35,16 @@ public final class TestConfigs {
                 c.smoke(), c.readingAids());
     }
 
+    /** Copia a config trocando os raios do tabuleiro (visao, declaracao e puxada de engajamento). */
+    public static GameConfig withBoardRadii(GameConfig c, int visionRadius, int declareRadius, int pullRadius) {
+        GameConfig.Board b = c.board();
+        GameConfig.Board board = new GameConfig.Board(b.size(), visionRadius, b.fogVisionRadius(),
+                b.missionInitial(), b.missionMax(), declareRadius, pullRadius);
+        return new GameConfig(c.schemaVersion(), c.gddVersion(), board, c.arena(), c.storm(), c.combat(),
+                c.ships(), c.weapons(), c.skills(), c.missions(), c.lighthouse(), c.terrain(), c.fire(),
+                c.smoke(), c.readingAids());
+    }
+
     /** Copia a config trocando a defesa da Manobra de Evasao. */
     public static GameConfig withEvasionDefense(GameConfig c, int defense) {
         java.util.Map<String, GameConfig.SkillSpec> skills = new java.util.LinkedHashMap<>(c.skills());

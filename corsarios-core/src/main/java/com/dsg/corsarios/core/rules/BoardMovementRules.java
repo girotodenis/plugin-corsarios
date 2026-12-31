@@ -71,6 +71,16 @@ public final class BoardMovementRules {
         return GridSupport.passablePredicate(sectors, boardSize, config);
     }
 
+    /** Passo valido de tabuleiro: setores adjacentes (8 vizinhos, Chebyshev = 1). */
+    public static boolean areAdjacent(Sector from, Sector to) {
+        if (from == null || to == null) {
+            return false;
+        }
+        int dx = Math.abs(from.x() - to.x());
+        int dy = Math.abs(from.y() - to.y());
+        return Math.max(dx, dy) == 1;
+    }
+
     private static GameConfig.ShipSpec requireShip(GameConfig config, String shipId) {
         if (config == null || config.ships() == null) {
             throw new IllegalArgumentException("config.ships ausente");

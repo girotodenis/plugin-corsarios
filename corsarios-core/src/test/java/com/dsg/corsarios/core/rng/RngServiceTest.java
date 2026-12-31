@@ -186,6 +186,30 @@ class RngServiceTest {
     }
 
     @Test
+    void nextIntComBoundForcaRejeicaoEAvancaCounterNaTentativaRejeitada() {
+        // bound = 2^30 + 1 = 1073741825. Faixa de 31 bits = 2^31; sobra = 2^31 %% bound = 1073741823;
+        // limite de aceitacao = 2^31 - 1073741823 = 1073741825 (metade da faixa).
+        int bound = (1 << 30) + 1;
+        long limit = 1_073_741_825L;
+        // Com seed 42 / board_init: counter 2 produz 1948076754 (>= limite -> REJEITADO, avanca para 3);
+        // counter 3 produz 1014659531 (< limite -> aceito; valor = 1014659531 %% bound = 1014659531).
+        RngCounters start = RngCounters.empty().withCounter(RngStreams.BOARD_INIT, 2L);
+        RngService.IntDraw draw = new RngService(42L).nextInt(RngStreams.BOARD_INIT, bound, start);
+        long rejectedAttempt = RngService.rawAt(42L, RngStreams.BOARD_INIT, 2L) >>> 33;
+        long acceptedAttempt = RngService.rawAt(42L, RngStreams.BOARD_INIT, 3L) >>> 33;
+        assertTrue(rejectedAttempt >= limit, "vetor deve forcar rejeicao na 1a tentativa");
+        assertTrue(acceptedAttempt < limit, "vetor deve aceitar na 2a tentativa");
+        assertEquals(1_014_659_531L, acceptedAttempt);
+        assertEquals(acceptedAttempt, draw.value());
+        assertEquals(4L, draw.counters().get(RngStreams.BOARD_INIT),
+                "counter avanca tambem na tentativa rejeitada (2 -> 3 rejeitada -> 4)");
+        // Repetir da mesma origem e deterministico.
+        RngService.IntDraw again = new RngService(42L).nextInt(RngStreams.BOARD_INIT, bound, start);
+        assertEquals(draw.value(), again.value());
+        assertEquals(draw.counters(), again.counters());
+    }
+
+    @Test
     void entradasInvalidasFalham() {
         RngService rng = new RngService(1L);
         assertThrows(IllegalArgumentException.class, () -> RngService.streamSeed(1L, ""));

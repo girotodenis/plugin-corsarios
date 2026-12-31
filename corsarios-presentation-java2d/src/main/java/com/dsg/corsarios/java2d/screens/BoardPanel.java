@@ -13,6 +13,7 @@ import com.dsg.corsarios.core.rules.BoardMovementRules;
 import com.dsg.corsarios.core.rules.EngagementRules;
 import com.dsg.corsarios.core.rules.VisibilityRules;
 import com.dsg.corsarios.java2d.ScreenActions;
+import com.dsg.corsarios.java2d.assets.ArtAssets;
 import com.dsg.corsarios.java2d.Textos;
 import com.dsg.corsarios.java2d.render.BoardRenderer;
 import com.dsg.corsarios.java2d.render.Pathfinder;
@@ -38,8 +39,12 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
+import java.awt.image.BufferedImage;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -170,6 +175,20 @@ public final class BoardPanel extends JPanel {
         });
 
         installKeyBindings();
+    }
+
+    @Override
+    protected void paintComponent(Graphics graphics) {
+        super.paintComponent(graphics);
+        BufferedImage bg = ArtAssets.background("menu");
+        if (bg == null) {
+            return;
+        }
+        Graphics2D g = (Graphics2D) graphics.create();
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        ArtAssets.drawCover(g, bg, 0, 0, getWidth(), getHeight());
+        ArtAssets.scrim(g, 0, 0, getWidth(), getHeight(), ThemeTokens.SEA_DEEP_DARK, 228, 240);
+        g.dispose();
     }
 
     private void installKeyBindings() {

@@ -20,6 +20,7 @@ import com.dsg.corsarios.core.rules.ArenaMovementRules;
 import com.dsg.corsarios.core.rules.DamageCalculator;
 import com.dsg.corsarios.core.rules.WeaponRules;
 import com.dsg.corsarios.java2d.ScreenActions;
+import com.dsg.corsarios.java2d.assets.ArtAssets;
 import com.dsg.corsarios.java2d.Textos;
 import com.dsg.corsarios.java2d.render.ArenaRenderer;
 import com.dsg.corsarios.java2d.render.Pathfinder;
@@ -36,6 +37,7 @@ import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.InputMap;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -44,9 +46,13 @@ import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -220,6 +226,20 @@ public final class ArenaPanel extends JPanel {
         });
 
         installKeyBindings();
+    }
+
+    @Override
+    protected void paintComponent(Graphics graphics) {
+        super.paintComponent(graphics);
+        BufferedImage bg = ArtAssets.background("menu");
+        if (bg == null) {
+            return;
+        }
+        Graphics2D g = (Graphics2D) graphics.create();
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        ArtAssets.drawCover(g, bg, 0, 0, getWidth(), getHeight());
+        ArtAssets.scrim(g, 0, 0, getWidth(), getHeight(), ThemeTokens.SEA_DEEP_DARK, 228, 240);
+        g.dispose();
     }
 
     private void installKeyBindings() {
@@ -564,6 +584,11 @@ public final class ArenaPanel extends JPanel {
                 }
                 JButton b = UiStyles.button(text, !supported || fired ? ThemeTokens.DISABLED
                         : weaponSlot == i ? ThemeTokens.AMBER : ThemeTokens.PARCHMENT);
+                BufferedImage wicon = ArtAssets.weaponIcon(weaponId, weaponSlot == i, !supported || fired);
+                if (wicon != null) {
+                    b.setIcon(new ImageIcon(scaleArt(wicon, 26, 26)));
+                    b.setIconTextGap(6);
+                }
                 b.setEnabled(supported && !fired);
                 int slot = i;
                 b.addActionListener(e -> {
@@ -589,6 +614,11 @@ public final class ArenaPanel extends JPanel {
                     text += " — F2";
                 }
                 JButton b = UiStyles.button(text, usable ? ThemeTokens.PA_AVAILABLE : ThemeTokens.DISABLED);
+                BufferedImage sicon = ArtAssets.skillIcon(skillId, usable, !usable);
+                if (sicon != null) {
+                    b.setIcon(new ImageIcon(scaleArt(sicon, 26, 26)));
+                    b.setIconTextGap(6);
+                }
                 b.setEnabled(usable);
                 int slot = j;
                 b.addActionListener(e -> useSkill(slot));
@@ -603,6 +633,21 @@ public final class ArenaPanel extends JPanel {
         cardsRow.revalidate();
         cardsRow.repaint();
         rebuildingCards = false;
+    }
+
+    private static BufferedImage scaleArt(BufferedImage src, int maxW, int maxH) {
+        if (src == null) {
+            return null;
+        }
+        double scale = Math.min(maxW / (double) src.getWidth(), maxH / (double) src.getHeight());
+        int w = Math.max(1, (int) Math.round(src.getWidth() * scale));
+        int h = Math.max(1, (int) Math.round(src.getHeight() * scale));
+        BufferedImage out = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+        java.awt.Graphics2D g = out.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g.drawImage(src, 0, 0, w, h, null);
+        g.dispose();
+        return out;
     }
 
     private void refreshButtons() {

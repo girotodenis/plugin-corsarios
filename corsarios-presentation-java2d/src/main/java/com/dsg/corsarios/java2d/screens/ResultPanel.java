@@ -4,6 +4,7 @@ import com.dsg.corsarios.core.config.GameConfig;
 import com.dsg.corsarios.core.model.MatchState;
 import com.dsg.corsarios.core.model.MatchStats;
 import com.dsg.corsarios.java2d.ScreenActions;
+import com.dsg.corsarios.java2d.assets.ArtAssets;
 import com.dsg.corsarios.java2d.Textos;
 import com.dsg.corsarios.java2d.theme.ThemeTokens;
 import com.dsg.corsarios.java2d.theme.UiStyles;
@@ -19,7 +20,12 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
+import java.awt.GradientPaint;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.GridBagLayout;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
 
 /**
  * Tela 5 — Resultado (greybox F1): motivo (vitória/derrota/empate 0×0), estatísticas mínimas,
@@ -29,6 +35,7 @@ import java.awt.GridBagLayout;
 public final class ResultPanel extends JPanel {
 
     private final ScreenActions actions;
+    private int lastWinner = -1;
     private final JLabel titleLabel = new JLabel("Resultado");
     private final JLabel reasonLabel = new JLabel(" ");
     private final JLabel statsLabel = new JLabel(" ");
@@ -42,9 +49,24 @@ public final class ResultPanel extends JPanel {
         UiStyles.applyScreen(this);
         setBackground(ThemeTokens.SEA_DEEP_DARK);
 
-        JPanel card = new JPanel();
+        JPanel card = new JPanel() {
+            @Override
+            protected void paintComponent(Graphics graphics) {
+                BufferedImage bg = ArtAssets.panel("dark");
+                if (bg == null) {
+                    graphics.setColor(ThemeTokens.PANEL);
+                    graphics.fillRect(0, 0, getWidth(), getHeight());
+                    return;
+                }
+                Graphics2D g = (Graphics2D) graphics.create();
+                g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+                g.setComposite(java.awt.AlphaComposite.getInstance(java.awt.AlphaComposite.SRC_OVER, 0.95f));
+                ArtAssets.drawNineSlice(g, bg, 0, 0, getWidth(), getHeight(), 28);
+                g.dispose();
+            }
+        };
+        card.setOpaque(false);
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
-        card.setBackground(ThemeTokens.PANEL);
         card.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(ThemeTokens.BRASS, 2, true),
                 BorderFactory.createEmptyBorder(34, 50, 34, 50)));
@@ -93,6 +115,7 @@ public final class ResultPanel extends JPanel {
         }
         // Resultado oficial vem do core (VictoryChecker): winner -1 em andamento, 0 P0, 1 P1, 2 empate.
         int winner = state.winner();
+        this.lastWinner = winner;
         String title;
         String reason;
         if (winner == 2) {
@@ -126,6 +149,28 @@ public final class ResultPanel extends JPanel {
                 + " · motivo " + (code == null ? "—" : code));
         revalidate();
         repaint();
+    }
+
+    @Override
+    protected void paintComponent(Graphics graphics) {
+        super.paintComponent(graphics);
+        Graphics2D g = (Graphics2D) graphics.create();
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        int w = getWidth();
+        int h = getHeight();
+        String key = lastWinner == 0 ? "result_victory" : lastWinner == 1 ? "result_defeat" : "menu";
+        BufferedImage bg = ArtAssets.background(key);
+        if (bg != null) {
+            ArtAssets.drawCover(g, bg, 0, 0, w, h);
+            ArtAssets.scrim(g, 0, 0, w, h, ThemeTokens.SEA_DEEP_DARK, 80, 190);
+        } else {
+            g.setPaint(new GradientPaint(0, 0, ThemeTokens.SEA_DEEP_DARK, 0, h, ThemeTokens.SEA_SHALLOW));
+            g.fillRect(0, 0, w, h);
+        }
+        g.setColor(ThemeTokens.withAlpha(ThemeTokens.BRASS, 130));
+        g.drawRect(18, 18, Math.max(0, w - 37), Math.max(0, h - 37));
+        g.dispose();
     }
 
     public String titleText() {

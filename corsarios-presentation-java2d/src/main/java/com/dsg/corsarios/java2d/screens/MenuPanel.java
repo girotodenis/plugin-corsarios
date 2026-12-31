@@ -1,5 +1,6 @@
 package com.dsg.corsarios.java2d.screens;
 
+import com.dsg.corsarios.java2d.assets.ArtAssets;
 import com.dsg.corsarios.java2d.theme.ThemeTokens;
 import com.dsg.corsarios.java2d.theme.UiStyles;
 
@@ -20,6 +21,7 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GridBagLayout;
 import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
 
 /**
  * Tela 1 — Menu Principal (greybox F1): Jogar / Sair. "Jogar" inicia nova partida (seed atual,
@@ -41,7 +43,22 @@ public final class MenuPanel extends JPanel {
         this.onQuit = onQuit;
         UiStyles.applyScreen(this);
 
-        JPanel card = new JPanel();
+        JPanel card = new JPanel() {
+            @Override
+            protected void paintComponent(Graphics graphics) {
+                BufferedImage bg = ArtAssets.panel("dark");
+                if (bg == null) {
+                    graphics.setColor(new Color(0x12, 0x2C, 0x3C, 205));
+                    graphics.fillRect(0, 0, getWidth(), getHeight());
+                    return;
+                }
+                Graphics2D g = (Graphics2D) graphics.create();
+                g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+                g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.94f));
+                ArtAssets.drawNineSlice(g, bg, 0, 0, getWidth(), getHeight(), 28);
+                g.dispose();
+            }
+        };
         card.setOpaque(false);
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
         card.setBorder(BorderFactory.createCompoundBorder(
@@ -53,7 +70,7 @@ public final class MenuPanel extends JPanel {
         title.setForeground(ThemeTokens.PARCHMENT);
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel subtitle = new JLabel("Estratégia tática naval em turnos · hotseat local · greybox Fase 1");
+        JLabel subtitle = new JLabel("Estratégia tática naval em turnos · hotseat local · v0.1.0");
         subtitle.setFont(ThemeTokens.sans(15, Font.PLAIN));
         subtitle.setForeground(ThemeTokens.MUTED);
         subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -160,20 +177,26 @@ public final class MenuPanel extends JPanel {
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         int w = getWidth();
         int h = getHeight();
-        g.setPaint(new GradientPaint(0, 0, ThemeTokens.SEA_DEEP_DARK, 0, h, ThemeTokens.SEA_SHALLOW));
-        g.fillRect(0, 0, w, h);
-        // Linhas de carta nautica (diagonais isometricas) e brilho de farol ao fundo
-        g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.10f));
-        g.setColor(ThemeTokens.FOAM);
-        for (int i = -h; i < w; i += 64) {
-            g.drawLine(i, 0, i + h, h);
-            g.drawLine(i + h, 0, i, h);
+        BufferedImage bg = ArtAssets.background("menu");
+        if (bg != null) {
+            g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            ArtAssets.drawCover(g, bg, 0, 0, w, h);
+            ArtAssets.scrim(g, 0, 0, w, h, ThemeTokens.SEA_DEEP_DARK, 55, 175);
+        } else {
+            g.setPaint(new GradientPaint(0, 0, ThemeTokens.SEA_DEEP_DARK, 0, h, ThemeTokens.SEA_SHALLOW));
+            g.fillRect(0, 0, w, h);
+            g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.10f));
+            g.setColor(ThemeTokens.FOAM);
+            for (int i = -h; i < w; i += 64) {
+                g.drawLine(i, 0, i + h, h);
+                g.drawLine(i + h, 0, i, h);
+            }
+            g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.16f));
+            g.setColor(ThemeTokens.LIGHTHOUSE_LIGHT);
+            g.fillOval(w - 260, 40, 220, 220);
+            g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1f));
         }
-        g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.16f));
-        g.setColor(ThemeTokens.LIGHTHOUSE_LIGHT);
-        g.fillOval(w - 260, 40, 220, 220);
-        g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1f));
-        g.setColor(ThemeTokens.withAlpha(ThemeTokens.BRASS_DARK, 120));
+        g.setColor(ThemeTokens.withAlpha(ThemeTokens.BRASS, 130));
         g.drawRect(18, 18, Math.max(0, w - 37), Math.max(0, h - 37));
         g.dispose();
     }

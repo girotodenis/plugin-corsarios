@@ -3,7 +3,9 @@ package com.dsg.corsarios.java2d.screens;
 import com.dsg.corsarios.core.command.BuildFleet;
 import com.dsg.corsarios.core.config.GameConfig;
 import com.dsg.corsarios.core.model.MatchState;
+import com.dsg.corsarios.core.model.Direction;
 import com.dsg.corsarios.core.rules.FleetValidator;
+import com.dsg.corsarios.java2d.assets.ArtAssets;
 import com.dsg.corsarios.java2d.ScreenActions;
 import com.dsg.corsarios.java2d.Textos;
 import com.dsg.corsarios.java2d.theme.ThemeTokens;
@@ -17,6 +19,7 @@ import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.ImageIcon;
 import javax.swing.JScrollPane;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 import java.awt.BorderLayout;
@@ -28,6 +31,7 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -108,8 +112,10 @@ public final class FleetBuilderPanel extends JPanel {
         add(north, BorderLayout.NORTH);
 
         cardsPanel.setLayout(new BoxLayout(cardsPanel, BoxLayout.Y_AXIS));
-        cardsPanel.setBackground(ThemeTokens.SEA_DEEP);
+        cardsPanel.setOpaque(false);
         JScrollPane scroll = new JScrollPane(cardsPanel);
+        scroll.setOpaque(false);
+        scroll.getViewport().setOpaque(false);
         scroll.getViewport().setBackground(ThemeTokens.SEA_DEEP);
         scroll.setBorder(BorderFactory.createEmptyBorder());
         scroll.getVerticalScrollBar().setUnitIncrement(18);
@@ -145,6 +151,20 @@ public final class FleetBuilderPanel extends JPanel {
         buildAddButtons();
     }
 
+    @Override
+    protected void paintComponent(Graphics graphics) {
+        super.paintComponent(graphics);
+        BufferedImage bg = ArtAssets.background("menu");
+        if (bg == null) {
+            return;
+        }
+        Graphics2D g = (Graphics2D) graphics.create();
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        ArtAssets.drawCover(g, bg, 0, 0, getWidth(), getHeight());
+        ArtAssets.scrim(g, 0, 0, getWidth(), getHeight(), ThemeTokens.SEA_DEEP_DARK, 225, 240);
+        g.dispose();
+    }
+
     private void buildAddButtons() {
         addButtonsPanel.removeAll();
         JLabel hint = UiStyles.label("Adicionar navio:", ThemeTokens.MUTED, ThemeTokens.sans(12, Font.PLAIN));
@@ -152,6 +172,11 @@ public final class FleetBuilderPanel extends JPanel {
         for (String classId : config.ships().keySet()) {
             GameConfig.ShipSpec spec = config.ships().get(classId);
             JButton b = UiStyles.button(spec.name() + " · " + spec.cost() + " pts", ThemeTokens.BRASS);
+            BufferedImage sprite = ArtAssets.ship(classId, 0, Direction.SE);
+            if (sprite != null) {
+                b.setIcon(new ImageIcon(scaleImage(sprite, 30, 30)));
+                b.setIconTextGap(6);
+            }
             b.addActionListener(e -> addShip(classId));
             addButtonsPanel.add(b);
         }
@@ -329,14 +354,36 @@ public final class FleetBuilderPanel extends JPanel {
     private JComponent buildDraftCard(int index) {
         Draft draft = drafts.get(index);
         GameConfig.ShipSpec spec = config.ships().get(draft.classId);
-        JPanel card = new JPanel();
+        JPanel card = new JPanel() {
+            @Override
+            protected void paintComponent(Graphics graphics) {
+                BufferedImage bg = ArtAssets.panel("dark");
+                if (bg == null) {
+                    graphics.setColor(ThemeTokens.PANEL);
+                    graphics.fillRect(0, 0, getWidth(), getHeight());
+                    return;
+                }
+                Graphics2D g = (Graphics2D) graphics.create();
+                g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+                g.setComposite(java.awt.AlphaComposite.getInstance(java.awt.AlphaComposite.SRC_OVER, 0.86f));
+                ArtAssets.drawNineSlice(g, bg, 0, 0, getWidth(), getHeight(), 26);
+                g.dispose();
+            }
+        };
+        card.setOpaque(false);
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
-        card.setBackground(ThemeTokens.PANEL);
         card.setBorder(UiStyles.titledBorder("Navio " + (index + 1) + " — " + spec.name()
                 + " (" + spec.cost() + " pts · PA " + spec.apBase() + " · Casco " + spec.hull()
                 + " · Velame " + spec.sail() + " · Mov " + spec.boardMove() + ")"));
         card.setAlignmentX(Component.LEFT_ALIGNMENT);
 
+        BufferedImage shipSprite = ArtAssets.ship(draft.classId, buildingPlayer == 1 ? 1 : 0, Direction.SE);
+        if (shipSprite != null) {
+            JLabel preview = new JLabel(new ImageIcon(scaleImage(shipSprite, 92, 92)));
+            preview.setAlignmentX(Component.LEFT_ALIGNMENT);
+            preview.setToolTipText(spec.name());
+            card.add(preview);
+        }
         JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 4));
         row.setOpaque(false);
         row.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -424,6 +471,21 @@ public final class FleetBuilderPanel extends JPanel {
             }
         }
         return "";
+    }
+
+    private static BufferedImage scaleImage(BufferedImage src, int maxW, int maxH) {
+        if (src == null) {
+            return null;
+        }
+        double scale = Math.min(maxW / (double) src.getWidth(), maxH / (double) src.getHeight());
+        int w = Math.max(1, (int) Math.round(src.getWidth() * scale));
+        int h = Math.max(1, (int) Math.round(src.getHeight() * scale));
+        BufferedImage out = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = out.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g.drawImage(src, 0, 0, w, h, null);
+        g.dispose();
+        return out;
     }
 
     /** Barra de orcamento 0..MAX_BUDGET (verde ok, ambar perto do limite, coral acima). */

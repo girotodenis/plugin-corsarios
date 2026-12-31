@@ -314,6 +314,31 @@ Implementado em worktree próprio (`plugin-corsarios-p7`, branch `feat/f1-p7-ass
 - **Testes novos (23):** `corsarios-app` — `AssetIdsTest` (3) e `AtlasParserValidatorTest` (12: inclui Reader do chamador não fechado); `corsarios-presentation-java2d` — `J2dAtlasLoaderTest` (8: carrega/corta o fixture e confere cores/dimensões, cache, coordenadas de desenho/âncora, desenho em `Graphics2D`, rotação 90° e 270°, streams do chamador não fechados + overload com `Options`, erros claros). Cobertura dos casos inválidos pedidos: id duplicado (frame e logicalId), frame referenciado inexistente, órfão, pivô fora do frame, âncora fora de 0..1, padding insuficiente/ausente/excedido, direção faltando em lote de navios, nome fora da convenção, `logicalId` inválido, JSON malformado.
 - **Dependência:** `corsarios-app/pom.xml` declara explicitamente `com.google.code.gson:gson` (mesmo artefato/versão já gerenciado no parent e já usado pelo core; continua relocado no shade do plugin — sem nova dependência externa).
 
+## Integração visual — artes da entrega F1 (branch `feat/f1-art-integration`)
+
+- **Entrega do Artista:** pacote `artes/entrega_f1/` (`manifest_f1.json`, `README_ENTREGA_F1.md`),
+  incluindo o kit **Bucaneiros** recolorido (64 sprites 8 direções 1x/2x) e os assets F1
+  (ilustrações de menu/resultado, tiles HD, farol, marcadores, UI textless, ícones 96x96, VFX).
+- **Recursos empacotados (`corsarios-presentation-java2d/src/main/resources/assets/art/`):**
+  `backgrounds/` (key art do menu, vitória, derrota), `tiles/` (mar profundo/raso/espuma, ilha,
+  rochedo, enseada, neblina, recife, tempestade, vento), `lighthouse/` (5 estados), `missions/`
+  (Pólvora e demais marcadores), `sprites/corsarios/` e `sprites/bucaneiros/` (4 cascos × 8 direções),
+  `ui/` (painéis, botões, cartas, barras, anéis, selos, pips e 123 ícones).
+- **`java2d.assets.ArtAssets`:** carrega os PNGs do classpath com cache (ImageIO, sem Swing/GL),
+  escolhe tiles por terreno com variação determinística de água, sprite por casco/direção/facção
+  (kit Bucaneiros próprio; fallback de tingimento se ausente), serve UI/ícones e oferece
+  `drawCover`/`drawNineSlice`/`drawAnchored`/`scrim`; `-Dcorsarios.art.disabled=true` desliga a arte
+  e mantém o greybox como fallback. `ArtAssetsTest` (4) cobre carregamento, kits, UI e fallback.
+- **Integração na apresentação:** `RenderSupport` usa tiles/ilha com recorte isométrico, farol
+  neutro, marcador de Pólvora, sprites 8 direções dos dois kits, anéis de facção/Brace/Evasão e
+  mantém marcadores de forma + rótulos de acessibilidade; `MenuPanel`/`ResultPanel` usam ilustrações
+  de fundo + scrim e painéis 9-slice; `FleetBuilderPanel` usa fundo suave, prévia dos cascos e
+  painéis 9-slice; `BoardPanel`/`ArenaPanel` têm fundo suave e ícones de armas/skills nas cartas;
+  `UiStyles` pinta botões com o kit de latão/contorno por estado; `ApPips` usa os pips de PA.
+- **Build da branch:** `./tools/build.sh` limpo verde com **291 testes** (core 216, app 20,
+  presentation-java2d 34, testing 12, plugin 5, `JarContentTest` 4), JAR `plugin-corsarios-0.1.0.jar`
+  (~17,7 MB) com as artes embarcadas. Capturas de prévia em `evidencias/art_integration/`.
+
 ## Pendências e status (F1-S7 / release v0.1.0)
 
 - **F1-P9 (GD/Produtor) — concluída em 31/12/2026:** D1–D22 ratificadas/assinadas na

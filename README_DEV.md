@@ -1,10 +1,10 @@
-# plugin-corsarios — Corsários vs Bucaneiros (Fase 1 · release v0.1.0)
+# plugin-corsarios — Corsários vs Bucaneiros (Fase 1 · release v0.1.1 — arte F1 sobre greybox)
 
 Plugin JAR do NexusMod (PF4J) com núcleo de regras determinístico em Java 25 e apresentação
 Java2D/Swing embutida no host. Build Maven multi-módulo alinhado ao `PLANO_EXECUCAO_TECNICA_v2.md`
 (§1.3 módulos/pacotes, §1.7 config v2) e à pasta `arquitetura/` (docs 01, 02, 05, 08, 13).
 
-Histórico local na `main` (sem push): F1-S1 `264466e` · F1-S2 `c214ffd` · F1-S3 `0fd05dc` · F1-S4 `e08362b` · F1-S5 `3262d88` · F1-S6 `d1c3124` · F1-P5 `4180bce` · F1-P6 `30755a1` · F1-P7 `5ca922f`. Preparação da release `v0.1.0` na árvore de trabalho (`README_DEV.md` + 8 poms `0.1.0`; commit/tag aguardam parecer do Arquiteto).
+Histórico local na `main` (sem push): F1-S1 `264466e` · F1-S2 `c214ffd` · F1-S3 `0fd05dc` · F1-S4 `e08362b` · F1-S5 `3262d88` · F1-S6 `d1c3124` · F1-P5 `4180bce` · F1-P6 `30755a1` · F1-P7 `5ca922f` · release `v0.1.0` `66decb9` (tag anotada `v0.1.0`) · integração de arte F1 `6e49b9e` · release `v0.1.1` (bump 8 poms + correções de UI; tag anotada `v0.1.1`).
 
 ## Estrutura
 
@@ -13,10 +13,10 @@ Histórico local na `main` (sem push): F1-S1 `264466e` · F1-S2 `c214ffd` · F1-
 | `corsarios-core` | Núcleo puro: config/layout (`GameConfig`, `ConfigLoader`, `ConfigValidator`, `LayoutLoader`), modelo (`MatchState`, `ArenaState`, `ShipState`, `BoardState`...), comandos/eventos, regras F1 (`core.rules`), fluxo (`ActionResolver`, `MatchFlow`, `StateHash`) e debug (`core.debug`). Dados versionados `src/main/resources/game_config.json` e `maps/layout_01.json` (raiz do JAR do plugin). |
 | `corsarios-app` | `GameSession` (dona do `MatchController`/`HumanInputSource`/`SwitchableRenderPort` da partida em memória), `MatchController`, `ReplayLog` (delega ao `MatchEventLog` JSON do core), portas/`HumanInputSource`, pipeline de assets F1-P7 (`app.assets`). Sem Swing/host. |
 | `corsarios-bot` | Esqueleto vazio do bot heurístico (F2). |
-| `corsarios-presentation-java2d` | `CorsariosScreenController` (`ControllerContent<JPanel>`) + `GameRootPanel` com 5 telas greybox (Menu, Montagem, Tabuleiro, Arena, Resultado) + `DebugConsolePanel`, widgets (Mesa Aberta, Prévia de Engajamento, DebugOverlay, PA), render isométrico/câmera/`TargetPreview`, `J2dAtlasLoader` (F1-P7). |
+| `corsarios-presentation-java2d` | `CorsariosScreenController` (`ControllerContent<JPanel>`) + `GameRootPanel` com 5 telas (Menu, Montagem, Tabuleiro, Arena, Resultado) desenhadas com artes da entrega F1 e fallback greybox (`-Dcorsarios.art.disabled=true`) + `DebugConsolePanel`, widgets (Mesa Aberta, Prévia de Engajamento, DebugOverlay, PA), render isométrico/câmera/`TargetPreview`, `ArtAssets` (artes F1), `J2dAtlasLoader` (F1-P7). |
 | `corsarios-presentation-gdx` | Esqueleto libGDX/LWJGL3 compilando (`com.dsg.corsarios.gdx.GdxMatchApp`, `Lwjgl3Launcher`); sem renderização. |
 | `corsarios-testing` | `ScenarioRunner` (13 cenários determinísticos em 3 execuções, hash golden), `TestSupport` e fixtures (`damage_vectors`, `movement_vectors`, `fleet_vectors`, 3 blueprints de teste, cenários). |
-| `corsarios-plugin` | Adaptador NexusMod/PF4J: `CorsariosPlugin`, `CorsariosScreenProvider` (`@Extension`), `HostAdapter`, `PluginRuntime`; `plugin.properties`; shade final. **artifactId `plugin-corsarios`** → `target/plugin-corsarios-0.1.0.jar`. |
+| `corsarios-plugin` | Adaptador NexusMod/PF4J: `CorsariosPlugin`, `CorsariosScreenProvider` (`@Extension`), `HostAdapter`, `PluginRuntime`; `plugin.properties`; shade final. **artifactId `plugin-corsarios`** → `target/plugin-corsarios-0.1.1.jar`. |
 | `tools/` | `test.sh`, `build.sh` e `settings.xml` do projeto. |
 
 ## Como rodar
@@ -26,7 +26,7 @@ Histórico local na `main` (sem push): F1-S1 `264466e` · F1-S2 `c214ffd` · F1-
 ./tools/build.sh     # clean verify: testes + package + shade + JarContentTest (fase verify)
 ```
 
-O JAR final sai em `corsarios-plugin/target/plugin-corsarios-0.1.0.jar`.
+O JAR final sai em `corsarios-plugin/target/plugin-corsarios-0.1.1.jar`.
 Instalação no host: copiar para `<NexusMod>/dist/target/NexusMod-app/plugins/` (hot deploy em até
 ~2 s) ou Configurações → Plugins → instalar por upload.
 
@@ -314,7 +314,7 @@ Implementado em worktree próprio (`plugin-corsarios-p7`, branch `feat/f1-p7-ass
 - **Testes novos (23):** `corsarios-app` — `AssetIdsTest` (3) e `AtlasParserValidatorTest` (12: inclui Reader do chamador não fechado); `corsarios-presentation-java2d` — `J2dAtlasLoaderTest` (8: carrega/corta o fixture e confere cores/dimensões, cache, coordenadas de desenho/âncora, desenho em `Graphics2D`, rotação 90° e 270°, streams do chamador não fechados + overload com `Options`, erros claros). Cobertura dos casos inválidos pedidos: id duplicado (frame e logicalId), frame referenciado inexistente, órfão, pivô fora do frame, âncora fora de 0..1, padding insuficiente/ausente/excedido, direção faltando em lote de navios, nome fora da convenção, `logicalId` inválido, JSON malformado.
 - **Dependência:** `corsarios-app/pom.xml` declara explicitamente `com.google.code.gson:gson` (mesmo artefato/versão já gerenciado no parent e já usado pelo core; continua relocado no shade do plugin — sem nova dependência externa).
 
-## Integração visual — artes da entrega F1 (branch `feat/f1-art-integration`)
+## Integração visual — artes da entrega F1 (integrada em `6e49b9e`; release v0.1.1)
 
 - **Entrega do Artista:** pacote `artes/entrega_f1/` (`manifest_f1.json`, `README_ENTREGA_F1.md`),
   incluindo o kit **Bucaneiros** recolorido (64 sprites 8 direções 1x/2x) e os assets F1
@@ -335,11 +335,17 @@ Implementado em worktree próprio (`plugin-corsarios-p7`, branch `feat/f1-p7-ass
   de fundo + scrim e painéis 9-slice; `FleetBuilderPanel` usa fundo suave, prévia dos cascos e
   painéis 9-slice; `BoardPanel`/`ArenaPanel` têm fundo suave e ícones de armas/skills nas cartas;
   `UiStyles` pinta botões com o kit de latão/contorno por estado; `ApPips` usa os pips de PA.
-- **Build da branch:** `./tools/build.sh` limpo verde com **291 testes** (core 216, app 20,
-  presentation-java2d 34, testing 12, plugin 5, `JarContentTest` 4), JAR `plugin-corsarios-0.1.0.jar`
+- **Correções de UI da v0.1.1 (ressalvas do Arquiteto):** `UiStyles.ArtButton` usa a arte de latão
+  como moldura externa e pinta uma face única de latão (mais clara no topo) atrás do rótulo,
+  garantindo contraste de "Jogar", "Pronto", "Revanche" e "Nova partida com seed" (antes o texto
+  cruzava a emenda de duas faixas do PNG); subtítulo do `MenuPanel` atualizado para `v0.1.1`.
+- **Dívidas F2 registradas:** migrar os PNGs diretos de `ArtAssets` para o pipeline atlas/catálogo
+  da F1-P7 e ligar os sprites 2x e as folhas de VFX (disparo/fogo/fumaça etc.).
+- **Build da release v0.1.1:** `./tools/build.sh` limpo verde com **291 testes** (core 216, app 20,
+  presentation-java2d 34, testing 12, plugin 5, `JarContentTest` 4), JAR `plugin-corsarios-0.1.1.jar`
   (~17,7 MB) com as artes embarcadas. Capturas de prévia em `evidencias/art_integration/`.
 
-## Pendências e status (F1-S7 / release v0.1.0)
+## Pendências e status (F1-S7 / release v0.1.0 e incremento v0.1.1)
 
 - **F1-P9 (GD/Produtor) — concluída em 31/12/2026:** D1–D22 ratificadas/assinadas na
   `ATA_VALIDACAO_D1_D22.md` e em `DECISOES_TECNICAS.md` §9 (20 decisões aprovadas; D20/D21 com
@@ -352,17 +358,24 @@ Implementado em worktree próprio (`plugin-corsarios-p7`, branch `feat/f1-p7-ass
   Notas remanescentes para a F2 (não bloqueiam a F1): incorporar os ajustes de redação de D20/D21
   na matriz §2 antes de implementar essas camadas; erratum do GDD §5.2/§I.3; migrar
   `MIN_SPAWN_DISTANCE_FROM_SHIPS=3` para config na F2-S1; revisar tuning da poça de piche.
-- **CA-F1-10 — pendência de ambiente:** o smoke visual no AppImage real do NexusMod (carregar o JAR
-  `plugin-corsarios-0.1.0.jar`, abrir `corsarios.tela`, jogar as duas partidas hotseat de aceite a
-  60 fps estáveis em 1920×1080, log limpo, captura/vídeo) não é executável neste ambiente e deve ser
-  executado na máquina de desenvolvimento antes do relatório final/tag. Evidência local provisória
-  aceita: `JarContentTest` 4/4, JAR do plugin gerado, build verify com 287 testes, 13 cenários
-  determinísticos, pintura headless e 12 PNGs em `Documentos/corsarios_vs_bucaneiros/evidencias/`
-  (`EVIDENCIAS_F1-S6.md`), com `F1-S6` commitada (`d1c3124`) e `F1-P7` integrada (`5ca922f`).
+- **CA-F1-10 — concluído (aprovado com ressalvas, funcional):** smoke no host NexusMod real
+  (AppImage extraído em `/tmp/corsarios-host-smoke/squashfs-root`, Xwayland `:2`, janela 1920×1080,
+  `NEXUSMOD_HOME` temporário) com 2 partidas hotseat completas (vitória J1 /
+  `FROTA_INIMIGA_ANULADA` e empate 0×0 / `AMBAS_AS_FROTAS_ANULADAS`), Revanche abrindo Montagem
+  zerada, persistência de sessão em memória e log do plugin sem ERROR/Exception; evidências
+  `evidencias/HOST_SMOKE_CA-F1-10.md`, 18 PNGs `host_*.png` e `host_log_smoke.txt`. Ressalvas:
+  FPS não instrumentado/N-A no greybox Swing (repintura sob demanda; meta de 60 fps medida =
+  dívida/requisito F2/libGDX); AppImage extraído com `APPDIR`/runtime próprio sob Xwayland `:2` =
+  equivalente funcional ao montado; único WARN do log é do catálogo do host (`XmlSupport`
+  ISO-8859-1 vs UTF-8), não do jogo.
 - **libGDX desktop:** apenas esqueleto compilando = dívida da Fase 2 (não bloqueia o gate da F1).
 - **Persistência:** a partida é preservada em memória por carregamento do plugin/sessão do host;
   snapshot em disco/save = F2 (ADR-0009).
-- **F1-S7 (estabilização/entrega):** relatório de aceite em `RELATORIO_ACEITE_F1.md` (fora do repo);
-  versão `0.1.0` preparada nos 8 poms (JAR `plugin-corsarios-0.1.0.jar`); commit final de release e
-  tag anotada `v0.1.0` (local, sem push) aguardam parecer do Arquiteto; fechamento condicional ao
-  smoke CA-F1-10 na máquina de dev e à aprovação final do relatório.
+- **F1-S7 (estabilização/entrega):** relatório de aceite em `RELATORIO_ACEITE_F1.md` (fora do
+  repo); release `v0.1.0` em `66decb9` com tag anotada local `v0.1.0` (sem push); gate F1
+  encerrado e Fase 2 liberada com dívidas F2.
+- **Incremento v0.1.1 (arte F1 sobre greybox):** integração das artes em `6e49b9e`, correções de
+  UI/bump para `0.1.1` e tag anotada local `v0.1.1` (sem push); fallback greybox mantido via
+  `-Dcorsarios.art.disabled=true`. Dívidas F2 de apresentação: migração dos PNGs diretos de
+  `ArtAssets` para o pipeline atlas/catálogo F1-P7, sprites 2x/VFX, FPS mensurável/GDX jogável,
+  snapshot em disco/save.

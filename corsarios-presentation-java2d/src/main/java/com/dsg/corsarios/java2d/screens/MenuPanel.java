@@ -70,7 +70,7 @@ public final class MenuPanel extends JPanel {
         title.setForeground(ThemeTokens.PARCHMENT);
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel subtitle = new JLabel("Estratégia tática naval em turnos · hotseat local · v0.1.0");
+        JLabel subtitle = new JLabel("Estratégia tática naval em turnos · hotseat local · v0.1.1");
         subtitle.setFont(ThemeTokens.sans(15, Font.PLAIN));
         subtitle.setForeground(ThemeTokens.MUTED);
         subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);

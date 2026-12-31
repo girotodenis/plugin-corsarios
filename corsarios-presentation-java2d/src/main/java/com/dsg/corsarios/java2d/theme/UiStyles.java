@@ -7,9 +7,11 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Font;
+import java.awt.GradientPaint;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
@@ -113,20 +115,66 @@ public final class UiStyles {
                     : getModel().isPressed() ? "pressionado"
                     : getModel().isRollover() ? "ativo" : "normal";
             BufferedImage bg = ArtAssets.button(kind, state);
-            if (bg != null) {
-                Graphics2D g = (Graphics2D) graphics.create();
-                g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            Graphics2D g = (Graphics2D) graphics.create();
+            g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            if ("latao".equals(kind)) {
+                paintBrassFace(g, bg, state);
+            } else if (bg != null) {
                 int corner = Math.max(10, Math.min(26, getHeight() / 2 - 4));
                 ArtAssets.drawNineSlice(g, bg, 0, 0, getWidth(), getHeight(), corner);
-                g.dispose();
             } else {
-                java.awt.Graphics2D g = (java.awt.Graphics2D) graphics.create();
                 g.setColor(getBackground());
                 g.fillRoundRect(0, 0, getWidth(), getHeight(), 8, 8);
-                g.dispose();
             }
+            g.dispose();
             // pinta apenas texto/icone/foco (sem o fundo do BasicButtonUI)
             super.paintComponent(graphics);
+        }
+
+        /**
+         * Botao de latao: o PNG do kit tem duas faixas (vidro translucido em cima e latao
+         * embaixo) e, em botoes baixos, a emenda/ornamento cruza o rotulo deixando parte do
+         * texto sem contraste. A arte fica como moldura externa e o miolo recebe uma face unica
+         * de latao (mais clara no topo) atras do texto, legivel em todos os estados.
+         */
+        private void paintBrassFace(Graphics2D g, BufferedImage bg, String state) {
+            int w = getWidth();
+            int h = getHeight();
+            if (w <= 0 || h <= 0) {
+                return;
+            }
+            if (bg != null) {
+                int corner = Math.max(10, Math.min(26, h / 2 - 4));
+                ArtAssets.drawNineSlice(g, bg, 0, 0, w, h, corner);
+            }
+            int inset = bg != null ? 3 : 0;
+            int faceW = w - 2 * inset;
+            int faceH = h - 2 * inset;
+            if (faceW <= 2 || faceH <= 2) {
+                return;
+            }
+            int arc = Math.max(8, Math.min(20, faceH - 4));
+            Color top = switch (state) {
+                case "pressionado" -> new Color(0xBC9146);
+                case "desabilitado" -> new Color(0xA79570);
+                case "ativo" -> new Color(0xF2D28C);
+                default -> new Color(0xE4BE70);
+            };
+            Color bottom = switch (state) {
+                case "pressionado" -> new Color(0x946B2E);
+                case "desabilitado" -> new Color(0x80705A);
+                case "ativo" -> new Color(0xCDA050);
+                default -> new Color(0xBE9040);
+            };
+            g.setPaint(new GradientPaint(0, inset, top, 0, h - inset, bottom));
+            g.fillRoundRect(inset, inset, faceW, faceH, arc, arc);
+            g.setColor(new Color(0x3A2C1B));
+            g.setStroke(new BasicStroke(1.2f));
+            g.drawRoundRect(inset, inset, faceW - 1, faceH - 1, arc, arc);
+            g.setColor(new Color(255, 255, 255, "desabilitado".equals(state) ? 22 : 46));
+            g.setStroke(new BasicStroke(1f));
+            g.drawRoundRect(inset + 2, inset + 2, faceW - 5, faceH - 5,
+                    Math.max(4, arc - 4), Math.max(4, arc - 4));
         }
     }
 }

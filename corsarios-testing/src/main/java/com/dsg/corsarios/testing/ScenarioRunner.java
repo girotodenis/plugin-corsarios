@@ -77,7 +77,8 @@ public final class ScenarioRunner {
             SCENARIO_DIR + "arena_evasion.json",
             SCENARIO_DIR + "arena_deploy.json",
             SCENARIO_DIR + "slice_full_match.json",
-            SCENARIO_DIR + "return_persistence.json"
+            SCENARIO_DIR + "return_persistence.json",
+            SCENARIO_DIR + "arena_mortar_mutual_draw.json"
     );
     public static final int RUNS = 3;
 

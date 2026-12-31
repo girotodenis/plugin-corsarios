@@ -41,5 +41,6 @@ public enum EventType {
     ArenaEnded,
     ArenaHarvested,
     MatchEnded,
+    MatchClosed,
     CommandRejected
 }

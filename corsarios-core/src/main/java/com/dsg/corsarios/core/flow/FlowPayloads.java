@@ -161,6 +161,22 @@ final class FlowPayloads {
         return of("shipId", shipId, "owner", owner, "cell", sector(cell));
     }
 
+    static Map<String, Object> arenaHarvested(int round, int arenaWinner, String arenaReason,
+                                              List<String> returnedShips, List<String> removedShips,
+                                              Map<String, List<String>> consumedBonuses) {
+        return of("round", round, "arenaWinner", arenaWinner, "arenaReason", arenaReason,
+                "returnedShips", List.copyOf(returnedShips), "removedShips", List.copyOf(removedShips),
+                "consumedBonuses", consumedBonuses);
+    }
+
+    static Map<String, Object> matchEnded(int winner, String result, String reason, int round) {
+        return of("winner", winner, "result", result, "reason", reason, "round", round);
+    }
+
+    static Map<String, Object> matchClosed(int winner, int round) {
+        return of("winner", winner, "round", round);
+    }
+
     private static Map<String, Object> breakdown(DamageCalculator.Breakdown b) {
         return of("baseDamage", b.baseDamage(), "angle", b.angle().name(), "angleFactor", b.angleFactor(),
                 "powder", b.powder(), "powderFactor", b.powderFactor(), "evasion", b.evasion(),

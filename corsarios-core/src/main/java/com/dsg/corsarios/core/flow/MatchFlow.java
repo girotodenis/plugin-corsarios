@@ -15,12 +15,17 @@ import com.dsg.corsarios.core.model.RngCounters;
 import com.dsg.corsarios.core.model.Sector;
 import com.dsg.corsarios.core.model.ShipState;
 import com.dsg.corsarios.core.rng.RngService;
+import com.dsg.corsarios.core.model.FleetEntry;
+import com.dsg.corsarios.core.model.MatchStats;
 import com.dsg.corsarios.core.rules.EngagementRules;
 import com.dsg.corsarios.core.rules.MissionRules;
+import com.dsg.corsarios.core.rules.VictoryChecker;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -45,6 +50,12 @@ public final class MatchFlow {
 
     public record ArenaStartOutcome(MatchState state, List<DomainEvent> events) {
         public ArenaStartOutcome {
+            events = events == null ? List.of() : List.copyOf(events);
+        }
+    }
+
+    public record HarvestOutcome(MatchState state, List<DomainEvent> events) {
+        public HarvestOutcome {
             events = events == null ? List.of() : List.copyOf(events);
         }
     }
@@ -177,6 +188,106 @@ public final class MatchFlow {
         drafts.add(DomainEvent.draft(EventType.ArenaRosterBuilt,
                 FlowPayloads.arenaRosterBuilt(attacker, defender, blueprintId, rosterOrder, deploymentOrder)));
         return new ArenaStartOutcome(next, drafts);
+    }
+
+    /**
+     * Colheita/retorno da arena (F1-S5, CA-F1-07) — executada em ARENA_HARVEST:
+     * <ol>
+     *   <li>remove os navios afundados de {@code ships} e das {@code fleets};</li>
+     *   <li>consome os bonus de missao de tipo COMBAT (ex.: Polvora) dos navios sobreviventes que
+     *       participaram da arena, mesmo sem uso; bonus de informacao permanecem;</li>
+     *   <li>persiste Casco/Velame dos sobreviventes no proprio {@code ShipState} (fonte unica),
+     *       mantendo posicao e proa no tabuleiro; Evasao/Brace/PA sao de {@code ArenaState},
+     *       que e descartado (resets completos);</li>
+     *   <li>atualiza MatchStats (arenasPlayed, shipsSunk, rounds);</li>
+     *   <li>avalia VictoryChecker: se a frota global de um lado zerou, vai a RESULT com
+     *       {@code winner}/{@code endReason} e emite MatchEnded; senao volta a BOARD_TURN do
+     *       mesmo jogador ativo (atacante que declarou), com {@code activeShipId=null}, para
+     *       continuar ativando os navios restantes.</li>
+     * </ol>
+     * {@code ArenaState} e limpo ({@code MatchState.arena=null}) de forma deterministica.
+     */
+    public static HarvestOutcome harvestArena(MatchState state, int arenaWinner, String arenaReason,
+                                              GameConfig config) {
+        if (state == null || config == null) {
+            throw new IllegalArgumentException("state e config obrigatorios");
+        }
+        if (state.phase() != MatchPhase.ARENA_HARVEST || state.arena() == null) {
+            throw new IllegalStateException("harvestArena exige fase ARENA_HARVEST com ArenaState presente");
+        }
+        ArenaState arena = state.arena();
+        Set<String> rosterIds = new HashSet<>();
+        for (ArenaShipState a : arena.ships()) {
+            rosterIds.add(a.shipId());
+        }
+        List<String> removed = new ArrayList<>();
+        List<String> returned = new ArrayList<>();
+        List<ShipState> survivingShips = new ArrayList<>();
+        Set<String> aliveIds = new HashSet<>();
+        Map<String, List<String>> consumedBonuses = new LinkedHashMap<>();
+        for (ShipState ship : state.ships()) {
+            boolean inRoster = rosterIds.contains(ship.id());
+            if (ship.sunk()) {
+                if (inRoster) {
+                    removed.add(ship.id());
+                }
+                continue;
+            }
+            ShipState updated = ship;
+            if (inRoster) {
+                List<String> kept = new ArrayList<>();
+                List<String> consumed = new ArrayList<>();
+                for (String bonus : ship.missionBonuses()) {
+                    GameConfig.MissionSpec spec = config.missions() == null ? null : config.missions().get(bonus);
+                    if (spec != null && "COMBAT".equals(spec.type())) {
+                        consumed.add(bonus);
+                    } else {
+                        kept.add(bonus);
+                    }
+                }
+                if (!consumed.isEmpty()) {
+                    updated = ship.withMissionBonuses(kept);
+                    consumedBonuses.put(ship.id(), List.copyOf(consumed));
+                }
+                returned.add(ship.id());
+            }
+            survivingShips.add(updated);
+            aliveIds.add(updated.id());
+        }
+        List<List<FleetEntry>> newFleets = new ArrayList<>(2);
+        for (int p = 0; p <= 1; p++) {
+            List<FleetEntry> entries = new ArrayList<>();
+            for (FleetEntry entry : state.fleetOf(p)) {
+                if (aliveIds.contains(entry.shipId())) {
+                    entries.add(entry);
+                }
+            }
+            newFleets.add(List.copyOf(entries));
+        }
+        MatchStats stats = state.stats()
+                .withArenasPlayed(state.stats().arenasPlayed() + 1)
+                .withShipsSunk(state.stats().shipsSunk() + removed.size())
+                .withRounds(Math.max(state.stats().rounds(), state.round()));
+        MatchState candidate = state.withFleetsAndShips(newFleets, survivingShips)
+                .withStats(stats)
+                .withArena(null);
+        List<DomainEvent> drafts = new ArrayList<>();
+        drafts.add(DomainEvent.draft(EventType.ArenaHarvested,
+                FlowPayloads.arenaHarvested(state.round(), arenaWinner, arenaReason, returned, removed,
+                        consumedBonuses)));
+        VictoryChecker.VictoryEvaluation evaluation = VictoryChecker.evaluate(candidate);
+        MatchState next;
+        if (evaluation.matchEnded()) {
+            next = candidate.withOutcome(evaluation.winner(), evaluation.reason())
+                    .withPhase(MatchPhase.RESULT, state.round(), state.initiativePlayer(), -1);
+            drafts.add(DomainEvent.draft(EventType.MatchEnded,
+                    FlowPayloads.matchEnded(evaluation.winner(), evaluation.result().name(), evaluation.reason(),
+                            state.round())));
+        } else {
+            next = candidate.withPhase(MatchPhase.BOARD_TURN, state.round(), state.initiativePlayer(),
+                    arena.attackerPlayer());
+        }
+        return new HarvestOutcome(next, drafts);
     }
 
     /**

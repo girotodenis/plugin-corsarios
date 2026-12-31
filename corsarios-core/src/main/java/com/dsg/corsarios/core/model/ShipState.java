@@ -105,9 +105,15 @@ public record ShipState(
     }
 
     /**
+     * Copia o navio com a lista de bonus de missao informada (normalizada em ordem canonica).
      * Aplica um bonus de missao: max. 1 por tipo; um novo bonus do mesmo tipo substitui o anterior
      * (conjunto, sem acumular). Retorna o novo estado do navio.
      */
+    public ShipState withMissionBonuses(List<String> bonuses) {
+        return new ShipState(id, owner, classId, name, hull, hullMax, sail, sailMax, weaponIds, skillIds,
+                bowHeading, boardPos, normalizeBonuses(bonuses), activatedThisTurn, movedThisActivation, sunk);
+    }
+
     public ShipState addMissionBonus(String missionType) {
         if (missionType == null || missionType.isBlank()) {
             throw new IllegalArgumentException("tipo de missao obrigatorio");

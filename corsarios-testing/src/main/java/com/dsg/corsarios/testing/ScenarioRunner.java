@@ -75,7 +75,9 @@ public final class ScenarioRunner {
             SCENARIO_DIR + "arena_mortar_friendly_fire.json",
             SCENARIO_DIR + "arena_brace.json",
             SCENARIO_DIR + "arena_evasion.json",
-            SCENARIO_DIR + "arena_deploy.json"
+            SCENARIO_DIR + "arena_deploy.json",
+            SCENARIO_DIR + "slice_full_match.json",
+            SCENARIO_DIR + "return_persistence.json"
     );
     public static final int RUNS = 3;
 
@@ -247,6 +249,19 @@ public final class ScenarioRunner {
                     && expect.get("initiativePlayer").getAsInt() != first.finalState().initiativePlayer()) {
                 failures.add("initiativePlayer esperado " + expect.get("initiativePlayer").getAsInt() + " != "
                         + first.finalState().initiativePlayer());
+            }
+            if (expect.has("winner")) {
+                int expectedWinner = expect.get("winner").getAsInt();
+                if (first.finalState().winner() != expectedWinner) {
+                    failures.add("winner esperado " + expectedWinner + " != " + first.finalState().winner());
+                }
+            }
+            if (expect.has("endReason")) {
+                String expectedReason = expect.get("endReason").isJsonNull() ? null
+                        : expect.get("endReason").getAsString();
+                if (!java.util.Objects.equals(expectedReason, first.finalState().endReason())) {
+                    failures.add("endReason esperado " + expectedReason + " != " + first.finalState().endReason());
+                }
             }
             if (expect.has("missionCount") && first.finalState().board() != null
                     && expect.get("missionCount").getAsInt() != first.finalState().board().missions().size()) {

@@ -42,13 +42,15 @@ class StateHashTest {
     @Test
     void jsonCanonicoEHashGoldenDoEstadoInicial() {
         MatchState initial = MatchState.initial(42L, "layout_01");
-        String expectedJson = "{\"activePlayer\":-1,\"activeShipId\":null,\"arena\":null,\"board\":null,\"eventSeq\":0,"
+        String expectedJson = "{\"activePlayer\":-1,\"activeShipId\":null,\"arena\":null,\"board\":null,"
+                + "\"endReason\":null,\"eventSeq\":0,"
                 + "\"fleets\":[[],[]],\"initiativePlayer\":-1,\"mapId\":\"layout_01\",\"phase\":\"FLEET_BUILD\","
                 + "\"rngCounters\":{\"counters\":{}},\"round\":0,\"schemaVersion\":\"1.0\",\"seed\":42,"
-                + "\"ships\":[],\"stats\":{\"engagements\":0,\"missionsCollected\":0,\"missionsSpawned\":0,"
-                + "\"moves\":0}}";
+                + "\"ships\":[],\"stats\":{\"arenasPlayed\":0,\"damageDealt\":0,\"engagements\":0,"
+                + "\"missionsCollected\":0,\"missionsSpawned\":0,\"moves\":0,\"rounds\":0,\"shipsSunk\":0},"
+                + "\"winner\":-1}";
         assertEquals(expectedJson, StateHash.canonicalJson(initial));
-        assertEquals("09afe147148d82a9c8279f5b0537070acc5ede5a096e8ae50d11d6dbff91a19a", StateHash.of(initial));
+        assertEquals("9810dc10982e5fd1882e1b01781aa9b5a7bc5bca983796fadbdcce373cfa862a", StateHash.of(initial));
         assertEquals(64, StateHash.of(initial).length());
     }
 
@@ -62,7 +64,7 @@ class StateHashTest {
         assertEquals(2, state.board().missions().size());
         assertEquals(7L, state.eventSeq());
         assertEquals(2, state.stats().missionsSpawned());
-        assertEquals("f76cfbebc066b7ae1de3d13b73a58b46b458300d59e49b01826c4c09ada9fb16", StateHash.of(state));
+        assertEquals("22020d9fe0279220cb05cb5b784062200b35fea71ef37bc880951773ed42dcd9", StateHash.of(state));
         // O JSON canonico cobre frotas, navios, tabuleiro, missoes, estatisticas e RNG.
         String json = StateHash.canonicalJson(state);
         assertTrue(json.contains("\"fleets\":"), json);
@@ -112,6 +114,10 @@ class StateHashTest {
         assertNotEquals(h, StateHash.of(base.withRngCounters(RngCounters.empty().withCounter("board_init", 1L))),
                 "rngCounters");
         assertNotEquals(h, StateHash.of(base.withStats(MatchStats.empty().withMoves(1))), "stats");
+        assertNotEquals(h, StateHash.of(base.withOutcome(0, "FROTA_INIMIGA_ANULADA")), "winner/endReason");
+        assertNotEquals(StateHash.of(base.withOutcome(0, "FROTA_INIMIGA_ANULADA")),
+                StateHash.of(base.withOutcome(1, "FROTA_PROPRIA_ANULADA")), "winner valor");
+        assertNotEquals(StateHash.of(base.withOutcome(0, "A")), StateHash.of(base.withOutcome(0, "B")), "motivo");
         assertNotEquals(h, StateHash.of(base.withBoard(com.dsg.corsarios.core.model.BoardState.fromLayout(LAYOUT))),
                 "board");
 
@@ -196,9 +202,10 @@ class StateHashTest {
         assertThrows(IllegalArgumentException.class, () -> MatchStateCodec.fromJson(""));
         assertThrows(IllegalArgumentException.class, () -> new MatchState("1.0", 1L, "layout_01",
                 MatchPhase.FLEET_BUILD, -1, -1, -1, null, 0L, RngCounters.empty(),
-                List.of(List.of(), List.of()), List.of(), null, MatchStats.empty(), null));
+                List.of(List.of(), List.of()), List.of(), null, MatchStats.empty(), null, -1, null));
         assertThrows(IllegalArgumentException.class, () -> new MatchState("1.0", 1L, "layout_01",
                 MatchPhase.FLEET_BUILD, 0, -1, -1, null, 0L, RngCounters.empty(),
-                List.of(List.of()), List.of(), null, MatchStats.empty(), null));
+                List.of(List.of()), List.of(), null, MatchStats.empty(), null, -1, null));
+        assertThrows(IllegalArgumentException.class, () -> MatchState.initial(1L, "layout_01").withOutcome(3, "x"));
     }
 }

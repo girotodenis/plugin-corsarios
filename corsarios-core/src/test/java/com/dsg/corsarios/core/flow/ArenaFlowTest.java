@@ -772,7 +772,7 @@ class ArenaFlowTest {
     }
 
     @Test
-    void afundamentoEmiteShipSunkEEncerraAArenaEmARENA_HARVEST() {
+    void afundamentoEmiteShipSunkEEncerraAArenaEmARENA_HARVESTEResolveParaResult() {
         MatchState board = TestStates.startBoard(1L,
                 List.of(escuna(List.of("canhao_leve"), List.of())),
                 List.of(escuna(List.of("canhao_leve"), List.of())));
@@ -782,8 +782,10 @@ class ArenaFlowTest {
                 TestStates.arenaShip(board, "p0_escuna_1", 5, 8, Direction.S),
                 TestStates.arenaShip(board, "p1_escuna_1", 5, 4, Direction.E)));
         Resolution r = TestStates.apply(arena, new FireWeapon("p0_escuna_1", 0, new Sector(5, 4)));
+        // F1-S5: ArenaEnded -> colheita automatica (ARENA_HARVEST) -> MatchEnded; P1 era a unica nave da frota.
         assertEquals(List.of(EventType.ActivationStarted, EventType.WeaponFired, EventType.APSpent,
-                EventType.DamageApplied, EventType.ShipSunk, EventType.ArenaEnded), types(r));
+                EventType.DamageApplied, EventType.ShipSunk, EventType.ArenaEnded, EventType.ArenaHarvested,
+                EventType.MatchEnded), types(r));
         DomainEvent dmg = r.events().get(3);
         assertEquals(15, dmg.get("amount"));
         assertEquals(10, dmg.get("hpBefore"));
@@ -796,18 +798,39 @@ class ArenaFlowTest {
         assertEquals(0, arenaEnded.get("winner"));
         assertEquals("FROTA_ANULADA", arenaEnded.get("reason"));
         assertEquals(1, arenaEnded.get("round"));
+        DomainEvent harvested = r.events().get(6);
+        assertEquals(List.of("p0_escuna_1"), harvested.get("returnedShips"));
+        assertEquals(List.of("p1_escuna_1"), harvested.get("removedShips"));
+        DomainEvent ended = r.events().get(7);
+        assertEquals(0, ended.get("winner"));
+        assertEquals("VICTORY", ended.get("result"));
+        assertEquals("FROTA_INIMIGA_ANULADA", ended.get("reason"));
 
         MatchState after = r.state();
-        assertEquals(MatchPhase.ARENA_HARVEST, after.phase());
+        assertEquals(MatchPhase.RESULT, after.phase());
+        assertEquals(0, after.winner());
+        assertEquals("FROTA_INIMIGA_ANULADA", after.endReason());
+        assertEquals(-1, after.activePlayer());
         assertEquals(null, after.activeShipId());
-        ShipState sunkShip = after.findShip("p1_escuna_1").orElseThrow();
-        assertTrue(sunkShip.sunk());
-        assertEquals(0, sunkShip.hull());
-        assertTrue(after.arena() != null && after.arena().ships().size() == 2, "roster permanece para F1-S5");
-        // Estado ARENA_HARVEST e gancho/stub: novos comandos de arena sao rejeitados sem mutar.
+        assertEquals(null, after.arena(), "ArenaState e limpo na colheita");
+        assertTrue(after.findShip("p1_escuna_1").isEmpty(), "afundado removido de ships");
+        assertTrue(after.fleetOf(1).isEmpty(), "afundado removido da frota");
+        assertEquals(1, after.fleetOf(0).size());
+        assertEquals(1, after.stats().arenasPlayed());
+        assertEquals(1, after.stats().shipsSunk());
+        assertEquals(10, after.stats().damageDealt(), "dano efetivo ao Casco: 10 (hpBefore - hpAfter)");
+        assertEquals(1, after.stats().rounds());
+        // RESULT congela o estado: comandos de tabuleiro/arena sao rejeitados sem mutar.
         rejected(after, new FireWeapon("p0_escuna_1", 0, new Sector(5, 4)), RejectReason.FASE_INVALIDA);
         rejected(after, new EndTurn(0), RejectReason.FASE_INVALIDA);
         rejected(after, new EndActivation("p0_escuna_1"), RejectReason.FASE_INVALIDA);
+        rejected(after, new MoveShip("p0_escuna_1", List.of(new Sector(5, 7))), RejectReason.FASE_INVALIDA);
+        // CONFIRM_RESULT e o unico comando aceito em RESULT: emite MatchClosed e mantem a fase/resultado.
+        Resolution closed = TestStates.apply(after, new com.dsg.corsarios.core.command.ConfirmResult());
+        assertEquals(List.of(EventType.MatchClosed), types(closed));
+        assertEquals(MatchPhase.RESULT, closed.state().phase());
+        assertEquals(0, closed.state().winner());
+        assertEquals(after.eventSeq() + 1L, closed.state().eventSeq());
     }
 
     @Test

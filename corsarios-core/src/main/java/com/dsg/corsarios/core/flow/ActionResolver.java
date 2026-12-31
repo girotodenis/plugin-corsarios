@@ -90,8 +90,7 @@ public final class ActionResolver {
             case RotateShip cmd -> handleRotateShipArena(state, cmd, config);
             case FireWeapon cmd -> handleFireWeaponArena(state, cmd, config);
             case UseSkill cmd -> handleUseSkillArena(state, cmd, config);
-            case ConfirmResult cmd -> reject(state, RejectReason.RESULTADO_NAO_DISPONIVEL,
-                    "nao ha tela de resultado na F1-S4", commandName(cmd));
+            case ConfirmResult cmd -> handleConfirmResult(state);
         };
     }
 
@@ -518,7 +517,8 @@ public final class ActionResolver {
                 FlowPayloads.shipMoved(check.ship(), as.pos(), current, steps)));
         drafts.add(DomainEvent.draft(EventType.APSpent,
                 FlowPayloads.apSpent(moved.shipId(), steps, moved.apRemaining())));
-        MatchState next = work.withArena(arena.withShip(moved));
+        MatchState next = work.withArena(arena.withShip(moved))
+                .withStats(work.stats().withMoves(work.stats().moves() + 1));
         return success(state, next, drafts);
     }
 
@@ -705,7 +705,10 @@ public final class ActionResolver {
             ShipState damaged = hit.sunk()
                     ? targetShip.withHull(hit.hpAfter()).withSunk(true)
                     : targetShip.withHull(hit.hpAfter());
-            work = work.withShip(damaged);
+            // shipsSunk e contabilizado na colheita da arena (removed.size()) para nao contar em dobro.
+            MatchStats hitStats = work.stats()
+                    .withDamageDealt(work.stats().damageDealt() + (hit.hpBefore() - hit.hpAfter()));
+            work = work.withShip(damaged).withStats(hitStats);
             // Todas as cargas de Brace do alvo sao consumidas no ataque recebido, mesmo com dano 0.
             work = work.withArena(work.arena().withShip(currentTargetArena.withBrace(0)));
             drafts.add(DomainEvent.draft(EventType.DamageApplied,
@@ -727,14 +730,18 @@ public final class ActionResolver {
         int alive0 = aliveInArena(work, 0);
         int alive1 = aliveInArena(work, 1);
         if (alive0 == 0 || alive1 == 0) {
-            int winner = (alive0 == 0 && alive1 == 0) ? -1 : (alive0 == 0 ? 1 : 0);
-            String reason = (alive0 == 0 && alive1 == 0) ? "AMBOS_ANULADOS" : "FROTA_ANULADA";
-            MatchState ended = work
-                    .withPhase(MatchPhase.ARENA_HARVEST, state.round(), state.initiativePlayer(), work.activePlayer())
-                    .withActive(work.activePlayer(), null);
-            work = ended;
+            int arenaWinner = (alive0 == 0 && alive1 == 0) ? -1 : (alive0 == 0 ? 1 : 0);
+            String arenaReason = (alive0 == 0 && alive1 == 0) ? "AMBOS_ANULADOS" : "FROTA_ANULADA";
+            int arenaRound = work.arena().round();
             drafts.add(DomainEvent.draft(EventType.ArenaEnded,
-                    FlowPayloads.of("winner", winner, "reason", reason, "round", work.arena().round())));
+                    FlowPayloads.of("winner", arenaWinner, "reason", arenaReason, "round", arenaRound)));
+            // ARENA_HARVEST -> colheita/retorno deterministico (F1-S5): limpa ArenaState e vai a
+            // BOARD_TURN (mesmo jogador ativo) ou RESULT.
+            work = work.withPhase(MatchPhase.ARENA_HARVEST, state.round(), state.initiativePlayer(),
+                    work.activePlayer()).withActive(work.activePlayer(), null);
+            MatchFlow.HarvestOutcome harvest = MatchFlow.harvestArena(work, arenaWinner, arenaReason, config);
+            work = harvest.state();
+            drafts.addAll(harvest.events());
         }
         return success(state, work, drafts);
     }
@@ -941,6 +948,16 @@ public final class ActionResolver {
             }
         }
         return count;
+    }
+
+    private static Resolution handleConfirmResult(MatchState state) {
+        if (state.phase() != MatchPhase.RESULT) {
+            return reject(state, RejectReason.RESULTADO_NAO_DISPONIVEL,
+                    "CONFIRM_RESULT apenas em RESULT", "CONFIRM_RESULT");
+        }
+        List<DomainEvent> drafts = new ArrayList<>();
+        drafts.add(DomainEvent.draft(EventType.MatchClosed, FlowPayloads.matchClosed(state.winner(), state.round())));
+        return success(state, state, drafts);
     }
 
     private static Resolution success(MatchState original, MatchState next, List<DomainEvent> drafts) {

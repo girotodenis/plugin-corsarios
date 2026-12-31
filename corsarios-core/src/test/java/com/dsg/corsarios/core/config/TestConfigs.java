@@ -24,4 +24,27 @@ public final class TestConfigs {
         }
         return r.config();
     }
+
+    /** Copia a config trocando os fatores de combate (para provar que as regras leem a config). */
+    public static GameConfig withCombat(GameConfig c, double bracePerCharge, double powderFactor,
+                                        double angleFrontal, double angleLateral, double angleRear) {
+        GameConfig.Combat combat = new GameConfig.Combat(bracePerCharge, powderFactor, c.combat().coveFactor(),
+                angleFrontal, angleLateral, angleRear);
+        return new GameConfig(c.schemaVersion(), c.gddVersion(), c.board(), c.arena(), c.storm(), combat,
+                c.ships(), c.weapons(), c.skills(), c.missions(), c.lighthouse(), c.terrain(), c.fire(),
+                c.smoke(), c.readingAids());
+    }
+
+    /** Copia a config trocando a defesa da Manobra de Evasao. */
+    public static GameConfig withEvasionDefense(GameConfig c, int defense) {
+        java.util.Map<String, GameConfig.SkillSpec> skills = new java.util.LinkedHashMap<>(c.skills());
+        GameConfig.SkillSpec old = skills.get("manobra_evasao");
+        skills.put("manobra_evasao", new GameConfig.SkillSpec(old.name(), old.cost(), old.apCost(), old.type(),
+                old.armor(), old.boardMoveBonus(), old.heal(), old.usesPerArena(), old.resetOnNewArena(),
+                defense, old.usesPerTurn(), old.range(), old.aoe(), old.durationTurns(),
+                old.maxActivePerShip(), old.blocksOnly(), old.untilStartOfNextTurn()));
+        return new GameConfig(c.schemaVersion(), c.gddVersion(), c.board(), c.arena(), c.storm(), c.combat(),
+                c.ships(), c.weapons(), skills, c.missions(), c.lighthouse(), c.terrain(), c.fire(),
+                c.smoke(), c.readingAids());
+    }
 }

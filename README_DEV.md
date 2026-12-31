@@ -66,10 +66,33 @@ aproveitar o cache local) resolvendo pelo Maven Central. O artefato
   Gson→`com.dsg.corsarios.shaded.gson`, `META-INF/services`, ausência de classes do host/PF4J/
   SLF4J/FlatLaf/libGDX/LWJGL e de Gson sem relocação, recursos obrigatórios).
 
+## F1-S2 — Regras puras (working tree, sem commit até validação do Arquiteto)
+
+Implementadas em `corsarios-core` (Java puro, sem IO/relógio/RNG de JDK):
+
+- `core.rules.FleetValidator` — montagem de frota (CA-F1-01), custos/slots lidos de `GameConfig`.
+- `core.rules.AngleRules` (+ `core.model.Direction`) — D1: 8 direções, wrap8, FRONTAL/LATERAL/POPA;
+  arma de arco (`ignoresAngle`/`kind=ARC`) força FRONTAL.
+- `core.rules.DamageCalculator` — subconjunto F1: `max(0, floor(base×ângulo×pólvora) − defesa − bracePorCarga×cargas)`;
+  Evasão e Pólvora vêm da config; todas as cargas de Brace são consumidas no ataque mesmo com dano 0.
+- `core.rules.RangeRules` — Chebyshev, alcance da config, hook `fogDense` para F2, área 3×3 recortada.
+- `core.rules.LineOfSight` — D2 supercover; origem/destino não bloqueiam; empate de quina inclui as
+  duas células laterais (se qualquer uma bloquear, bloqueia).
+- `core.rules.ArenaMovementRules` — D4–D5: `PA_turno = PA_Base + bônus`;
+  `PA_movimento_máx = min(PA_Base, max(0, Velame − Sobrecarga))` (bônus não eleva o teto);
+  90° grátis + giros extras a 1 PA; alcance de movimento em grade (BFS 8 vizinhos, ilha bloqueia).
+- `core.rules.BoardMovementRules` — F1: orçamento `min(boardMove, max(0, Velame))`, ilha intransponível.
+- `core.rng.RngService`/`RngStreams` + `core.model.RngCounters` — ADR-0012: stream seed =
+  SHA-256(`seed|stream`) primeiros 8 bytes; SplitMix64; contadores imutáveis no estado; consultas não consomem RNG.
+- `core.flow.StateHash` + `core.model.MatchState`/`MatchPhase` — JSON canônico e SHA-256 do estado mínimo.
+
+Fixture reutilizável: `corsarios-testing/src/main/resources/fixtures/damage_vectors.json` (Anexo A.1, vetores 1–12),
+verificada por `DamageVectorsFixtureTest`.
+
 ## Pendências declaradas
 
 - **Smoke visual no host NexusMod real** (carregar o JAR, abrir `corsarios.tela` e ver a tela vazia)
   não foi executado neste ambiente: o app host não está buildado/instalado aqui. O contrato foi
   verificado por testes e inspeção do JAR.
 - Módulo GDX apenas como esqueleto compilando; execução com display fica para F1-S6/F2.
-- Regras de jogo (F1-S2 em diante) ainda não implementadas — aguardando validação do Arquiteto.
+- F1-S3 em diante ainda não implementadas — aguardando validação do Arquiteto.

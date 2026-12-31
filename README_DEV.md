@@ -277,34 +277,25 @@ verificada por `DamageVectorsFixtureTest`.
   `DebugOverlayModel.of(state, selectedId).text()` e o `ReplayLog`/`MatchController` delega ao
   `MatchEventLog(Format.JSON)` — sem acoplar Swing ao core.
 
-## F1-P7 — Pipeline de assets: atlas JSON+PNG, âncoras/pivôs e validação (aprovada pelo Arquiteto; branch `feat/f1-p7-assets`, aguardando rebase/integração na main)
+## F1-P7 — Pipeline de assets: atlas JSON+PNG, âncoras/pivôs e validação (aprovada pelo Arquiteto; branch `feat/f1-p7-assets`, rebaseada sobre a main pós-F1-S6, aguardando merge)
 
-- Implementada em worktree separado (`plugin-corsarios-p7`, branch `feat/f1-p7-assets`, sem misturar
-  com app/presentation da F1-S6), sem push. O detalhamento completo fica no `README_DEV.md` dessa
-  branch; em resumo:
-  - **`corsarios-app` — `com.dsg.corsarios.app.assets`:** modelo puro `AtlasFrame`/`AtlasMeta`/
-    `AtlasDocument`; `AtlasParser` estrito (JSON via `JsonReader` `lenient=false`, detecção de chaves
-    duplicadas em `frames`/`corsarios.frames`, `Reader` do chamador não é fechado); `AssetIds`
-    (convenção Guia §11: `ship_`, `tile_`, `icon_`, `vfx_` e `logicalId` canônico); `AssetValidator`
-    (`AssetValidationResult`/`AssetIssue` com severidade/código estável): ids duplicados (frame e
-    logicalId), `MISSING_ATLAS_FRAME`, `ORPHAN_FRAME` (erro), `PIVOT_OUT_OF_BOUNDS`, aviso
-    `ANCHOR_PIVOT_MISMATCH`, `ANCHOR_OUT_OF_RANGE`/`MISSING_ANCHOR`, padding mínimo de navio 16 px
-    configurável (`Options.withShipMinPadding`), `FACING_*`, `INVALID_FRAME_NAME`,
-    `INVALID_LOGICAL_ID`, `INVALID_FRAME_RECT`, `schemaVersion` 1.0 e lote de 8 direções por
-    `Options.requireShipBatch`/`requireShipStates` (vazio por padrão no greybox/F1).
-  - **`corsarios-presentation-java2d` — `com.dsg.corsarios.java2d.assets`:** `J2dAtlasLoader`
-    (`fromResources`/`fromStreams`, `ImageIO` headless, validação na carga, cache por `logicalId`,
-    overloads com `Options`), `AtlasRegion` (desenho em `(cx - pivotX, cy - pivotY)`, `anchorPoint`,
-    `Graphics2D`, conversão y-up libGDX → y-down Java2D, desrotação 90°/270°), `AtlasLoadException`
-    com mensagens claras.
-  - **Testes (22 novos):** `AssetIdsTest` (3), `AtlasParserValidatorTest` (12) e
-    `J2dAtlasLoaderTest` (8), com fixture JSON+PNG 128×128 em
-    `corsarios-presentation-java2d/src/test/resources/fixtures/atlas/`.
-  - `corsarios-app/pom.xml` declara explicitamente `com.google.code.gson:gson` (mesmo artefato já
-    gerenciado no parent; sem nova dependência externa; relocado no shade do plugin).
-- Status: aprovada pelo Arquiteto; após o commit da F1-S6 a branch será rebaseada sobre a `main`
-  atualizada e a suíte/build do worktree p7 reexecutada; merge/push na `main` somente com aval do
-  Coordenador.
+Implementado em worktree próprio (`plugin-corsarios-p7`, branch `feat/f1-p7-assets`) para não colidir com o working tree principal e, após aprovação do Arquiteto, rebaseado sobre a `main` atualizada (pós-F1-S6) para revisão/integração — sem push e sem merge na `main`.
+
+- **Modelo/parser/validador sem IO de arquivo nem Swing/GL (`corsarios-app`, pacote `com.dsg.corsarios.app.assets`):**
+  - `AtlasFrame` (x,y,w,h,rotate?,pivot? em convenção libGDX y-up), `AtlasMeta` (logicalId, anchor normalizada 0..1, facing, padding, sizeClass), `AtlasDocument` (frames físicos + metadados + `parseIssues`).
+  - `AtlasParser`: lê JSON estrito via `JsonReader` (`lenient=false`, sem a leniência do `JsonParser`); `parse(Reader)` apenas consome o Reader do chamador (não fecha); detecta chaves duplicadas em `frames`/`corsarios.frames` (`DUPLICATE_FRAME_NAME`) e campos duplicados (`DUPLICATE_FIELD`); JSON malformado/estrutura inválida lança `AtlasFormatException` com mensagem clara. Suporta `rotate` booleano (`true` = 90° horário) ou `90/270`.
+  - `AssetIds`: convenção do Guia §11/`07` §1 com helpers reutilizáveis `shipFrameName/shipLogicalId`, `tileFrameName/tileLogicalId`, `iconFrameName/iconLogicalId`, `vfxFrameName/vfxLogicalId` e `parseFrameName`/`canonicalLogicalId`. Formatos: `ship_{tipo}_{facao}_{dir}_{estado}` ↔ `ship/{tipo}/{facao}/{dir}/{estado}` (8 direções 0..7; estados `idle,navegar,girar,disparar,receber_dano,brace,evasao,afundar`); `tile_{bioma}_{elemento…}` ↔ `tile/{bioma}/{elemento…}`; `icon_{id…}_{estado}` ↔ `icon/{id…}/{estado}` (estados `normal,ativo,desabilitado,bloqueado`); `vfx_{efeito…}_{fase}` ↔ `vfx/{efeito…}/{fase}` (fase pode ser numérica, ex.: `0`). Tudo em `snake_case` minúsculo sem acento.
+  - `AssetValidator` + `AssetValidationResult`/`AssetIssue` (severidade, código estável, frame, mensagem): ids duplicados (frame/logicalId); frame referenciado inexistente (`MISSING_ATLAS_FRAME`) e **órfão é ERRO** (`ORPHAN_FRAME`, checklist `07` §9); `pivot` dentro do frame (`PIVOT_OUT_OF_BOUNDS`) e aviso de divergência com o anchor (`ANCHOR_PIVOT_MISMATCH`, tolerância 1 px); `anchor` 0..1 (`MISSING_ANCHOR`/`ANCHOR_OUT_OF_RANGE`); `padding` mínimo de navio **16 px por padrão, configurável** (`Options.withShipMinPadding`, `MISSING_PADDING`/`PADDING_INSUFFICIENT`/`PADDING_EXCEEDS_FRAME`); `facing` 0..7 e coerente com a direção do nome em navios (`MISSING_FACING`/`FACING_OUT_OF_RANGE`/`FACING_MISMATCH`); nome fora da convenção (`INVALID_FRAME_NAME`) e `logicalId` diferente do canônico (`INVALID_LOGICAL_ID`/`MISSING_LOGICAL_ID`); `sizeClass` (`INVALID_SIZE_CLASS`, aviso `MISSING_SIZE_CLASS` em navio); `schemaVersion` `1.0` (`MISSING_CORSARIOS_BLOCK`/`MISSING_SCHEMA_VERSION`/`UNSUPPORTED_SCHEMA_VERSION`); `INVALID_FRAME_RECT`.
+  - **Lote de navios configurável/por parâmetro:** `Options.requireShipBatch(tipo, faccao, estado)` (ou `requireShipStates(...)`) exige as 8 direções 0..7 (`MISSING_DIRECTION`). Por padrão a lista é vazia para não bloquear o greybox/F1; F2/F3 configuram os lotes exigidos.
+  - Nenhum número de regra de jogo no módulo (16 px é a especificação de padding do Guia §11/`07` §3, ajustável nas opções).
+- **Loader Java2D (`corsarios-presentation-java2d`, pacote `com.dsg.corsarios.java2d.assets`):**
+  - `J2dAtlasLoader.fromResources(json, png[, classLoader[, options]])` / `fromStreams(readerJson, png[, options])`: valida com `AssetValidator` (opções padrão; há overload de `fromResources` com `Options` para greybox) e recorta via `ImageIO`, com **cache por `logicalId`** (mesma instância `AtlasRegion` em `region`/`regionByFrameName`). `fromStreams` apenas consome Reader/InputStream do chamador (não fecha); `fromResources` fecha os streams que abriu. Funciona headless (`-Djava.awt.headless=true`).
+  - `AtlasRegion`: imagem recortada ARGB, `frameName`, `logicalId`, `pivotX/pivotY` em px Java2D (x da esquerda, y do topo), `anchorX/anchorY` normalizados, `facing`, `sizeClass`, `padding`; `drawX(cx)=cx-pivotX`, `drawY(cy)=cy-pivotY`, `draw(g,cx,cy)` desenha em `(cx-pivotX, cy-pivotY)`, `anchorPoint(cx,cy)` = ponto da âncora (para anel de seleção) e é `(cx,cy)` quando pivot e anchor são coerentes.
+  - **Convenção de coordenadas documentada:** o JSON segue libGDX (origem inferior esquerda, y para cima; `w,h` = dimensões sem rotação; `rotate:true/90/270` = retângulo empacotado girado, ocupando `h×w`). O loader converte para y-down do Java2D (`topo = alturaAtlas - y - alturaEmpacotada`), converte `pivot` libGDX para Java2D (`pivotY = h - pivotY_json`; se ausente, deriva de `anchor`: `round(anchor.x*w)`, `round((1-anchor.y)*h)`) e desfaz a rotação 90/270 no recorte.
+  - Erros claros (`AtlasLoadException`, pt-BR): id lógico desconhecido, frame desconhecido/sem metadados, recurso ausente no classpath, PNG inválido/ilegível, JSON malformado, atlas inválido pela validação, frame fora dos limites do PNG.
+- **Fixture de teste (pequena, sem binário grande):** `corsarios-presentation-java2d/src/test/resources/fixtures/atlas/atlas_greybox_exemplo.json` + `.png` (128×128, 662 B, 5 frames: 2 navios Escuna corsária dir 0/1 `idle`, 1 tile, 1 ícone, 1 VFX; cores sólidas distintas por frame para provar o recorte).
+- **Testes novos (23):** `corsarios-app` — `AssetIdsTest` (3) e `AtlasParserValidatorTest` (12: inclui Reader do chamador não fechado); `corsarios-presentation-java2d` — `J2dAtlasLoaderTest` (8: carrega/corta o fixture e confere cores/dimensões, cache, coordenadas de desenho/âncora, desenho em `Graphics2D`, rotação 90° e 270°, streams do chamador não fechados + overload com `Options`, erros claros). Cobertura dos casos inválidos pedidos: id duplicado (frame e logicalId), frame referenciado inexistente, órfão, pivô fora do frame, âncora fora de 0..1, padding insuficiente/ausente/excedido, direção faltando em lote de navios, nome fora da convenção, `logicalId` inválido, JSON malformado.
+- **Dependência:** `corsarios-app/pom.xml` declara explicitamente `com.google.code.gson:gson` (mesmo artefato/versão já gerenciado no parent e já usado pelo core; continua relocado no shade do plugin — sem nova dependência externa).
 
 ## Pendências declaradas
 
@@ -314,9 +305,10 @@ verificada por `DamageVectorsFixtureTest`.
 - Módulo GDX apenas como esqueleto compilando; execução com display fica para F2.
 - **F1-S7** (estabilização, relatório de aceite CA-F1-01..12, tag `v0.1.0`) ainda pendente.
 - **F1-P7** (pipeline de importação de atlas JSON+PNG): implementado e aprovado na branch
-  `feat/f1-p7-assets` (worktree `plugin-corsarios-p7`), aguardando rebase sobre a `main` atualizada e
-  aval para merge; a apresentação greybox da F1-S6 ainda desenha formas geométricas da paleta do
-  Guia de Arte (a troca por atlas finais fica para F2/F3).
+  `feat/f1-p7-assets` (worktree `plugin-corsarios-p7`), rebaseada sobre a `main` atualizada (pós-F1-S6)
+  e com build verde no worktree; aguardando aval do Coordenador para merge (sem push). A apresentação
+  greybox da F1-S6 ainda desenha formas geométricas da paleta do Guia de Arte (a troca por atlas
+  finais fica para F2/F3).
 - **Observações do Arquiteto (F1-S6):** persistência da partida é em memória por carregamento do
   plugin (snapshot em disco/save = F2, ADR-0009); validação visual no AppImage real do NexusMod
   continua pendente (CA-F1-10/F1-S7).

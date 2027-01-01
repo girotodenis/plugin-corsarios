@@ -1,0 +1,360 @@
+{
+  "id": "arena_mortar_friendly_fire",
+  "seed": 1,
+  "mapId": "layout_01",
+  "frotas": [
+    [
+      {
+        "shipId": "escuna",
+        "weaponIds": [
+          "morteiro"
+        ],
+        "skillIds": []
+      },
+      {
+        "shipId": "escuna",
+        "weaponIds": [
+          "canhao_leve"
+        ],
+        "skillIds": []
+      }
+    ],
+    [
+      {
+        "shipId": "escuna",
+        "weaponIds": [
+          "canhao_leve"
+        ],
+        "skillIds": [
+          "manobra_evasao"
+        ]
+      },
+      {
+        "shipId": "escuna",
+        "weaponIds": [
+          "canhao_leve"
+        ],
+        "skillIds": [
+          "manobra_evasao"
+        ]
+      }
+    ]
+  ],
+  "commands": [
+    {
+      "type": "MOVE_SHIP",
+      "payload": {
+        "shipId": "p0_escuna_1",
+        "path": [
+          {
+            "x": 4,
+            "y": 7
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      }
+    },
+    {
+      "type": "END_ACTIVATION",
+      "payload": {
+        "shipId": "p0_escuna_1"
+      }
+    },
+    {
+      "type": "MOVE_SHIP",
+      "payload": {
+        "shipId": "p0_escuna_2",
+        "path": [
+          {
+            "x": 3,
+            "y": 7
+          },
+          {
+            "x": 3,
+            "y": 6
+          }
+        ]
+      }
+    },
+    {
+      "type": "END_ACTIVATION",
+      "payload": {
+        "shipId": "p0_escuna_2"
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 0
+      }
+    },
+    {
+      "type": "MOVE_SHIP",
+      "payload": {
+        "shipId": "p1_escuna_1",
+        "path": [
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 3
+          }
+        ]
+      }
+    },
+    {
+      "type": "END_ACTIVATION",
+      "payload": {
+        "shipId": "p1_escuna_1"
+      }
+    },
+    {
+      "type": "MOVE_SHIP",
+      "payload": {
+        "shipId": "p1_escuna_2",
+        "path": [
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          }
+        ]
+      }
+    },
+    {
+      "type": "END_ACTIVATION",
+      "payload": {
+        "shipId": "p1_escuna_2"
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 1
+      }
+    },
+    {
+      "type": "DECLARE_ENGAGEMENT",
+      "payload": {
+        "shipId": "p0_escuna_1"
+      }
+    },
+    {
+      "type": "PLACE_SHIP",
+      "payload": {
+        "shipId": "p1_escuna_1",
+        "edge": "N",
+        "cell": {
+          "x": 5,
+          "y": 0
+        },
+        "proa": "E"
+      }
+    },
+    {
+      "type": "PLACE_SHIP",
+      "payload": {
+        "shipId": "p0_escuna_1",
+        "edge": "S",
+        "cell": {
+          "x": 5,
+          "y": 11
+        },
+        "proa": "N"
+      }
+    },
+    {
+      "type": "PLACE_SHIP",
+      "payload": {
+        "shipId": "p1_escuna_2",
+        "edge": "N",
+        "cell": {
+          "x": 8,
+          "y": 2
+        },
+        "proa": "W"
+      }
+    },
+    {
+      "type": "PLACE_SHIP",
+      "payload": {
+        "shipId": "p0_escuna_2",
+        "edge": "S",
+        "cell": {
+          "x": 4,
+          "y": 11
+        },
+        "proa": "N"
+      }
+    },
+    {
+      "type": "MOVE_SHIP",
+      "payload": {
+        "shipId": "p0_escuna_2",
+        "path": [
+          {
+            "x": 4,
+            "y": 10
+          },
+          {
+            "x": 4,
+            "y": 9
+          },
+          {
+            "x": 4,
+            "y": 8
+          },
+          {
+            "x": 4,
+            "y": 7
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 4,
+            "y": 5
+          }
+        ]
+      }
+    },
+    {
+      "type": "END_ACTIVATION",
+      "payload": {
+        "shipId": "p0_escuna_2"
+      }
+    },
+    {
+      "type": "MOVE_SHIP",
+      "payload": {
+        "shipId": "p0_escuna_1",
+        "path": [
+          {
+            "x": 5,
+            "y": 10
+          },
+          {
+            "x": 5,
+            "y": 9
+          },
+          {
+            "x": 5,
+            "y": 8
+          }
+        ]
+      }
+    },
+    {
+      "type": "END_ACTIVATION",
+      "payload": {
+        "shipId": "p0_escuna_1"
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 0
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 1
+      }
+    },
+    {
+      "type": "MOVE_SHIP",
+      "payload": {
+        "shipId": "p0_escuna_2",
+        "path": [
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 6,
+            "y": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "END_ACTIVATION",
+      "payload": {
+        "shipId": "p0_escuna_2"
+      }
+    },
+    {
+      "type": "FIRE_WEAPON",
+      "payload": {
+        "shipId": "p0_escuna_1",
+        "weaponSlot": 0,
+        "targetCell": {
+          "x": 5,
+          "y": 0
+        }
+      }
+    },
+    {
+      "type": "END_ACTIVATION",
+      "payload": {
+        "shipId": "p0_escuna_1"
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 0
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 1
+      }
+    }
+  ],
+  "expect": {
+    "finalPhase": "ARENA_TURNS",
+    "activePlayer": 0,
+    "previewMatchesDeclaration": true,
+    "finalHash": "d2b202b3368cd292a4aa7f4567cddb010d5a19c480093138445abcf97fa53762"
+  }
+}

@@ -1,0 +1,3563 @@
+{
+ "projeto": "Corsários vs Bucaneiros",
+ "versao": "1.0",
+ "data": "2026-12-31",
+ "direcao_arte": "Pólvora, Sal e Latão — 2.5D isométrico pintado à mão, luz de fim de tarde",
+ "paleta": {
+  "mar_profundo": "#0E2A3A",
+  "mar_raso": "#16465A",
+  "espuma": "#2A7C8C",
+  "madeira_escura": "#6B4226",
+  "madeira_clara": "#8C5A34",
+  "pergaminho_ui": "#F4EBD9",
+  "fogo": "#F2A541/F2A541",
+  "latão": "#D4A03C",
+  "corsarios": "#1E3A6D",
+  "bucaneiros": "#A63232/#C97B36",
+  "aliado": "#5FE3D6",
+  "inimigo": "#FF5B4A",
+  "acao": "#7BE38E",
+  "ameaca_violeta": "#C879E8",
+  "luz_farol": "#F6E2A0"
+ },
+ "pasta_destino": "/home/dsgiroto/Documentos/corsarios_vs_bucaneiros/artes",
+ "pasta_espelho": "/home/dsgiroto/OpenBot/Shared/Producao/CorsariosVsBucaneiros/artes/",
+ "observacoes": [
+  "Todos os PNGs novos estão em minúsculas, sem acento e sem espaço.",
+  "Os assets pré-existentes (arte_frota_4_embarcacoes.png, sprites/ e sprites_barcos_8direcoes.zip) foram preservados sem alteração.",
+  "Sprites de navio in-game: usar o pacote sprites/ existente (8 direções). As telas de mockup usam os sprites existentes; o lado inimigo foi tingido de coral apenas como ilustração — a engine deve aplicar o kit Bucaneiros.",
+  "Texto visível existe apenas nos mockups de tela (ui/ui_tela_*.png), desenhado com fontes substitutas offline (DejaVu Serif/Sans/Sans Condensed/Mono). Sprites, ícones, tiles e VFX não têm texto embutido.",
+  "VFX com blend aditivo (feixe do farol) têm fundo preto e devem ser desenhados com mistura aditiva/screen; os demais são PNG RGBA com transparência."
+ ],
+ "totais_por_categoria": {
+  "cenario": {
+   "arquivos": 33,
+   "megapixels": 2.13
+  },
+  "ui": {
+   "arquivos": 63,
+   "megapixels": 1.76
+  },
+  "ui/icones": {
+   "arquivos": 123,
+   "megapixels": 1.13
+  },
+  "ui/telas (mockup)": {
+   "arquivos": 5,
+   "megapixels": 10.37
+  },
+  "vfx": {
+   "arquivos": 16,
+   "megapixels": 5.17
+  },
+  "ilustracoes": {
+   "arquivos": 6,
+   "megapixels": 8.99
+  },
+  "ui/conceitual": {
+   "arquivos": 4,
+   "megapixels": 5.99
+  }
+ },
+ "total_arquivos": 250,
+ "arquivos": [
+  {
+   "caminho": "cenario/tile_anel_tempestade_128x64.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Tile do anel de Tempestade: água escura #0A1B26 com crista de espuma branca e nuvens. Versão base 128×64.",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "uso": "Setor tomado pela Tempestade (a partir da rodada 8) — dano de Casco ao final da ativação.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_anel_tempestade_256x128.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Tile do anel de Tempestade: água escura #0A1B26 com crista de espuma branca e nuvens. Versão HD 256×128.",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "uso": "Setor tomado pela Tempestade (a partir da rodada 8) — dano de Casco ao final da ativação.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_enseada_128x64.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Tile de enseada abrigada: bacia calma #16465A cercada por arco de pedra e banco de areia. Versão base 128×64.",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "uso": "Terreno de enseada (abrigo/ proteção a armas de alcance longo conforme GDD).",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_enseada_256x128.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Tile de enseada abrigada: bacia calma #16465A cercada por arco de pedra e banco de areia. Versão HD 256×128.",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "uso": "Terreno de enseada (abrigo/ proteção a armas de alcance longo conforme GDD).",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_ilha_rochedo_128x64.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Ilha rochosa Tropical — pedra #6E7A75, vegetação baixa e faixa de areia, recorte transparente. Versão base 128×64.",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "uso": "Obstáculo do tabuleiro/arena: bloqueia linha de visão e tiros diretos; morteiros passam por cima. Fade de oclusão fica a cargo da engine.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_ilha_rochedo_256x128.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Ilha rochosa Tropical — pedra #6E7A75, vegetação baixa e faixa de areia, recorte transparente. Versão HD 256×128.",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "uso": "Obstáculo do tabuleiro/arena: bloqueia linha de visão e tiros diretos; morteiros passam por cima. Fade de oclusão fica a cargo da engine.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_mar_espuma_128x64.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Tile isométrico 2:1 de água com esteiras de espuma #2A7C8C. Versão base 128×64.",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "uso": "Área de espuma/quebra de onda e variação visual de profundidade.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_mar_espuma_256x128.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Tile isométrico 2:1 de água com esteiras de espuma #2A7C8C. Versão HD 256×128.",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "uso": "Área de espuma/quebra de onda e variação visual de profundidade.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_mar_profundo_128x64.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Tile isométrico 2:1 de mar profundo #0E2A3A com ondulação suave e brilhos quentes. Versão base 128×64.",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "uso": "Fundo navegável do Tabuleiro (9×9) e da Arena (12×12); padrão do bioma tropical.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_mar_profundo_256x128.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Tile isométrico 2:1 de mar profundo #0E2A3A com ondulação suave e brilhos quentes. Versão HD 256×128.",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "uso": "Fundo navegável do Tabuleiro (9×9) e da Arena (12×12); padrão do bioma tropical.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_mar_raso_128x64.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Tile isométrico 2:1 de mar raso / água turquesa #16465A com cáusticas. Versão base 128×64.",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "uso": "Água rasa navegável, enseadas e áreas de transição entre recifes e mar profundo.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_mar_raso_256x128.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Tile isométrico 2:1 de mar raso / água turquesa #16465A com cáusticas. Versão HD 256×128.",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "uso": "Água rasa navegável, enseadas e áreas de transição entre recifes e mar profundo.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_neblina_densa_128x64.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Tile de neblina densa: banco de névoa #B8C9C6 sobre mar profundo, translúcido. Versão base 128×64.",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "uso": "Terreno de Neblina Densa: reduz visão tática (1 setor) e alcance máximo (4 células).",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_neblina_densa_256x128.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Tile de neblina densa: banco de névoa #B8C9C6 sobre mar profundo, translúcido. Versão HD 256×128.",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "uso": "Terreno de Neblina Densa: reduz visão tática (1 setor) e alcance máximo (4 células).",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_recife_banco_areia_128x64.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Tile de recife e banco de areia #D6BE8E sob água rasa, corais e espuma quebrada. Versão base 128×64.",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "uso": "Terreno de recife: risco/slow e dano ao velame; lido pela areia e espuma.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_recife_banco_areia_256x128.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Tile de recife e banco de areia #D6BE8E sob água rasa, corais e espuma quebrada. Versão HD 256×128.",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "uso": "Terreno de recife: risco/slow e dano ao velame; lido pela areia e espuma.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_rochedo_isolado_128x64.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Afloramento de rochedos pontiagudos em recorte transparente (variação de obstáculo). Versão base 128×64.",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "uso": "Variação de obstáculo/cobertura baixa para composição dos layouts do bioma tropical.",
+   "status": "pós-MVP (variação)",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_rochedo_isolado_256x128.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Afloramento de rochedos pontiagudos em recorte transparente (variação de obstáculo). Versão HD 256×128.",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "uso": "Variação de obstáculo/cobertura baixa para composição dos layouts do bioma tropical.",
+   "status": "pós-MVP (variação)",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_vento_corrente_128x64.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Tile de vento/corrente: faixas de espuma e ondulação direcionais (da esquerda para a direita). Versão base 128×64.",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "uso": "Terreno de Ventos Favoráveis/Correntes: indica +1 setor de movimento no sentido do vento.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/tile_vento_corrente_256x128.png",
+   "categoria": "cenario",
+   "tipo": "tile isométrico 2:1 (PNG RGBA)",
+   "descricao": "Tile de vento/corrente: faixas de espuma e ondulação direcionais (da esquerda para a direita). Versão HD 256×128.",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "uso": "Terreno de Ventos Favoráveis/Correntes: indica +1 setor de movimento no sentido do vento.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do losango"
+  },
+  {
+   "caminho": "cenario/farol_arquipelago_estado_apagado.png",
+   "categoria": "cenario",
+   "tipo": "marco fixo de mapa (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — apagado/Tempestade: lanterna apagada, torre dessaturada sob névoa, bandeira arriada e anel de base cinza #69777E.",
+   "dimensoes": [
+    512,
+    640
+   ],
+   "uso": "Marco fixo: setor em Tempestade → ninguém recebe o efeito e o anterior expira.",
+   "status": "pós-MVP (estado completo)",
+   "pivo": [
+    256,
+    628
+   ],
+   "ancora": "base da torre (linha d'água)"
+  },
+  {
+   "caminho": "cenario/farol_arquipelago_estado_bucaneiros.png",
+   "categoria": "cenario",
+   "tipo": "marco fixo de mapa (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — controlado pelos Bucaneiros: faixa vermelho-sangue #A63232 com ocre #C97B36, bandeira vermelha rasgada com cauda e anel de base sólido vermelho/ocre.",
+   "dimensoes": [
+    512,
+    640
+   ],
+   "uso": "Marco fixo: estado controlado pelos Bucaneiros; leitura por cor + bandeira + anel.",
+   "status": "pós-MVP (estado completo)",
+   "pivo": [
+    256,
+    628
+   ],
+   "ancora": "base da torre (linha d'água)"
+  },
+  {
+   "caminho": "cenario/farol_arquipelago_estado_corsarios.png",
+   "categoria": "cenario",
+   "tipo": "marco fixo de mapa (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — controlado pelos Corsários: faixa azul-imperial #1E3A6D com filete de latão, bandeira retangular azul estendida com brasão e anel de base sólido azul/latão.",
+   "dimensoes": [
+    512,
+    640
+   ],
+   "uso": "Marco fixo: apenas um lado com navio no setor no início da rodada recebe o efeito Vigia do Farol. Leitura por cor + bandeira + anel.",
+   "status": "pós-MVP (estado completo)",
+   "pivo": [
+    256,
+    628
+   ],
+   "ancora": "base da torre (linha d'água)"
+  },
+  {
+   "caminho": "cenario/farol_arquipelago_estado_disputado.png",
+   "categoria": "cenario",
+   "tipo": "marco fixo de mapa (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — disputado: lanterna pulsando âmbar, bandeiras azul e vermelha penduradas, anel de base tracejado âmbar e emblema de espadas cruzadas.",
+   "dimensoes": [
+    512,
+    640
+   ],
+   "uso": "Marco fixo: navios dos dois lados no setor no início da rodada → ninguém recebe Vigia do Farol.",
+   "status": "pós-MVP (estado completo)",
+   "pivo": [
+    256,
+    628
+   ],
+   "ancora": "base da torre (linha d'água)"
+  },
+  {
+   "caminho": "cenario/farol_arquipelago_estado_neutro.png",
+   "categoria": "cenario",
+   "tipo": "marco fixo de mapa (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — estado neutro: torre de pedra, lanterna acesa #F6E2A0, bandeira creme enrolada e anel de base tracejado.",
+   "dimensoes": [
+    512,
+    640
+   ],
+   "uso": "Marco fixo do setor central (5,5): sem dono; estado padrão do mapa.",
+   "status": "MVP",
+   "pivo": [
+    256,
+    628
+   ],
+   "ancora": "base da torre (linha d'água)"
+  },
+  {
+   "caminho": "cenario/marcador_caixa_polvora.png",
+   "categoria": "cenario",
+   "tipo": "marcador de missão (PNG RGBA)",
+   "descricao": "Caixa de pólvora de madeira com cantoneiras de latão e pote com pavio faiscante, sobre pequena jangada.",
+   "dimensoes": [
+    128,
+    128
+   ],
+   "uso": "Missão secundária Caixa de Pólvora: concede +25% de dano.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do setor"
+  },
+  {
+   "caminho": "cenario/marcador_caixa_polvora_64x64.png",
+   "categoria": "cenario",
+   "tipo": "marcador de missão (PNG RGBA)",
+   "descricao": "Caixa de pólvora de madeira com cantoneiras de latão e pote com pavio faiscante, sobre pequena jangada.",
+   "dimensoes": [
+    64,
+    64
+   ],
+   "uso": "Missão secundária Caixa de Pólvora: concede +25% de dano.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do setor"
+  },
+  {
+   "caminho": "cenario/marcador_naufrago_sinalizador.png",
+   "categoria": "cenario",
+   "tipo": "marcador de missão (PNG RGBA)",
+   "descricao": "Boia flutuante de madeira com bandeira vermelha rasgada, fumaça e selo “+”.",
+   "dimensoes": [
+    128,
+    128
+   ],
+   "uso": "Missão secundária Náufrago/Sinalizador: concede +1 PA no primeiro turno da próxima arena.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do setor"
+  },
+  {
+   "caminho": "cenario/marcador_naufrago_sinalizador_64x64.png",
+   "categoria": "cenario",
+   "tipo": "marcador de missão (PNG RGBA)",
+   "descricao": "Boia flutuante de madeira com bandeira vermelha rasgada, fumaça e selo “+”.",
+   "dimensoes": [
+    64,
+    64
+   ],
+   "uso": "Missão secundária Náufrago/Sinalizador: concede +1 PA no primeiro turno da próxima arena.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do setor"
+  },
+  {
+   "caminho": "cenario/marcador_posto_vigia.png",
+   "categoria": "cenario",
+   "tipo": "marcador de missão (PNG RGBA)",
+   "descricao": "Sinalizador flutuante pequeno com lanterna de latão e bandeira com olho (marcador da missão Posto de Vigia), 128×128 e 64×64.",
+   "dimensoes": [
+    128,
+    128
+   ],
+   "uso": "Missão secundária Posto de Vigia no Tabuleiro: revela posição/movimento inimigo por 2 rodadas e some ao ser coletado. Não confundir com o Farol.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do setor"
+  },
+  {
+   "caminho": "cenario/marcador_posto_vigia_64x64.png",
+   "categoria": "cenario",
+   "tipo": "marcador de missão (PNG RGBA)",
+   "descricao": "Sinalizador flutuante pequeno com lanterna de latão e bandeira com olho (marcador da missão Posto de Vigia), 128×128 e 64×64.",
+   "dimensoes": [
+    64,
+    64
+   ],
+   "uso": "Missão secundária Posto de Vigia no Tabuleiro: revela posição/movimento inimigo por 2 rodadas e some ao ser coletado. Não confundir com o Farol.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do setor"
+  },
+  {
+   "caminho": "cenario/marcador_restos_blindagem.png",
+   "categoria": "cenario",
+   "tipo": "marcador de missão (PNG RGBA)",
+   "descricao": "Destroços flutuantes de placas de blindagem de ferro rebitadas e tábuas do casco.",
+   "dimensoes": [
+    128,
+    128
+   ],
+   "uso": "Missão secundária Restos de Blindagem: concede +4 de Defesa durante o combate.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do setor"
+  },
+  {
+   "caminho": "cenario/marcador_restos_blindagem_64x64.png",
+   "categoria": "cenario",
+   "tipo": "marcador de missão (PNG RGBA)",
+   "descricao": "Destroços flutuantes de placas de blindagem de ferro rebitadas e tábuas do casco.",
+   "dimensoes": [
+    64,
+    64
+   ],
+   "uso": "Missão secundária Restos de Blindagem: concede +4 de Defesa durante o combate.",
+   "status": "MVP",
+   "pivo": "centro",
+   "ancora": "centro do setor"
+  },
+  {
+   "caminho": "ui/paineis/ui_painel_escuro_latao.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Painel escuro azul-petróleo translúcido com moldura de latão e rebites (esticável 9-slice).",
+   "dimensoes": [
+    512,
+    256
+   ],
+   "uso": "Painéis de HUD, janelas e fundos de texto.",
+   "status": "MVP",
+   "nine_slice_px": 28
+  },
+  {
+   "caminho": "ui/paineis/ui_painel_hud_topo.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Barra superior de HUD 1920×96 em azul-petróleo com filete de latão.",
+   "dimensoes": [
+    1920,
+    96
+   ],
+   "uso": "Faixa de topo das telas Tabuleiro e Arena.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/paineis/ui_painel_mesa_aberta.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Painel lateral 320×640 para a Mesa Aberta (F2), borda de latão.",
+   "dimensoes": [
+    320,
+    640
+   ],
+   "uso": "Painel de estado público do navio (Tabuleiro/Arena).",
+   "status": "MVP (candidata Ideia 3/5)",
+   "nine_slice_px": 24
+  },
+  {
+   "caminho": "ui/paineis/ui_painel_ficha_navio.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Painel 320×420 para a ficha do navio ativo (casco, velame, PA, proa).",
+   "dimensoes": [
+    320,
+    420
+   ],
+   "uso": "Coluna esquerda da Arena e painel direito da Montagem.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/paineis/ui_painel_missao.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Cartão 360×120 para missão secundária ativa.",
+   "dimensoes": [
+    360,
+    120
+   ],
+   "uso": "Lista de missões no canto inferior direito do Tabuleiro.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/paineis/ui_painel_tooltip.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Caixa de tooltip 420×128 com moldura de latão.",
+   "dimensoes": [
+    420,
+    128
+   ],
+   "uso": "Tooltips e avisos de bloqueio.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/paineis/ui_painel_pergaminho.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Painel de pergaminho creme com borda orgânica e vinheta suave.",
+   "dimensoes": [
+    512,
+    256
+   ],
+   "uso": "Leitura longa: ajuda, resultado, créditos, descrições.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/botoes/ui_botao_latao_normal.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Botão primário de latão — estado normal.",
+   "dimensoes": [
+    256,
+    64
+   ],
+   "uso": "Ação principal (Jogar, Pronto, Confirmar, Encerrar turno).",
+   "status": "MVP",
+   "nine_slice_px": 16
+  },
+  {
+   "caminho": "ui/botoes/ui_botao_contorno_normal.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Botão secundário de contorno creme — estado normal.",
+   "dimensoes": [
+    256,
+    64
+   ],
+   "uso": "Ações secundárias (Cancelar, Opções, Voltar).",
+   "status": "MVP",
+   "nine_slice_px": 16
+  },
+  {
+   "caminho": "ui/botoes/ui_botao_latao_ativo.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Botão primário de latão — estado ativo.",
+   "dimensoes": [
+    256,
+    64
+   ],
+   "uso": "Ação principal (Jogar, Pronto, Confirmar, Encerrar turno).",
+   "status": "MVP",
+   "nine_slice_px": 16
+  },
+  {
+   "caminho": "ui/botoes/ui_botao_contorno_ativo.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Botão secundário de contorno creme — estado ativo.",
+   "dimensoes": [
+    256,
+    64
+   ],
+   "uso": "Ações secundárias (Cancelar, Opções, Voltar).",
+   "status": "MVP",
+   "nine_slice_px": 16
+  },
+  {
+   "caminho": "ui/botoes/ui_botao_latao_pressionado.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Botão primário de latão — estado pressionado.",
+   "dimensoes": [
+    256,
+    64
+   ],
+   "uso": "Ação principal (Jogar, Pronto, Confirmar, Encerrar turno).",
+   "status": "MVP",
+   "nine_slice_px": 16
+  },
+  {
+   "caminho": "ui/botoes/ui_botao_contorno_pressionado.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Botão secundário de contorno creme — estado pressionado.",
+   "dimensoes": [
+    256,
+    64
+   ],
+   "uso": "Ações secundárias (Cancelar, Opções, Voltar).",
+   "status": "MVP",
+   "nine_slice_px": 16
+  },
+  {
+   "caminho": "ui/botoes/ui_botao_latao_desabilitado.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Botão primário de latão — estado desabilitado.",
+   "dimensoes": [
+    256,
+    64
+   ],
+   "uso": "Ação principal (Jogar, Pronto, Confirmar, Encerrar turno).",
+   "status": "MVP",
+   "nine_slice_px": 16
+  },
+  {
+   "caminho": "ui/botoes/ui_botao_contorno_desabilitado.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Botão secundário de contorno creme — estado desabilitado.",
+   "dimensoes": [
+    256,
+    64
+   ],
+   "uso": "Ações secundárias (Cancelar, Opções, Voltar).",
+   "status": "MVP",
+   "nine_slice_px": 16
+  },
+  {
+   "caminho": "ui/botoes/ui_botao_icone_normal.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Botão quadrado de ícone 96×96 — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Botões de ícone do HUD (Mapa de Ameaça, Brace, etc.).",
+   "status": "MVP",
+   "nine_slice_px": 14
+  },
+  {
+   "caminho": "ui/botoes/ui_botao_icone_ativo.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Botão quadrado de ícone 96×96 — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Botões de ícone do HUD (Mapa de Ameaça, Brace, etc.).",
+   "status": "MVP",
+   "nine_slice_px": 14
+  },
+  {
+   "caminho": "ui/botoes/ui_botao_icone_pressionado.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Botão quadrado de ícone 96×96 — estado pressionado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Botões de ícone do HUD (Mapa de Ameaça, Brace, etc.).",
+   "status": "MVP",
+   "nine_slice_px": 14
+  },
+  {
+   "caminho": "ui/botoes/ui_botao_icone_desabilitado.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Botão quadrado de ícone 96×96 — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Botões de ícone do HUD (Mapa de Ameaça, Brace, etc.).",
+   "status": "MVP",
+   "nine_slice_px": 14
+  },
+  {
+   "caminho": "ui/cartas/ui_carta_arma_normal.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Carta de arma 220×300 — estado normal, sem texto (ícone, custo e nome são compostos pela engine).",
+   "dimensoes": [
+    220,
+    300
+   ],
+   "uso": "Coluna direita da Arena (cartas de arma).",
+   "status": "MVP",
+   "nine_slice_px": 18
+  },
+  {
+   "caminho": "ui/cartas/ui_carta_arma_selecionada.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Carta de arma 220×300 — estado selecionada, sem texto (ícone, custo e nome são compostos pela engine).",
+   "dimensoes": [
+    220,
+    300
+   ],
+   "uso": "Coluna direita da Arena (cartas de arma).",
+   "status": "MVP",
+   "nine_slice_px": 18
+  },
+  {
+   "caminho": "ui/cartas/ui_carta_arma_desabilitada.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Carta de arma 220×300 — estado desabilitada, sem texto (ícone, custo e nome são compostos pela engine).",
+   "dimensoes": [
+    220,
+    300
+   ],
+   "uso": "Coluna direita da Arena (cartas de arma).",
+   "status": "MVP",
+   "nine_slice_px": 18
+  },
+  {
+   "caminho": "ui/cartas/ui_carta_skill_normal.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Carta de skill 220×300 — estado normal, sem texto (ícone, custo e nome são compostos pela engine).",
+   "dimensoes": [
+    220,
+    300
+   ],
+   "uso": "Coluna direita da Arena (cartas de skill).",
+   "status": "MVP",
+   "nine_slice_px": 18
+  },
+  {
+   "caminho": "ui/cartas/ui_carta_skill_selecionada.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Carta de skill 220×300 — estado selecionada, sem texto (ícone, custo e nome são compostos pela engine).",
+   "dimensoes": [
+    220,
+    300
+   ],
+   "uso": "Coluna direita da Arena (cartas de skill).",
+   "status": "MVP",
+   "nine_slice_px": 18
+  },
+  {
+   "caminho": "ui/cartas/ui_carta_skill_desabilitada.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Carta de skill 220×300 — estado desabilitada, sem texto (ícone, custo e nome são compostos pela engine).",
+   "dimensoes": [
+    220,
+    300
+   ],
+   "uso": "Coluna direita da Arena (cartas de skill).",
+   "status": "MVP",
+   "nine_slice_px": 18
+  },
+  {
+   "caminho": "ui/barras/ui_barra_casco_cheia.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Barra de casco — estado cheia (160×12).",
+   "dimensoes": [
+    160,
+    12
+   ],
+   "uso": "HUD do navio (casco).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/barras/ui_barra_casco_cheia_2x.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Barra de casco — estado cheia (320×24).",
+   "dimensoes": [
+    320,
+    24
+   ],
+   "uso": "HUD do navio (casco).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/barras/ui_barra_casco_danificada.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Barra de casco — estado danificada (160×12).",
+   "dimensoes": [
+    160,
+    12
+   ],
+   "uso": "HUD do navio (casco).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/barras/ui_barra_casco_danificada_2x.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Barra de casco — estado danificada (320×24).",
+   "dimensoes": [
+    320,
+    24
+   ],
+   "uso": "HUD do navio (casco).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/barras/ui_barra_casco_critica.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Barra de casco — estado critica (160×12).",
+   "dimensoes": [
+    160,
+    12
+   ],
+   "uso": "HUD do navio (casco).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/barras/ui_barra_casco_critica_2x.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Barra de casco — estado critica (320×24).",
+   "dimensoes": [
+    320,
+    24
+   ],
+   "uso": "HUD do navio (casco).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/barras/ui_barra_casco_reparando.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Barra de casco — estado reparando (160×12).",
+   "dimensoes": [
+    160,
+    12
+   ],
+   "uso": "HUD do navio (casco).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/barras/ui_barra_casco_reparando_2x.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Barra de casco — estado reparando (320×24).",
+   "dimensoes": [
+    320,
+    24
+   ],
+   "uso": "HUD do navio (casco).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/barras/ui_barra_velame_cheia.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Barra de velame — estado cheia (160×12).",
+   "dimensoes": [
+    160,
+    12
+   ],
+   "uso": "HUD do navio (velame).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/barras/ui_barra_velame_cheia_2x.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Barra de velame — estado cheia (320×24).",
+   "dimensoes": [
+    320,
+    24
+   ],
+   "uso": "HUD do navio (velame).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/barras/ui_barra_velame_danificada.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Barra de velame — estado danificada (160×12).",
+   "dimensoes": [
+    160,
+    12
+   ],
+   "uso": "HUD do navio (velame).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/barras/ui_barra_velame_danificada_2x.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Barra de velame — estado danificada (320×24).",
+   "dimensoes": [
+    320,
+    24
+   ],
+   "uso": "HUD do navio (velame).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/barras/ui_barra_velame_critica.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Barra de velame — estado critica (160×12).",
+   "dimensoes": [
+    160,
+    12
+   ],
+   "uso": "HUD do navio (velame).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/barras/ui_barra_velame_critica_2x.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Barra de velame — estado critica (320×24).",
+   "dimensoes": [
+    320,
+    24
+   ],
+   "uso": "HUD do navio (velame).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/barras/ui_barra_velame_rasgada.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Barra de velame — estado rasgada (160×12).",
+   "dimensoes": [
+    160,
+    12
+   ],
+   "uso": "HUD do navio (velame).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/barras/ui_barra_velame_rasgada_2x.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Barra de velame — estado rasgada (320×24).",
+   "dimensoes": [
+    320,
+    24
+   ],
+   "uso": "HUD do navio (velame).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/paineis/ui_pip_pa_disponivel.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Pip de PA (bala de canhão) — disponivel, 32×32.",
+   "dimensoes": [
+    32,
+    32
+   ],
+   "uso": "Fileira de PA no HUD do navio e sobre a base selecionada.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/paineis/ui_pip_pa_disponivel_24x24.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Pip de PA — disponivel, 24×24.",
+   "dimensoes": [
+    24,
+    24
+   ],
+   "uso": "Versão compacta para sobreposição na base.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/paineis/ui_pip_pa_gasto.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Pip de PA (bala de canhão) — gasto, 32×32.",
+   "dimensoes": [
+    32,
+    32
+   ],
+   "uso": "Fileira de PA no HUD do navio e sobre a base selecionada.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/paineis/ui_pip_pa_gasto_24x24.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Pip de PA — gasto, 24×24.",
+   "dimensoes": [
+    24,
+    24
+   ],
+   "uso": "Versão compacta para sobreposição na base.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/paineis/ui_pip_pa_movimento.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Pip de PA (bala de canhão) — movimento, 32×32.",
+   "dimensoes": [
+    32,
+    32
+   ],
+   "uso": "Fileira de PA no HUD do navio e sobre a base selecionada.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/paineis/ui_pip_pa_movimento_24x24.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Pip de PA — movimento, 24×24.",
+   "dimensoes": [
+    24,
+    24
+   ],
+   "uso": "Versão compacta para sobreposição na base.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/paineis/ui_pip_pa_sobrecarga.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Pip de PA (bala de canhão) — sobrecarga, 32×32.",
+   "dimensoes": [
+    32,
+    32
+   ],
+   "uso": "Fileira de PA no HUD do navio e sobre a base selecionada.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/paineis/ui_pip_pa_sobrecarga_24x24.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Pip de PA — sobrecarga, 24×24.",
+   "dimensoes": [
+    24,
+    24
+   ],
+   "uso": "Versão compacta para sobreposição na base.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/aneis/ui_anel_selecao_aliado.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Anel elíptico ciano sólido 256×128 com triângulo apontador (aliado).",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "uso": "Seleção de navio aliado no Tabuleiro/Arena (âncora na base).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/aneis/ui_anel_inimigo.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Anel elíptico coral tracejado 256×128 com losango apontador (inimigo).",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "uso": "Indicação de navio inimigo (forma + cor, daltônico-safe).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/aneis/ui_anel_brace.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Anel elíptico duplo de latão 256×128 com rebites (postura defensiva).",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "uso": "Sobreposição de base do navio em Brace (anel duplo, distinto do anel ciano simples).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/aneis/ui_anel_evasao.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Anel elíptico creme/ciano tracejado com setas curvas de evasão 256×128.",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "uso": "Sobreposição de estado Evasão / Manobra de Evasão.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/aneis/ui_anel_alcance.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Célula de alcance verde translúcida 128×64 com contorno.",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "uso": "Sobreposição tática na grade isométrica (abaixo dos navios).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/aneis/ui_anel_bloqueio.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Célula bloqueada: losango coral tracejado com X.",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "uso": "Sobreposição tática na grade isométrica (abaixo dos navios).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/aneis/ui_anel_ameaca_hachura.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Camada Mapa de Ameaça: célula violeta 128×64 com hachura diagonal (tiro direto).",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "uso": "Sobreposição tática na grade isométrica (abaixo dos navios).",
+   "status": "MVP (candidata Ideia 3/5)"
+  },
+  {
+   "caminho": "ui/aneis/ui_anel_ameaca_morteiro.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Camada Mapa de Ameaça: célula violeta 128×64 com pontilhado (área 3×3 do Morteiro).",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "uso": "Sobreposição tática na grade isométrica (abaixo dos navios).",
+   "status": "MVP (candidata Ideia 3/5)"
+  },
+  {
+   "caminho": "ui/aneis/ui_anel_ameaca_fogo.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Camada Mapa de Ameaça: halo âmbar/laranja com chama (piche/fogo).",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "uso": "Sobreposição tática na grade isométrica (abaixo dos navios).",
+   "status": "MVP (candidata Ideia 3/5)"
+  },
+  {
+   "caminho": "ui/aneis/ui_anel_contato.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Setor de contato (F3): losango de borda sólida amarelo-lanterna 128×64.",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "uso": "Sobreposição tática na grade isométrica (abaixo dos navios).",
+   "status": "MVP (candidata Ideia 3/5)"
+  },
+  {
+   "caminho": "ui/selos/ui_marcador_angulo_frontal.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Marcador de ângulo frontal (neutro, creme). 96×96, forma + cor.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Seta/arco de ângulo de tiro sobre o alvo e selo no HUD.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/selos/ui_marcador_angulo_flanco.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Marcador de ângulo lateral/flanco (âmbar, arco no flanco). 96×96, forma + cor.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Seta/arco de ângulo de tiro sobre o alvo e selo no HUD.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/selos/ui_marcador_angulo_popa.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Marcador de ângulo de popa (âmbar, arco na popa). 96×96, forma + cor.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Seta/arco de ângulo de tiro sobre o alvo e selo no HUD.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ui/selos/ui_selo_vigia_farol.png",
+   "categoria": "ui",
+   "tipo": "elemento de UI (PNG RGBA)",
+   "descricao": "Selo \"Vigia do Farol\" 360×64: placa azul-petróleo com borda dupla amarelo-lanterna e ícone farol+olho; espaço à direita para o texto de duração (engine).",
+   "dimensoes": [
+    360,
+    64
+   ],
+   "uso": "Selo no topo do Tabuleiro e do HUD quando o efeito está ativo.",
+   "status": "MVP (candidata Ideia 3/5)"
+  },
+  {
+   "caminho": "ui/icones/icon_arma_canhao_leve_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Canhão Leve — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Arma de tiro direto (Médio 5, 12 de dano, 2 PA, 4 pts). Carta e HUD da Arena. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_arma_canhao_leve",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_arma_canhao_leve_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Canhão Leve — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Arma de tiro direto (Médio 5, 12 de dano, 2 PA, 4 pts). Carta e HUD da Arena. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_arma_canhao_leve",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_arma_canhao_leve_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Canhão Leve — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Arma de tiro direto (Médio 5, 12 de dano, 2 PA, 4 pts). Carta e HUD da Arena. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_arma_canhao_leve",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_arma_caronada_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Caronada — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Arma de tiro direto curto (Curto 2, 22 de dano, empurra 1 célula). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_arma_caronada",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_arma_caronada_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Caronada — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Arma de tiro direto curto (Curto 2, 22 de dano, empurra 1 célula). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_arma_caronada",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_arma_caronada_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Caronada — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Arma de tiro direto curto (Curto 2, 22 de dano, empurra 1 célula). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_arma_caronada",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_arma_canhao_longo_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Canhão Longo — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Arma de tiro direto longo (Longo 8, 24 de dano, LoS limpa; bloqueada por fumaça). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_arma_canhao_longo",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_arma_canhao_longo_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Canhão Longo — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Arma de tiro direto longo (Longo 8, 24 de dano, LoS limpa; bloqueada por fumaça). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_arma_canhao_longo",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_arma_canhao_longo_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Canhão Longo — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Arma de tiro direto longo (Longo 8, 24 de dano, LoS limpa; bloqueada por fumaça). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_arma_canhao_longo",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_arma_morteiro_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Morteiro — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Arma de tiro em arco 3×3 (Longo 8, 18 de dano, ignora LoS e Armadura; acende piche). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_arma_morteiro",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_arma_morteiro_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Morteiro — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Arma de tiro em arco 3×3 (Longo 8, 18 de dano, ignora LoS e Armadura; acende piche). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_arma_morteiro",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_arma_morteiro_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Morteiro — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Arma de tiro em arco 3×3 (Longo 8, 18 de dano, ignora LoS e Armadura; acende piche). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_arma_morteiro",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_arma_tiro_corrente_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Tiro de Corrente — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Arma de tiro direto (Médio 5, 6 de dano, aplica Sobrecarga −2 PA de movimento). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_arma_tiro_corrente",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_arma_tiro_corrente_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Tiro de Corrente — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Arma de tiro direto (Médio 5, 6 de dano, aplica Sobrecarga −2 PA de movimento). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_arma_tiro_corrente",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_arma_tiro_corrente_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Tiro de Corrente — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Arma de tiro direto (Médio 5, 6 de dano, aplica Sobrecarga −2 PA de movimento). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_arma_tiro_corrente",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_blindagem_reforcada_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Blindagem Reforçada — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill passiva: +4 Armadura contra tiros diretos e Tiro de Corrente (5 pts). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_blindagem_reforcada",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_blindagem_reforcada_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Blindagem Reforçada — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill passiva: +4 Armadura contra tiros diretos e Tiro de Corrente (5 pts). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_blindagem_reforcada",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_blindagem_reforcada_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Blindagem Reforçada — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill passiva: +4 Armadura contra tiros diretos e Tiro de Corrente (5 pts). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_blindagem_reforcada",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_velas_corrida_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Velas de Corrida — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill passiva: +1 Movimento no tabuleiro (5 pts). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_velas_corrida",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_velas_corrida_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Velas de Corrida — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill passiva: +1 Movimento no tabuleiro (5 pts). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_velas_corrida",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_velas_corrida_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Velas de Corrida — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill passiva: +1 Movimento no tabuleiro (5 pts). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_velas_corrida",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_reparo_emergencia_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Reparo de Emergência — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill ativa: recupera 15 de Casco, 2 PA, 1 uso por navio por arena (5 pts). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_reparo_emergencia",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_reparo_emergencia_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Reparo de Emergência — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill ativa: recupera 15 de Casco, 2 PA, 1 uso por navio por arena (5 pts). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_reparo_emergencia",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_reparo_emergencia_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Reparo de Emergência — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill ativa: recupera 15 de Casco, 2 PA, 1 uso por navio por arena (5 pts). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_reparo_emergencia",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_manobra_evasao_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Manobra de Evasão — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill ativa: +3 Defesa até o início do próximo turno do navio, 1 PA (4 pts, 1 uso/turno). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_manobra_evasao",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_manobra_evasao_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Manobra de Evasão — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill ativa: +3 Defesa até o início do próximo turno do navio, 1 PA (4 pts, 1 uso/turno). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_manobra_evasao",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_manobra_evasao_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Manobra de Evasão — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill ativa: +3 Defesa até o início do próximo turno do navio, 1 PA (4 pts, 1 uso/turno). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_manobra_evasao",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_barris_piche_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Barris de Piche — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill ativa: cria poça inflamável a até 3 células, 2 PA (6 pts); o Morteiro é a ignição. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_barris_piche",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_barris_piche_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Barris de Piche — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill ativa: cria poça inflamável a até 3 células, 2 PA (6 pts); o Morteiro é a ignição. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_barris_piche",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_barris_piche_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Barris de Piche — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill ativa: cria poça inflamável a até 3 células, 2 PA (6 pts); o Morteiro é a ignição. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_barris_piche",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_cortina_fumaca_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Cortina de Fumaça — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill ativa: fumaça 3×3 a até 4 células por 2 turnos, 2 PA (5 pts); bloqueia LoS só do Canhão Longo. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_cortina_fumaca",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_cortina_fumaca_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Cortina de Fumaça — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill ativa: fumaça 3×3 a até 4 células por 2 turnos, 2 PA (5 pts); bloqueia LoS só do Canhão Longo. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_cortina_fumaca",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_cortina_fumaca_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Cortina de Fumaça — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Skill ativa: fumaça 3×3 a até 4 células por 2 turnos, 2 PA (5 pts); bloqueia LoS só do Canhão Longo. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_cortina_fumaca",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_brace_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Postura Defensiva (Brace) — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ação/ícone de estado: cada PA não gasto vira 1 carga que reduz 4 do próximo dano recebido. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_brace",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_brace_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Postura Defensiva (Brace) — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ação/ícone de estado: cada PA não gasto vira 1 carga que reduz 4 do próximo dano recebido. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_brace",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_skill_brace_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Postura Defensiva (Brace) — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ação/ícone de estado: cada PA não gasto vira 1 carga que reduz 4 do próximo dano recebido. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_skill_brace",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_status_armadura_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Armadura — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de estado ativo (Blindagem Reforçada) no HUD, ficha do navio e Mesa Aberta. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_armadura",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_status_armadura_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Armadura — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de estado ativo (Blindagem Reforçada) no HUD, ficha do navio e Mesa Aberta. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_armadura",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_status_armadura_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Armadura — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de estado ativo (Blindagem Reforçada) no HUD, ficha do navio e Mesa Aberta. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_armadura",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_status_evasao_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Evasão — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de estado ativo (Manobra de Evasão) com duração em texto no HUD. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_evasao",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_status_evasao_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Evasão — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de estado ativo (Manobra de Evasão) com duração em texto no HUD. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_evasao",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_status_evasao_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Evasão — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de estado ativo (Manobra de Evasão) com duração em texto no HUD. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_evasao",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_status_sobrecarga_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Sobrecarga — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de estado (Tiro de Corrente): −2 PA de movimento no próximo turno. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_sobrecarga",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_status_sobrecarga_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Sobrecarga — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de estado (Tiro de Corrente): −2 PA de movimento no próximo turno. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_sobrecarga",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_status_sobrecarga_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Sobrecarga — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de estado (Tiro de Corrente): −2 PA de movimento no próximo turno. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_sobrecarga",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_status_fogo_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Fogo — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de estado de piche aceso (halo âmbar/laranja + chama). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_fogo",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_status_fogo_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Fogo — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de estado de piche aceso (halo âmbar/laranja + chama). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_fogo",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_status_fogo_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Fogo — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de estado de piche aceso (halo âmbar/laranja + chama). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_fogo",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_status_fumaca_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Fumaça — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de estado da Cortina de Fumaça. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_fumaca",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_status_fumaca_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Fumaça — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de estado da Cortina de Fumaça. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_fumaca",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_status_fumaca_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Fumaça — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de estado da Cortina de Fumaça. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_fumaca",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_status_brace_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Brace (estado) — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de Postura Defensiva: anel duplo de latão com cargas de defesa. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_brace",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_status_brace_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Brace (estado) — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de Postura Defensiva: anel duplo de latão com cargas de defesa. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_brace",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_status_brace_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Brace (estado) — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo de Postura Defensiva: anel duplo de latão com cargas de defesa. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_brace",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_status_vigia_farol_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Vigia do Farol — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo do efeito concedido pelo Farol do Arquipélago (farol + olho), usado também no selo do HUD. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_vigia_farol",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_status_vigia_farol_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Vigia do Farol — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo do efeito concedido pelo Farol do Arquipélago (farol + olho), usado também no selo do HUD. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_vigia_farol",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_status_vigia_farol_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Vigia do Farol — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Selo do efeito concedido pelo Farol do Arquipélago (farol + olho), usado também no selo do HUD. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_vigia_farol",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_status_revelado_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Navio revelado — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Marcador de visão revelada: losango vazado amarelo-lanterna com olho, distinto do anel coral de inimigo. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_revelado",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_status_revelado_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Navio revelado — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Marcador de visão revelada: losango vazado amarelo-lanterna com olho, distinto do anel coral de inimigo. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_revelado",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_status_revelado_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Navio revelado — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Marcador de visão revelada: losango vazado amarelo-lanterna com olho, distinto do anel coral de inimigo. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_status_revelado",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_missao_posto_vigia_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Missão Posto de Vigia — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone da missão secundária Posto de Vigia (sinalizador com olho). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_missao_posto_vigia",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_missao_posto_vigia_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Missão Posto de Vigia — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone da missão secundária Posto de Vigia (sinalizador com olho). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_missao_posto_vigia",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_missao_posto_vigia_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Missão Posto de Vigia — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone da missão secundária Posto de Vigia (sinalizador com olho). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_missao_posto_vigia",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_missao_naufrago_sinalizador_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Missão Náufrago/Sinalizador — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone da missão secundária Náufrago/Sinalizador (+1 PA no 1º turno da próxima arena). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_missao_naufrago_sinalizador",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_missao_naufrago_sinalizador_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Missão Náufrago/Sinalizador — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone da missão secundária Náufrago/Sinalizador (+1 PA no 1º turno da próxima arena). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_missao_naufrago_sinalizador",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_missao_naufrago_sinalizador_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Missão Náufrago/Sinalizador — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone da missão secundária Náufrago/Sinalizador (+1 PA no 1º turno da próxima arena). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_missao_naufrago_sinalizador",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_missao_caixa_polvora_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Missão Caixa de Pólvora — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone da missão secundária Caixa de Pólvora (+25% de dano). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_missao_caixa_polvora",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_missao_caixa_polvora_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Missão Caixa de Pólvora — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone da missão secundária Caixa de Pólvora (+25% de dano). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_missao_caixa_polvora",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_missao_caixa_polvora_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Missão Caixa de Pólvora — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone da missão secundária Caixa de Pólvora (+25% de dano). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_missao_caixa_polvora",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_missao_restos_blindagem_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Missão Restos de Blindagem — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone da missão secundária Restos de Blindagem (+4 de Defesa). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_missao_restos_blindagem",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_missao_restos_blindagem_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Missão Restos de Blindagem — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone da missão secundária Restos de Blindagem (+4 de Defesa). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_missao_restos_blindagem",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_missao_restos_blindagem_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Missão Restos de Blindagem — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone da missão secundária Restos de Blindagem (+4 de Defesa). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_missao_restos_blindagem",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_farol_arquipelago_neutro_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — neutro — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone 96×96 do marco no estado neutro (lanterna acesa, bandeira enrolada, anel tracejado). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_farol_arquipelago_neutro",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_farol_arquipelago_neutro_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — neutro — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone 96×96 do marco no estado neutro (lanterna acesa, bandeira enrolada, anel tracejado). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_farol_arquipelago_neutro",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_farol_arquipelago_neutro_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — neutro — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone 96×96 do marco no estado neutro (lanterna acesa, bandeira enrolada, anel tracejado). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_farol_arquipelago_neutro",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_farol_arquipelago_corsarios_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — Corsários — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone do marco controlado pelos Corsários (faixa/bandeira azul, anel sólido). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_farol_arquipelago_corsarios",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_farol_arquipelago_corsarios_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — Corsários — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone do marco controlado pelos Corsários (faixa/bandeira azul, anel sólido). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_farol_arquipelago_corsarios",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_farol_arquipelago_corsarios_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — Corsários — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone do marco controlado pelos Corsários (faixa/bandeira azul, anel sólido). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_farol_arquipelago_corsarios",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_farol_arquipelago_bucaneiros_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — Bucaneiros — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone do marco controlado pelos Bucaneiros (faixa/bandeira vermelha rasgada, anel sólido). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_farol_arquipelago_bucaneiros",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_farol_arquipelago_bucaneiros_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — Bucaneiros — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone do marco controlado pelos Bucaneiros (faixa/bandeira vermelha rasgada, anel sólido). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_farol_arquipelago_bucaneiros",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_farol_arquipelago_bucaneiros_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — Bucaneiros — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone do marco controlado pelos Bucaneiros (faixa/bandeira vermelha rasgada, anel sólido). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_farol_arquipelago_bucaneiros",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_farol_arquipelago_disputado_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — disputado — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone do marco disputado (lanterna âmbar, duas bandeiras, anel tracejado âmbar, espadas cruzadas). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_farol_arquipelago_disputado",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_farol_arquipelago_disputado_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — disputado — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone do marco disputado (lanterna âmbar, duas bandeiras, anel tracejado âmbar, espadas cruzadas). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_farol_arquipelago_disputado",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_farol_arquipelago_disputado_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — disputado — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone do marco disputado (lanterna âmbar, duas bandeiras, anel tracejado âmbar, espadas cruzadas). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_farol_arquipelago_disputado",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_farol_arquipelago_apagado_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — apagado — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone do marco apagado/em Tempestade (lanterna apagada, névoa, bandeira arriada, anel cinza). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "pós-MVP (estado completo)",
+   "icone_base": "icon_farol_arquipelago_apagado",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_farol_arquipelago_apagado_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — apagado — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone do marco apagado/em Tempestade (lanterna apagada, névoa, bandeira arriada, anel cinza). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "pós-MVP (estado completo)",
+   "icone_base": "icon_farol_arquipelago_apagado",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_farol_arquipelago_apagado_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Farol do Arquipélago — apagado — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone do marco apagado/em Tempestade (lanterna apagada, névoa, bandeira arriada, anel cinza). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "pós-MVP (estado completo)",
+   "icone_base": "icon_farol_arquipelago_apagado",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_pa_disponivel_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "PA disponível — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Pip de bala de canhão preenchido verde #7BE38E. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_pa_disponivel",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_pa_disponivel_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "PA disponível — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Pip de bala de canhão preenchido verde #7BE38E. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_pa_disponivel",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_pa_disponivel_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "PA disponível — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Pip de bala de canhão preenchido verde #7BE38E. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_pa_disponivel",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_pa_gasto_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "PA gasto — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Pip vazado cinza-frio #69777E. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_pa_gasto",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_pa_gasto_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "PA gasto — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Pip vazado cinza-frio #69777E. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_pa_gasto",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_pa_gasto_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "PA gasto — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Pip vazado cinza-frio #69777E. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_pa_gasto",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_pa_movimento_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "PA de movimento — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Pip com seta de vento, distinto do PA total. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_pa_movimento",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_pa_movimento_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "PA de movimento — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Pip com seta de vento, distinto do PA total. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_pa_movimento",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_pa_movimento_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "PA de movimento — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Pip com seta de vento, distinto do PA total. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_pa_movimento",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_pa_sobrecarga_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "PA em Sobrecarga — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Pip de ferro com corrente/faísca âmbar indicando redução de movimento por Sobrecarga. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_pa_sobrecarga",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_pa_sobrecarga_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "PA em Sobrecarga — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Pip de ferro com corrente/faísca âmbar indicando redução de movimento por Sobrecarga. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_pa_sobrecarga",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_pa_sobrecarga_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "PA em Sobrecarga — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Pip de ferro com corrente/faísca âmbar indicando redução de movimento por Sobrecarga. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_pa_sobrecarga",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_casco_inteiro_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Casco inteiro — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de estado do Casco (barra e ficha do navio). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_casco_inteiro",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_casco_inteiro_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Casco inteiro — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de estado do Casco (barra e ficha do navio). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_casco_inteiro",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_casco_inteiro_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Casco inteiro — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de estado do Casco (barra e ficha do navio). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_casco_inteiro",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_casco_danificado_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Casco danificado — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de Casco com rachaduras e tábuas soltas. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_casco_danificado",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_casco_danificado_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Casco danificado — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de Casco com rachaduras e tábuas soltas. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_casco_danificado",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_casco_danificado_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Casco danificado — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de Casco com rachaduras e tábuas soltas. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_casco_danificado",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_casco_critico_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Casco crítico — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de Casco crítico (rachaduras + vazamento coral/âmbar). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_casco_critico",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_casco_critico_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Casco crítico — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de Casco crítico (rachaduras + vazamento coral/âmbar). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_casco_critico",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_casco_critico_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Casco crítico — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de Casco crítico (rachaduras + vazamento coral/âmbar). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_casco_critico",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_casco_afundado_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Casco afundado — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de navio afundando/afundado para resultado e HUD. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_casco_afundado",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_casco_afundado_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Casco afundado — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de navio afundando/afundado para resultado e HUD. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_casco_afundado",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_casco_afundado_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Casco afundado — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de navio afundando/afundado para resultado e HUD. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_casco_afundado",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_velame_inteiro_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Velame inteiro — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de estado do Velame (barra e ficha do navio). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_velame_inteiro",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_velame_inteiro_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Velame inteiro — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de estado do Velame (barra e ficha do navio). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_velame_inteiro",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_velame_inteiro_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Velame inteiro — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de estado do Velame (barra e ficha do navio). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_velame_inteiro",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_velame_danificado_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Velame danificado — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de vela com rasgo e remendo. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_velame_danificado",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_velame_danificado_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Velame danificado — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de vela com rasgo e remendo. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_velame_danificado",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_velame_danificado_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Velame danificado — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de vela com rasgo e remendo. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_velame_danificado",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_velame_critico_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Velame crítico — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de vela rasgada/recortada com grande perda de área. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_velame_critico",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_velame_critico_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Velame crítico — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de vela rasgada/recortada com grande perda de área. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_velame_critico",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_velame_critico_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Velame crítico — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de vela rasgada/recortada com grande perda de área. Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_velame_critico",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/icones/icon_velame_rasgado_normal.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Velame rasgado — estado normal.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de vela dilacerada (feedback de Sobrecarga/Tiro de Corrente). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_velame_rasgado",
+   "estado": "normal"
+  },
+  {
+   "caminho": "ui/icones/icon_velame_rasgado_ativo.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Velame rasgado — estado ativo.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de vela dilacerada (feedback de Sobrecarga/Tiro de Corrente). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_velame_rasgado",
+   "estado": "ativo"
+  },
+  {
+   "caminho": "ui/icones/icon_velame_rasgado_desabilitado.png",
+   "categoria": "ui/icones",
+   "tipo": "ícone 96×96 (PNG RGBA)",
+   "descricao": "Velame rasgado — estado desabilitado.",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "uso": "Ícone de vela dilacerada (feedback de Sobrecarga/Tiro de Corrente). Interface: cartas de arma/skill, ficha do navio, Mesa Aberta, HUD, marcadores e selos. Exportado em 96×96 para uso a 48×48; estados normal (contorno), ativo/selecionado (preenchido + moldura ciano) e desabilitado (cinza #69777E sem preenchimento).",
+   "status": "MVP",
+   "icone_base": "icon_velame_rasgado",
+   "estado": "desabilitado"
+  },
+  {
+   "caminho": "ui/ui_tela_menu_principal.png",
+   "categoria": "ui/telas (mockup)",
+   "tipo": "mockup de tela 1920×1080 (PNG)",
+   "descricao": "Texto embutido apenas na arte de referência. Mockup 1920×1080 do Menu Principal: key art em tela cheia, título em Cinzel-like (DejaVu Serif) com relevo de latão, coluna de botões Jogar/Como Jogar/Opções/Créditos e versão no rodapé.",
+   "dimensoes": [
+    1920,
+    1080
+   ],
+   "uso": "Referência de layout para a tela Menu (MVP). Texto é desenhado pela engine; o mockup demonstra hierarquia e zonas seguras. Fonte usada: DejaVu Serif/Sans (substitutas offline de Cinzel/Barlow).",
+   "status": "MVP (referência de layout)"
+  },
+  {
+   "caminho": "ui/ui_tela_montagem_frota.png",
+   "categoria": "ui/telas (mockup)",
+   "tipo": "mockup de tela 1920×1080 (PNG)",
+   "descricao": "Texto embutido apenas na arte de referência. Mockup 1920×1080 da Montagem da Frota: orçamento 3/100 com barra segmentada, 4 cartas de casco (Escuna 12/6PA, Caravela 18/5PA, Fragata 26/6PA, Galeão 34/4PA), prévia isométrica 3/5 embarcações e painel da Fragata com equipados (Canhão Longo 8/3PA, Canhão Leve 4/2PA, Blindagem Reforçada 5, Reparo de Emergência 5) e disponíveis; botões Voltar/Pronto.",
+   "dimensoes": [
+    1920,
+    1080
+   ],
+   "uso": "Referência de layout da tela de Montagem (MVP). Valores conferidos no GDD v1.2 (§3, §5.4); frota-exemplo de 97/100 pts.",
+   "status": "MVP (referência de layout)"
+  },
+  {
+   "caminho": "ui/ui_tela_tabuleiro.png",
+   "categoria": "ui/telas (mockup)",
+   "tipo": "mockup de tela 1920×1080 (PNG)",
+   "descricao": "Texto embutido apenas na arte de referência. Mockup 1920×1080 do Tabuleiro: grade 9×9 isométrica com bioma tropical, Farol do Arquipélago controlado por Corsários com selo “Vigia do Farol”, marcadores de missão, frota HUD à esquerda (casco/velame/PA/bônus) e Mesa Aberta + Missões Ativas à direita.",
+   "dimensoes": [
+    1920,
+    1080
+   ],
+   "uso": "Referência de layout da tela do Tabuleiro (MVP). Sprites de navios existentes (kit Corsários) tingidos de coral para o lado inimigo; a engine deve usar o kit Bucaneiros.",
+   "status": "MVP (referência de layout)"
+  },
+  {
+   "caminho": "ui/ui_tela_arena.png",
+   "categoria": "ui/telas (mockup)",
+   "tipo": "mockup de tela 1920×1080 (PNG)",
+   "descricao": "Texto embutido apenas na arte de referência. Mockup 1920×1080 da Arena: grade 12×12 com prévia de alcance verde, LoS tracejada creme, células bloqueadas coral, fumaça 3×3, anéis ciano/coral, selo de ângulo flanco, ficha do navio ativo à esquerda (Casco 72/100, Velame 84/100, 3/6 PA, PA movimento, estados, Brace) e 6 cartas à direita.",
+   "dimensoes": [
+    1920,
+    1080
+   ],
+   "uso": "Referência de layout da tela da Arena (MVP). Dados de exemplo ilustrativos; a engine calcula e desenha os valores reais.",
+   "status": "MVP (referência de layout)"
+  },
+  {
+   "caminho": "ui/ui_tela_resultado.png",
+   "categoria": "ui/telas (mockup)",
+   "tipo": "mockup de tela 1920×1080 (PNG)",
+   "descricao": "Texto embutido apenas na arte de referência. Mockup 1920×1080 da tela de Resultado: painel de pergaminho com “Vitória”, estatísticas da partida, selo do Farol e frota sobrevivente à direita sobre ilustração de fundo.",
+   "dimensoes": [
+    1920,
+    1080
+   ],
+   "uso": "Referência de layout da tela de Resultado (MVP). Números são exemplo; a engine preenche com o resultado real.",
+   "status": "MVP (referência de layout)"
+  },
+  {
+   "caminho": "vfx/vfx_disparo_direto_sheet.png",
+   "categoria": "vfx",
+   "tipo": "folha de sprites VFX (PNG RGBA)",
+   "descricao": "Disparo direto: clarão de boca de canhão (6 quadros) até a fumaça se dissipar. Grade horizontal de 6 quadros iguais.",
+   "dimensoes": [
+    1536,
+    256
+   ],
+   "uso": "Efeito sobre a grade/navio (Arena e Tabuleiro). PNG com transparência, mistura normal.",
+   "status": "MVP",
+   "frames": 6,
+   "frame_size": [
+    256,
+    256
+   ],
+   "fps_sugerido": 12,
+   "loop": false,
+   "blend": "normal",
+   "pivo": "centro do quadro"
+  },
+  {
+   "caminho": "vfx/vfx_disparo_arco_sheet.png",
+   "categoria": "vfx",
+   "tipo": "folha de sprites VFX (PNG RGBA)",
+   "descricao": "Disparo em arco (Morteiro): projétil com rastro de fumaça e brilho, descendo em direção ao alvo (6 quadros). Grade horizontal de 6 quadros iguais.",
+   "dimensoes": [
+    1536,
+    256
+   ],
+   "uso": "Efeito sobre a grade/navio (Arena e Tabuleiro). PNG com transparência, mistura normal.",
+   "status": "MVP",
+   "frames": 6,
+   "frame_size": [
+    256,
+    256
+   ],
+   "fps_sugerido": 10,
+   "loop": false,
+   "blend": "normal",
+   "pivo": "centro do quadro"
+  },
+  {
+   "caminho": "vfx/vfx_respingo_sheet.png",
+   "categoria": "vfx",
+   "tipo": "folha de sprites VFX (PNG RGBA)",
+   "descricao": "Respingo/impacto na água: coluna d'água sobe, coroa de gotas e anel de espuma (6 quadros). Grade horizontal de 6 quadros iguais.",
+   "dimensoes": [
+    1536,
+    256
+   ],
+   "uso": "Efeito sobre a grade/navio (Arena e Tabuleiro). PNG com transparência, mistura normal.",
+   "status": "MVP",
+   "frames": 6,
+   "frame_size": [
+    256,
+    256
+   ],
+   "fps_sugerido": 12,
+   "loop": false,
+   "blend": "normal",
+   "pivo": "centro do quadro"
+  },
+  {
+   "caminho": "vfx/vfx_fogo_piche_sheet.png",
+   "categoria": "vfx",
+   "tipo": "folha de sprites VFX (PNG RGBA)",
+   "descricao": "Poça de piche acesa: chamas âmbar/laranja em loop sobre piche negro (6 quadros). Grade horizontal de 6 quadros iguais.",
+   "dimensoes": [
+    1536,
+    256
+   ],
+   "uso": "Efeito sobre a grade/navio (Arena e Tabuleiro). PNG com transparência, mistura normal.",
+   "status": "MVP",
+   "frames": 6,
+   "frame_size": [
+    256,
+    256
+   ],
+   "fps_sugerido": 10,
+   "loop": true,
+   "blend": "normal",
+   "pivo": "centro do quadro"
+  },
+  {
+   "caminho": "vfx/vfx_ignicao_morteiro_sheet.png",
+   "categoria": "vfx",
+   "tipo": "folha de sprites VFX (PNG RGBA)",
+   "descricao": "Ignição do piche pelo impacto do Morteiro: clarão incandescente → explosão → anel de fogo 3×3 → chama alta (6 quadros). Grade horizontal de 6 quadros iguais.",
+   "dimensoes": [
+    1536,
+    256
+   ],
+   "uso": "Efeito sobre a grade/navio (Arena e Tabuleiro). PNG com transparência, mistura normal.",
+   "status": "MVP",
+   "frames": 6,
+   "frame_size": [
+    256,
+    256
+   ],
+   "fps_sugerido": 10,
+   "loop": false,
+   "blend": "normal",
+   "pivo": "centro do quadro"
+  },
+  {
+   "caminho": "vfx/vfx_fumaca_sheet.png",
+   "categoria": "vfx",
+   "tipo": "folha de sprites VFX (PNG RGBA)",
+   "descricao": "Cortina de Fumaça: nuvem densa B8C9C6 que expande, deriva e se dissipa (6 quadros). Grade horizontal de 6 quadros iguais.",
+   "dimensoes": [
+    1536,
+    256
+   ],
+   "uso": "Efeito sobre a grade/navio (Arena e Tabuleiro). PNG com transparência, mistura normal.",
+   "status": "MVP",
+   "frames": 6,
+   "frame_size": [
+    256,
+    256
+   ],
+   "fps_sugerido": 8,
+   "loop": false,
+   "blend": "normal",
+   "pivo": "centro do quadro"
+  },
+  {
+   "caminho": "vfx/vfx_tiro_corrente_sheet.png",
+   "categoria": "vfx",
+   "tipo": "folha de sprites VFX (PNG RGBA)",
+   "descricao": "Tiro de Corrente: duas balas de ferro ligadas por corrente girando em arco, com faíscas e impacto (6 quadros). Grade horizontal de 6 quadros iguais.",
+   "dimensoes": [
+    1536,
+    256
+   ],
+   "uso": "Efeito sobre a grade/navio (Arena e Tabuleiro). PNG com transparência, mistura normal.",
+   "status": "MVP",
+   "frames": 6,
+   "frame_size": [
+    256,
+    256
+   ],
+   "fps_sugerido": 12,
+   "loop": false,
+   "blend": "normal",
+   "pivo": "centro do quadro"
+  },
+  {
+   "caminho": "vfx/vfx_dano_casco_sheet.png",
+   "categoria": "vfx",
+   "tipo": "folha de sprites VFX (PNG RGBA)",
+   "descricao": "Dano ao Casco: estilhaços de madeira e fumaça no ponto de impacto (6 quadros). Grade horizontal de 6 quadros iguais.",
+   "dimensoes": [
+    1536,
+    256
+   ],
+   "uso": "Efeito sobre a grade/navio (Arena e Tabuleiro). PNG com transparência, mistura normal.",
+   "status": "MVP",
+   "frames": 6,
+   "frame_size": [
+    256,
+    256
+   ],
+   "fps_sugerido": 12,
+   "loop": false,
+   "blend": "normal",
+   "pivo": "centro do quadro"
+  },
+  {
+   "caminho": "vfx/vfx_dano_velame_sheet.png",
+   "categoria": "vfx",
+   "tipo": "folha de sprites VFX (PNG RGBA)",
+   "descricao": "Dano ao Velame: pano de vela marfim rasgando em tiras (feedback de Sobrecarga/Tiro de Corrente) (6 quadros). Grade horizontal de 6 quadros iguais.",
+   "dimensoes": [
+    1536,
+    256
+   ],
+   "uso": "Efeito sobre a grade/navio (Arena e Tabuleiro). PNG com transparência, mistura normal.",
+   "status": "MVP",
+   "frames": 6,
+   "frame_size": [
+    256,
+    256
+   ],
+   "fps_sugerido": 10,
+   "loop": false,
+   "blend": "normal",
+   "pivo": "centro do quadro"
+  },
+  {
+   "caminho": "vfx/vfx_afundamento_sheet.png",
+   "categoria": "vfx",
+   "tipo": "folha de sprites VFX (PNG RGBA)",
+   "descricao": "Afundamento: casco inclina, entra na água com espuma e bolhas, mastros quebram e só restam destroços (6 quadros). Grade horizontal de 6 quadros iguais.",
+   "dimensoes": [
+    1536,
+    256
+   ],
+   "uso": "Efeito sobre a grade/navio (Arena e Tabuleiro). PNG com transparência, mistura normal.",
+   "status": "MVP",
+   "frames": 6,
+   "frame_size": [
+    256,
+    256
+   ],
+   "fps_sugerido": 8,
+   "loop": false,
+   "blend": "normal",
+   "pivo": "centro do quadro"
+  },
+  {
+   "caminho": "vfx/vfx_feixe_farol_sheet.png",
+   "categoria": "vfx",
+   "tipo": "folha de sprites VFX (PNG RGB, blend aditivo)",
+   "descricao": "Feixe do Farol: leque de luz amarelo-lanterna F6E2A0 girando (6 quadros, fundo preto, usar blend aditivo/screen). Grade horizontal de 6 quadros iguais.",
+   "dimensoes": [
+    1536,
+    256
+   ],
+   "uso": "Efeito sobre a grade/navio (Arena e Tabuleiro). Usar mistura aditiva/screen (fundo preto).",
+   "status": "MVP",
+   "frames": 6,
+   "frame_size": [
+    256,
+    256
+   ],
+   "fps_sugerido": 8,
+   "loop": true,
+   "blend": "additive",
+   "pivo": "centro do quadro"
+  },
+  {
+   "caminho": "vfx/vfx_angulo_tiro_sheet.png",
+   "categoria": "vfx",
+   "tipo": "folha de sprites VFX (PNG RGBA)",
+   "descricao": "Marcadores de ângulo de tiro em sequência (frontal → flanco → popa) com pulso âmbar; 6 quadros 96×96 (forma + cor). Grade horizontal de 6 quadros iguais.",
+   "dimensoes": [
+    576,
+    96
+   ],
+   "uso": "Efeito sobre a grade/navio (Arena e Tabuleiro). PNG com transparência, mistura normal.",
+   "status": "MVP",
+   "frames": 6,
+   "frame_size": [
+    96,
+    96
+   ],
+   "fps_sugerido": 8,
+   "loop": true,
+   "blend": "normal",
+   "pivo": "centro do quadro"
+  },
+  {
+   "caminho": "vfx/vfx_brace_sheet.png",
+   "categoria": "vfx",
+   "tipo": "folha de sprites VFX (PNG RGBA)",
+   "descricao": "Ativação da Postura Defensiva (Brace): anel duplo de latão fecha e pulsa ao redor da base; 6 quadros 256×128. Grade horizontal de 6 quadros iguais.",
+   "dimensoes": [
+    1536,
+    128
+   ],
+   "uso": "Efeito sobre a grade/navio (Arena e Tabuleiro). PNG com transparência, mistura normal.",
+   "status": "MVP",
+   "frames": 6,
+   "frame_size": [
+    256,
+    128
+   ],
+   "fps_sugerido": 14,
+   "loop": false,
+   "blend": "normal",
+   "pivo": "centro da base do navio"
+  },
+  {
+   "caminho": "vfx/vfx_evasao_sheet.png",
+   "categoria": "vfx",
+   "tipo": "folha de sprites VFX (PNG RGBA)",
+   "descricao": "Manobra de Evasão: anel tracejado com setas curvas girando ao redor da base (esteira angular); 6 quadros 256×128. Grade horizontal de 6 quadros iguais.",
+   "dimensoes": [
+    1536,
+    128
+   ],
+   "uso": "Efeito sobre a grade/navio (Arena e Tabuleiro). PNG com transparência, mistura normal.",
+   "status": "MVP",
+   "frames": 6,
+   "frame_size": [
+    256,
+    128
+   ],
+   "fps_sugerido": 14,
+   "loop": true,
+   "blend": "normal",
+   "pivo": "centro da base do navio"
+  },
+  {
+   "caminho": "vfx/vfx_sobrecarga_sheet.png",
+   "categoria": "vfx",
+   "tipo": "folha de sprites VFX (PNG RGBA)",
+   "descricao": "Sobrecarga (Tiro de Corrente): corrente de ferro e faíscas âmbar girando ao redor da base; 6 quadros 256×128. Grade horizontal de 6 quadros iguais.",
+   "dimensoes": [
+    1536,
+    128
+   ],
+   "uso": "Efeito sobre a grade/navio (Arena e Tabuleiro). PNG com transparência, mistura normal.",
+   "status": "MVP",
+   "frames": 6,
+   "frame_size": [
+    256,
+    128
+   ],
+   "fps_sugerido": 14,
+   "loop": true,
+   "blend": "normal",
+   "pivo": "centro da base do navio"
+  },
+  {
+   "caminho": "vfx/vfx_anel_tempestade_sheet.png",
+   "categoria": "vfx",
+   "tipo": "folha de sprites VFX (PNG RGBA)",
+   "descricao": "Anel de Tempestade: célula de água escura com borda de espuma pulsando/avançando; 6 quadros 256×128. Grade horizontal de 6 quadros iguais.",
+   "dimensoes": [
+    1536,
+    128
+   ],
+   "uso": "Efeito sobre a grade/navio (Arena e Tabuleiro). PNG com transparência, mistura normal.",
+   "status": "MVP",
+   "frames": 6,
+   "frame_size": [
+    256,
+    128
+   ],
+   "fps_sugerido": 8,
+   "loop": true,
+   "blend": "normal",
+   "pivo": "centro da base do navio"
+  },
+  {
+   "caminho": "ilustracoes/ilustracao_key_art_menu_principal_1920x1080.png",
+   "categoria": "ilustracoes",
+   "tipo": "ilustração 16:9 (PNG)",
+   "descricao": "Key art 16:9 do confronto entre a frota Corsária (esquerda, velas marfim, bandeiras azuis) e a Bucaneira (direita, velas remendadas, bandeiras vermelhas rasgadas) ao pôr do sol, com farol ao fundo. 1920×1080.",
+   "dimensoes": [
+    1920,
+    1080
+   ],
+   "uso": "Fundo em tela cheia do Menu Principal (zona superior livre para o título; botões à esquerda sobre placa translúcida).",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ilustracoes/ilustracao_key_art_menu_principal_1280x720.png",
+   "categoria": "ilustracoes",
+   "tipo": "ilustração 16:9 (PNG)",
+   "descricao": "Key art do menu em 1280×720 (redução da versão 1920×1080).",
+   "dimensoes": [
+    1280,
+    720
+   ],
+   "uso": "Fundo do Menu em telas 720p / fallback.",
+   "status": "MVP"
+  },
+  {
+   "caminho": "ilustracoes/ilustracao_resultado_vitoria_1920x1080.png",
+   "categoria": "ilustracoes",
+   "tipo": "ilustração 16:9 (PNG)",
+   "descricao": "Ilustração de vitória: frota Corsária em formação vitoriosa ao lado do Farol do Arquipélago ao pôr do sol. 1920×1080.",
+   "dimensoes": [
+    1920,
+    1080
+   ],
+   "uso": "Fundo da tela de Resultado quando o jogador vence.",
+   "status": "pós-MVP (opcional)"
+  },
+  {
+   "caminho": "ilustracoes/ilustracao_resultado_vitoria_1280x720.png",
+   "categoria": "ilustracoes",
+   "tipo": "ilustração 16:9 (PNG)",
+   "descricao": "Ilustração de vitória em 1280×720.",
+   "dimensoes": [
+    1280,
+    720
+   ],
+   "uso": "Fundo de Resultado (vitória) em 720p.",
+   "status": "pós-MVP (opcional)"
+  },
+  {
+   "caminho": "ilustracoes/ilustracao_resultado_derrota_1920x1080.png",
+   "categoria": "ilustracoes",
+   "tipo": "ilustração 16:9 (PNG)",
+   "descricao": "Ilustração de derrota: navio avariado afundando ao crepúsculo entre destroços, com o vencedor ao longe. 1920×1080.",
+   "dimensoes": [
+    1920,
+    1080
+   ],
+   "uso": "Fundo da tela de Resultado quando o jogador perde.",
+   "status": "pós-MVP (opcional)"
+  },
+  {
+   "caminho": "ilustracoes/ilustracao_resultado_derrota_1280x720.png",
+   "categoria": "ilustracoes",
+   "tipo": "ilustração 16:9 (PNG)",
+   "descricao": "Ilustração de derrota em 1280×720.",
+   "dimensoes": [
+    1280,
+    720
+   ],
+   "uso": "Fundo de Resultado (derrota) em 720p.",
+   "status": "pós-MVP (opcional)"
+  },
+  {
+   "caminho": "ui/conceitual/ui_conceitual_tela_inicio_1920x1080.png",
+   "categoria": "ui/conceitual",
+   "tipo": "tela conceitual (concept art de UI, PNG)",
+   "descricao": "Tela conceitual de INÍCIO / menu principal em alta fidelidade (1080p): key art 2.5D pintada à mão com frota Corsária (velas marfim, azul-imperial, latão) à esquerda e Bucaneira (velas remendadas, vermelho, ocre) à direita, Farol do Arquipélago ao fundo, título serifado \"CORSÁRIOS VS BUCANEIROS\" e menu vertical em pergaminho/latão com Jogar (destacado), Como Jogar, Opções, Créditos e Sair. Texto gerado por IA e legível.",
+   "dimensoes": [
+    1920,
+    1080
+   ],
+   "uso": "Direção visual / concept art da tela de Menu Principal (não é asset de runtime; texto embutido desejado nesta peça).",
+   "status": "conceitual (direção visual)"
+  },
+  {
+   "caminho": "ui/conceitual/ui_conceitual_tela_inicio_1280x720.png",
+   "categoria": "ui/conceitual",
+   "tipo": "tela conceitual (concept art de UI, PNG)",
+   "descricao": "Versão 1280×720 da tela conceitual de início/menu principal.",
+   "dimensoes": [
+    1280,
+    720
+   ],
+   "uso": "Referência de layout em 720p.",
+   "status": "conceitual (direção visual)"
+  },
+  {
+   "caminho": "ui/conceitual/ui_conceitual_tela_batalha_habilidades_1920x1080.png",
+   "categoria": "ui/conceitual",
+   "tipo": "tela conceitual (concept art de UI, PNG)",
+   "descricao": "Tela conceitual da ARENA com a BARRA DE HABILIDADES em destaque (1080p): grade isométrica 12×12, Fragata Corsária selecionada (anel ciano + triângulo), alcance verde, área 3×3 âmbar do Morteiro, inimigos em coral com losango, fumaça, HUD superior (ARENA, Rodada 3, ordem de turnos, Encerrar turno), painel esquerdo (FRAGATA CORSÁRIA, Casco 72/100, Velame 84/100, 6 pips de PA e botão Postura Defensiva (Brace)), barra inferior com 11 cartas nomeadas (Canhão Leve 2 PA/Alc 5, Caronada 2 PA/Alc 2, Canhão Longo 3 PA/Alc 8 selecionada, Morteiro 3 PA/Alc 8, Tiro de Corrente 2 PA/Alc 5, Reparo de Emergência 2 PA/1/1 arena, Manobra de Evasão 1 PA/1/1 turno, Barris de Piche 2 PA/Alc 3 indisponível, Cortina de Fumaça 2 PA/Alc 4 indisponível, Velas de Corrida Passivo/+1 Mov, Blindagem Reforçada Passivo/+4 Arm) e tooltip da carta selecionada com custo, alcance, dano e uso. Texto base gerado por IA; badges de custo/alcance/uso e tooltip conferidos e finalizados por script sobre a arte.",
+   "dimensoes": [
+    1920,
+    1080
+   ],
+   "uso": "Direção visual / concept art da tela de Arena e da barra de habilidades (não é asset de runtime; texto embutido desejado nesta peça).",
+   "status": "conceitual (direção visual)"
+  },
+  {
+   "caminho": "ui/conceitual/ui_conceitual_tela_batalha_habilidades_1280x720.png",
+   "categoria": "ui/conceitual",
+   "tipo": "tela conceitual (concept art de UI, PNG)",
+   "descricao": "Versão 1280×720 da tela conceitual de batalha com barra de habilidades.",
+   "dimensoes": [
+    1280,
+    720
+   ],
+   "uso": "Referência de layout em 720p.",
+   "status": "conceitual (direção visual)"
+  }
+ ],
+ "entrega_f1": {
+  "pasta": "entrega_f1/",
+  "manifest": "entrega_f1/manifest_f1.json",
+  "readme": "entrega_f1/README_ENTREGA_F1.md",
+  "zip": "entrega_f1.zip",
+  "novos_assets": "entrega_f1/sprites_bucaneiros/: 64 sprites (4 cascos × 8 direções × 1x/2x) do kit Bucaneiros, variação recolorida do kit Corsários; telas de referência em ui/ui_tela_*.png e atlas_artes_f1p7.json"
+ }
+}

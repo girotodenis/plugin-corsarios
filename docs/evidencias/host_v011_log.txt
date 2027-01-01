@@ -1,0 +1,32 @@
+13:40:45.510 [main] TRACE c.d.n.d.SqliteConnectionProvider - Conexão com o banco de dados SQLite estabelecida.
+13:40:45.552 [AWT-EventQueue-0] TRACE com.dsg.ui.JPanelApp - constructio JPanelApp
+13:40:45.552 [AWT-EventQueue-0] TRACE com.dsg.ui.JPanelApp - updateAll: com.formdev.flatlaf.FlatDarculaLaf
+13:40:45.598 [AWT-EventQueue-0] TRACE com.dsg.ui.JPanelApp - loadMenu
+13:40:45.769 [main] TRACE com.dsg.nexusmod.osgi.PluginLoader - install: /tmp/corsarios-host-smoke/data-f1s7e/plugins/mermar-0.0.4.jar
+13:40:45.949 [main] INFO  c.d.nexusmod.mermar.dominio.Catalogo - Catálogo Mermar carregado com 343 itens conferidos
+13:40:45.955 [main] INFO  c.dsg.nexusmod.mermar.MermarPlugin - Plugin Mermar iniciado
+13:40:45.969 [AWT-EventQueue-0] DEBUG com.dsg.ui.AppController - Registrando menu mermar.sala (plugin=mermar)
+13:40:45.971 [AWT-EventQueue-0] DEBUG com.dsg.ui.AppController - Registrando menu mermar.jogo (plugin=mermar)
+13:40:45.972 [AWT-EventQueue-0] DEBUG com.dsg.ui.AppController - Registrando menu mermar.capitaes (plugin=mermar)
+13:40:45.972 [AWT-EventQueue-0] DEBUG com.dsg.ui.AppController - Registrando menu mermar.eventos (plugin=mermar)
+13:40:45.972 [AWT-EventQueue-0] DEBUG com.dsg.ui.AppController - Registrando menu mermar.gloria (plugin=mermar)
+13:40:45.972 [AWT-EventQueue-0] DEBUG com.dsg.ui.AppController - Registrando menu mermar.carga (plugin=mermar)
+13:40:45.972 [AWT-EventQueue-0] DEBUG com.dsg.ui.AppController - Registrando menu mermar.missoes (plugin=mermar)
+13:40:45.973 [AWT-EventQueue-0] DEBUG com.dsg.ui.AppController - Registrando menu mermar.rumores (plugin=mermar)
+13:40:45.973 [AWT-EventQueue-0] DEBUG com.dsg.ui.AppController - Registrando menu mermar.barcos (plugin=mermar)
+13:40:46.011 [AWT-EventQueue-0] INFO  c.d.nexusmod.mermar.dominio.Catalogo - Catálogo Mermar carregado com 343 itens conferidos
+13:40:46.029 [main] TRACE c.d.n.bootstrap.PluginLoaderFactory - plugin instalado: mermar
+13:40:46.030 [AWT-EventQueue-0] TRACE com.dsg.ui.JPanelApp - loadMenu
+13:40:46.041 [main] TRACE com.dsg.nexusmod.osgi.PluginLoader - install: /tmp/corsarios-host-smoke/data-f1s7e/plugins/plugin-corsarios-0.1.1.jar
+13:40:46.104 [AWT-EventQueue-0] DEBUG com.dsg.ui.AppController - Registrando menu corsarios.tela (plugin=corsarios)
+13:40:46.111 [main] TRACE c.d.n.bootstrap.PluginLoaderFactory - plugin instalado: corsarios
+13:40:46.111 [AWT-EventQueue-0] TRACE com.dsg.ui.JPanelApp - loadMenu
+13:40:46.123 [AWT-EventQueue-0] TRACE com.dsg.ui.JPanelApp - loadMenu
+13:40:46.129 [main] INFO  c.d.n.u.LoggingPluginUpdateService - Iniciando serviço de atualização de plugins
+13:40:46.134 [AWT-EventQueue-0] INFO  com.dsg.ui.theme.ThemeManager - Aplicando tema: Flat Darcula
+13:40:46.134 [AWT-EventQueue-0] TRACE com.dsg.ui.AppController - AppController updateAll
+13:40:46.134 [AWT-EventQueue-0] TRACE com.dsg.ui.JPanelApp - updateAll: FlatLaf Darcula
+13:40:46.144 [AWT-EventQueue-0] TRACE com.dsg.ui.JPanelApp - loadMenu
+13:40:48.131 [plugin-update-worker-0] INFO  c.d.n.u.LoggingPluginCatalogClient - Consultando catálogo de plugins
+13:40:48.469 [plugin-update-worker-0] WARN  com.dsg.nexusmod.updates.XmlSupport - Catálogo XML declara ISO-8859-1, mas contém UTF-8; interpretando como UTF-8
+13:40:48.879 [plugin-update-worker-0] INFO  c.d.n.u.LoggingPluginCatalogClient - Catálogo consultado com 7 entradas

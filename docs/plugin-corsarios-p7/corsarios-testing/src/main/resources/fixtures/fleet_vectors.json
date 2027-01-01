@@ -1,0 +1,274 @@
+{
+  "schemaVersion": "1.0",
+  "source": "CA-F1-01 / PLANO v2 §1.5 FleetValidator — vetores de frotas validas e invalidas (configuracao game_config.json v2)",
+  "vectors": [
+    {
+      "id": "F1-01",
+      "description": "5 Escunas x (Canhao Leve 4 + Evasao 4) = 100 pts (limite exato)",
+      "expectedOk": true,
+      "expectedTotalCost": 100,
+      "ships": [
+        {
+          "shipId": "escuna",
+          "weaponIds": [
+            "canhao_leve"
+          ],
+          "skillIds": [
+            "manobra_evasao"
+          ]
+        },
+        {
+          "shipId": "escuna",
+          "weaponIds": [
+            "canhao_leve"
+          ],
+          "skillIds": [
+            "manobra_evasao"
+          ]
+        },
+        {
+          "shipId": "escuna",
+          "weaponIds": [
+            "canhao_leve"
+          ],
+          "skillIds": [
+            "manobra_evasao"
+          ]
+        },
+        {
+          "shipId": "escuna",
+          "weaponIds": [
+            "canhao_leve"
+          ],
+          "skillIds": [
+            "manobra_evasao"
+          ]
+        },
+        {
+          "shipId": "escuna",
+          "weaponIds": [
+            "canhao_leve"
+          ],
+          "skillIds": [
+            "manobra_evasao"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F1-02",
+      "description": "2 Fragatas (2x Canhao Leve) + 2 Escunas (Canhao Leve) = 68 + 32 = 100",
+      "expectedOk": true,
+      "expectedTotalCost": 100,
+      "ships": [
+        {
+          "shipId": "fragata",
+          "weaponIds": [
+            "canhao_leve",
+            "canhao_leve"
+          ],
+          "skillIds": []
+        },
+        {
+          "shipId": "fragata",
+          "weaponIds": [
+            "canhao_leve",
+            "canhao_leve"
+          ],
+          "skillIds": []
+        },
+        {
+          "shipId": "escuna",
+          "weaponIds": [
+            "canhao_leve"
+          ],
+          "skillIds": []
+        },
+        {
+          "shipId": "escuna",
+          "weaponIds": [
+            "canhao_leve"
+          ],
+          "skillIds": []
+        }
+      ]
+    },
+    {
+      "id": "F1-03",
+      "description": "1 Escuna com Canhao Leve = 16 pts (minimo valido)",
+      "expectedOk": true,
+      "expectedTotalCost": 16,
+      "ships": [
+        {
+          "shipId": "escuna",
+          "weaponIds": [
+            "canhao_leve"
+          ],
+          "skillIds": []
+        }
+      ]
+    },
+    {
+      "id": "F1-04",
+      "description": "Galeao 58 + Fragata 43 = 101 pts (excede orcamento)",
+      "expectedOk": false,
+      "expectedTotalCost": 101,
+      "expectedErrorContains": "excede 100",
+      "ships": [
+        {
+          "shipId": "galeao",
+          "weaponIds": [
+            "canhao_leve",
+            "tiro_corrente",
+            "caronada"
+          ],
+          "skillIds": [
+            "manobra_evasao",
+            "blindagem_reforcada"
+          ]
+        },
+        {
+          "shipId": "fragata",
+          "weaponIds": [
+            "canhao_leve",
+            "canhao_leve"
+          ],
+          "skillIds": [
+            "manobra_evasao",
+            "velas_de_corrida"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F1-05",
+      "description": "0 navios (frota vazia)",
+      "expectedOk": false,
+      "expectedTotalCost": 0,
+      "expectedErrorContains": "entre 1 e 5",
+      "ships": []
+    },
+    {
+      "id": "F1-06",
+      "description": "6 Escunas com Canhao Leve = 96 pts, mas excede o maximo de 5 navios",
+      "expectedOk": false,
+      "expectedTotalCost": 96,
+      "expectedErrorContains": "entre 1 e 5",
+      "ships": [
+        {
+          "shipId": "escuna",
+          "weaponIds": [
+            "canhao_leve"
+          ],
+          "skillIds": []
+        },
+        {
+          "shipId": "escuna",
+          "weaponIds": [
+            "canhao_leve"
+          ],
+          "skillIds": []
+        },
+        {
+          "shipId": "escuna",
+          "weaponIds": [
+            "canhao_leve"
+          ],
+          "skillIds": []
+        },
+        {
+          "shipId": "escuna",
+          "weaponIds": [
+            "canhao_leve"
+          ],
+          "skillIds": []
+        },
+        {
+          "shipId": "escuna",
+          "weaponIds": [
+            "canhao_leve"
+          ],
+          "skillIds": []
+        },
+        {
+          "shipId": "escuna",
+          "weaponIds": [
+            "canhao_leve"
+          ],
+          "skillIds": []
+        }
+      ]
+    },
+    {
+      "id": "F1-07",
+      "description": "Escuna sem arma",
+      "expectedOk": false,
+      "expectedTotalCost": 16,
+      "expectedErrorContains": "ao menos 1 arma",
+      "ships": [
+        {
+          "shipId": "escuna",
+          "weaponIds": [],
+          "skillIds": [
+            "manobra_evasao"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F1-08",
+      "description": "Escuna com 2 armas (slot unico excedido)",
+      "expectedOk": false,
+      "expectedTotalCost": 20,
+      "expectedErrorContains": "armas excedem slots",
+      "ships": [
+        {
+          "shipId": "escuna",
+          "weaponIds": [
+            "canhao_leve",
+            "canhao_leve"
+          ],
+          "skillIds": []
+        }
+      ]
+    },
+    {
+      "id": "F1-09",
+      "description": "Fragata com skill duplicada no mesmo navio (2 slots de skill)",
+      "expectedOk": false,
+      "expectedTotalCost": 38,
+      "expectedErrorContains": "skill duplicada",
+      "ships": [
+        {
+          "shipId": "fragata",
+          "weaponIds": [
+            "canhao_leve"
+          ],
+          "skillIds": [
+            "manobra_evasao",
+            "manobra_evasao"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F1-10",
+      "description": "Escuna com 2 skills (slot unico excedido)",
+      "expectedOk": false,
+      "expectedTotalCost": 26,
+      "expectedErrorContains": "skills excedem slots",
+      "ships": [
+        {
+          "shipId": "escuna",
+          "weaponIds": [
+            "canhao_leve"
+          ],
+          "skillIds": [
+            "manobra_evasao",
+            "barris_piche"
+          ]
+        }
+      ]
+    }
+  ]
+}

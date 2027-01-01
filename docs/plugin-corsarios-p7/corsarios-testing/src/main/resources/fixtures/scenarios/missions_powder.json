@@ -1,0 +1,80 @@
+{
+  "id": "missions_powder",
+  "seed": 1,
+  "mapId": "layout_01",
+  "frotas": [
+    [
+      {
+        "shipId": "escuna",
+        "weaponIds": [
+          "canhao_leve"
+        ],
+        "skillIds": [
+          "manobra_evasao"
+        ]
+      }
+    ],
+    [
+      {
+        "shipId": "escuna",
+        "weaponIds": [
+          "canhao_leve"
+        ],
+        "skillIds": [
+          "manobra_evasao"
+        ]
+      }
+    ]
+  ],
+  "commands": [
+    {
+      "type": "MOVE_SHIP",
+      "payload": {
+        "shipId": "p0_escuna_1",
+        "path": [
+          {
+            "x": 3,
+            "y": 8
+          },
+          {
+            "x": 2,
+            "y": 8
+          },
+          {
+            "x": 1,
+            "y": 8
+          },
+          {
+            "x": 0,
+            "y": 8
+          }
+        ]
+      }
+    },
+    {
+      "type": "END_ACTIVATION",
+      "payload": {
+        "shipId": "p0_escuna_1"
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 0
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 1
+      }
+    }
+  ],
+  "expect": {
+    "finalPhase": "BOARD_TURN",
+    "round": 2,
+    "activePlayer": 0,
+    "missionCount": 2,
+    "finalHash": "a1136163a4eb0833801531ff901eafe7981b12e1b6fbb16a6ef9477e1ba40451"
+  }
+}

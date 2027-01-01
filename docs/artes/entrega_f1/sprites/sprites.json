@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "projeto": "Corsários vs Bucaneiros",
+    "faccao_kit": "Corsários (azul-imperial, latão, velas marfim)",
+    "estado": "base (navegação/idle)",
+    "formato": "PNG RGBA transparente, sRGB",
+    "angulo_referencia": "0° = Norte (proa para cima na tela), sentido horário",
+    "total_sprites": 64,
+    "observacao": "Pivô no centro da linha d'água: x = largura/2, y = altura - padding (16 px em 1x; 32 px em 2x)."
+  },
+  "embarcacoes": {
+    "escuna": {
+      "nome": "Escuna",
+      "papel": "Batedora",
+      "custo_pts": 12,
+      "pa_base": 6,
+      "sprites": {
+        "1x": {
+          "tamanho_px": [
+            192,
+            192
+          ],
+          "padding_px": 16,
+          "pivo_px": [
+            96,
+            176
+          ]
+        },
+        "2x": {
+          "tamanho_px": [
+            384,
+            384
+          ],
+          "padding_px": 32,
+          "pivo_px": [
+            192,
+            352
+          ]
+        },
+        "direcoes": {
+          "N": {
+            "angulo_graus": 0,
+            "arquivo_1x": "1x/escuna/ship_escuna_corsarios_N.png",
+            "arquivo_2x": "2x/escuna/ship_escuna_corsarios_N.png"
+          },
+          "NE": {
+            "angulo_graus": 45,
+            "arquivo_1x": "1x/escuna/ship_escuna_corsarios_NE.png",
+            "arquivo_2x": "2x/escuna/ship_escuna_corsarios_NE.png"
+          },
+          "E": {
+            "angulo_graus": 90,
+            "arquivo_1x": "1x/escuna/ship_escuna_corsarios_E.png",
+            "arquivo_2x": "2x/escuna/ship_escuna_corsarios_E.png"
+          },
+          "SE": {
+            "angulo_graus": 135,
+            "arquivo_1x": "1x/escuna/ship_escuna_corsarios_SE.png",
+            "arquivo_2x": "2x/escuna/ship_escuna_corsarios_SE.png"
+          },
+          "S": {
+            "angulo_graus": 180,
+            "arquivo_1x": "1x/escuna/ship_escuna_corsarios_S.png",
+            "arquivo_2x": "2x/escuna/ship_escuna_corsarios_S.png"
+          },
+          "SW": {
+            "angulo_graus": 225,
+            "arquivo_1x": "1x/escuna/ship_escuna_corsarios_SW.png",
+            "arquivo_2x": "2x/escuna/ship_escuna_corsarios_SW.png"
+          },
+          "W": {
+            "angulo_graus": 270,
+            "arquivo_1x": "1x/escuna/ship_escuna_corsarios_W.png",
+            "arquivo_2x": "2x/escuna/ship_escuna_corsarios_W.png"
+          },
+          "NW": {
+            "angulo_graus": 315,
+            "arquivo_1x": "1x/escuna/ship_escuna_corsarios_NW.png",
+            "arquivo_2x": "2x/escuna/ship_escuna_corsarios_NW.png"
+          }
+        }
+      }
+    },
+    "caravela": {
+      "nome": "Caravela",
+      "papel": "Suporte",
+      "custo_pts": 18,
+      "pa_base": 5,
+      "sprites": {
+        "1x": {
+          "tamanho_px": [
+            224,
+            224
+          ],
+          "padding_px": 16,
+          "pivo_px": [
+            112,
+            208
+          ]
+        },
+        "2x": {
+          "tamanho_px": [
+            448,
+            448
+          ],
+          "padding_px": 32,
+          "pivo_px": [
+            224,
+            416
+          ]
+        },
+        "direcoes": {
+          "N": {
+            "angulo_graus": 0,
+            "arquivo_1x": "1x/caravela/ship_caravela_corsarios_N.png",
+            "arquivo_2x": "2x/caravela/ship_caravela_corsarios_N.png"
+          },
+          "NE": {
+            "angulo_graus": 45,
+            "arquivo_1x": "1x/caravela/ship_caravela_corsarios_NE.png",
+            "arquivo_2x": "2x/caravela/ship_caravela_corsarios_NE.png"
+          },
+          "E": {
+            "angulo_graus": 90,
+            "arquivo_1x": "1x/caravela/ship_caravela_corsarios_E.png",
+            "arquivo_2x": "2x/caravela/ship_caravela_corsarios_E.png"
+          },
+          "SE": {
+            "angulo_graus": 135,
+            "arquivo_1x": "1x/caravela/ship_caravela_corsarios_SE.png",
+            "arquivo_2x": "2x/caravela/ship_caravela_corsarios_SE.png"
+          },
+          "S": {
+            "angulo_graus": 180,
+            "arquivo_1x": "1x/caravela/ship_caravela_corsarios_S.png",
+            "arquivo_2x": "2x/caravela/ship_caravela_corsarios_S.png"
+          },
+          "SW": {
+            "angulo_graus": 225,
+            "arquivo_1x": "1x/caravela/ship_caravela_corsarios_SW.png",
+            "arquivo_2x": "2x/caravela/ship_caravela_corsarios_SW.png"
+          },
+          "W": {
+            "angulo_graus": 270,
+            "arquivo_1x": "1x/caravela/ship_caravela_corsarios_W.png",
+            "arquivo_2x": "2x/caravela/ship_caravela_corsarios_W.png"
+          },
+          "NW": {
+            "angulo_graus": 315,
+            "arquivo_1x": "1x/caravela/ship_caravela_corsarios_NW.png",
+            "arquivo_2x": "2x/caravela/ship_caravela_corsarios_NW.png"
+          }
+        }
+      }
+    },
+    "fragata": {
+      "nome": "Fragata",
+      "papel": "Caçadora",
+      "custo_pts": 26,
+      "pa_base": 6,
+      "sprites": {
+        "1x": {
+          "tamanho_px": [
+            256,
+            256
+          ],
+          "padding_px": 16,
+          "pivo_px": [
+            128,
+            240
+          ]
+        },
+        "2x": {
+          "tamanho_px": [
+            512,
+            512
+          ],
+          "padding_px": 32,
+          "pivo_px": [
+            256,
+            480
+          ]
+        },
+        "direcoes": {
+          "N": {
+            "angulo_graus": 0,
+            "arquivo_1x": "1x/fragata/ship_fragata_corsarios_N.png",
+            "arquivo_2x": "2x/fragata/ship_fragata_corsarios_N.png"
+          },
+          "NE": {
+            "angulo_graus": 45,
+            "arquivo_1x": "1x/fragata/ship_fragata_corsarios_NE.png",
+            "arquivo_2x": "2x/fragata/ship_fragata_corsarios_NE.png"
+          },
+          "E": {
+            "angulo_graus": 90,
+            "arquivo_1x": "1x/fragata/ship_fragata_corsarios_E.png",
+            "arquivo_2x": "2x/fragata/ship_fragata_corsarios_E.png"
+          },
+          "SE": {
+            "angulo_graus": 135,
+            "arquivo_1x": "1x/fragata/ship_fragata_corsarios_SE.png",
+            "arquivo_2x": "2x/fragata/ship_fragata_corsarios_SE.png"
+          },
+          "S": {
+            "angulo_graus": 180,
+            "arquivo_1x": "1x/fragata/ship_fragata_corsarios_S.png",
+            "arquivo_2x": "2x/fragata/ship_fragata_corsarios_S.png"
+          },
+          "SW": {
+            "angulo_graus": 225,
+            "arquivo_1x": "1x/fragata/ship_fragata_corsarios_SW.png",
+            "arquivo_2x": "2x/fragata/ship_fragata_corsarios_SW.png"
+          },
+          "W": {
+            "angulo_graus": 270,
+            "arquivo_1x": "1x/fragata/ship_fragata_corsarios_W.png",
+            "arquivo_2x": "2x/fragata/ship_fragata_corsarios_W.png"
+          },
+          "NW": {
+            "angulo_graus": 315,
+            "arquivo_1x": "1x/fragata/ship_fragata_corsarios_NW.png",
+            "arquivo_2x": "2x/fragata/ship_fragata_corsarios_NW.png"
+          }
+        }
+      }
+    },
+    "galeao": {
+      "nome": "Galeão",
+      "papel": "Tanque / Artilharia",
+      "custo_pts": 34,
+      "pa_base": 4,
+      "sprites": {
+        "1x": {
+          "tamanho_px": [
+            288,
+            288
+          ],
+          "padding_px": 16,
+          "pivo_px": [
+            144,
+            272
+          ]
+        },
+        "2x": {
+          "tamanho_px": [
+            576,
+            576
+          ],
+          "padding_px": 32,
+          "pivo_px": [
+            288,
+            544
+          ]
+        },
+        "direcoes": {
+          "N": {
+            "angulo_graus": 0,
+            "arquivo_1x": "1x/galeao/ship_galeao_corsarios_N.png",
+            "arquivo_2x": "2x/galeao/ship_galeao_corsarios_N.png"
+          },
+          "NE": {
+            "angulo_graus": 45,
+            "arquivo_1x": "1x/galeao/ship_galeao_corsarios_NE.png",
+            "arquivo_2x": "2x/galeao/ship_galeao_corsarios_NE.png"
+          },
+          "E": {
+            "angulo_graus": 90,
+            "arquivo_1x": "1x/galeao/ship_galeao_corsarios_E.png",
+            "arquivo_2x": "2x/galeao/ship_galeao_corsarios_E.png"
+          },
+          "SE": {
+            "angulo_graus": 135,
+            "arquivo_1x": "1x/galeao/ship_galeao_corsarios_SE.png",
+            "arquivo_2x": "2x/galeao/ship_galeao_corsarios_SE.png"
+          },
+          "S": {
+            "angulo_graus": 180,
+            "arquivo_1x": "1x/galeao/ship_galeao_corsarios_S.png",
+            "arquivo_2x": "2x/galeao/ship_galeao_corsarios_S.png"
+          },
+          "SW": {
+            "angulo_graus": 225,
+            "arquivo_1x": "1x/galeao/ship_galeao_corsarios_SW.png",
+            "arquivo_2x": "2x/galeao/ship_galeao_corsarios_SW.png"
+          },
+          "W": {
+            "angulo_graus": 270,
+            "arquivo_1x": "1x/galeao/ship_galeao_corsarios_W.png",
+            "arquivo_2x": "2x/galeao/ship_galeao_corsarios_W.png"
+          },
+          "NW": {
+            "angulo_graus": 315,
+            "arquivo_1x": "1x/galeao/ship_galeao_corsarios_NW.png",
+            "arquivo_2x": "2x/galeao/ship_galeao_corsarios_NW.png"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "1.0",
+  "source": "PLANO_EXECUCAO_TECNICA_v2 Anexo A.3 (vetores 21-24) + D4 (giro) — subconjunto/formula F1; recife/vento/Velas/Naufrago/Sobrecarga como fontes de gameplay sao F2",
+  "board": [
+    {
+      "id": "A3-21a",
+      "ship": "escuna",
+      "sail": 6,
+      "expectedBudget": 4
+    },
+    {
+      "id": "A3-21b",
+      "ship": "escuna",
+      "sail": 4,
+      "expectedBudget": 4
+    },
+    {
+      "id": "A3-21c",
+      "ship": "escuna",
+      "sail": 3,
+      "expectedBudget": 3
+    },
+    {
+      "id": "A3-21d",
+      "ship": "escuna",
+      "sail": 0,
+      "expectedBudget": 0
+    },
+    {
+      "id": "A3-21e",
+      "ship": "escuna",
+      "sail": 2,
+      "expectedBudget": 2
+    },
+    {
+      "id": "A3-22a",
+      "ship": "galeao",
+      "sail": 4,
+      "expectedBudget": 2
+    },
+    {
+      "id": "A3-22b",
+      "ship": "caravela",
+      "sail": 6,
+      "expectedBudget": 3
+    }
+  ],
+  "arena": [
+    {
+      "id": "A3-23a",
+      "ship": "escuna",
+      "sail": 6,
+      "apBonus": 0,
+      "overload": 0,
+      "expectedTotal": 6,
+      "expectedMoveMax": 6
+    },
+    {
+      "id": "A3-23b",
+      "ship": "fragata",
+      "sail": 5,
+      "apBonus": 0,
+      "overload": 0,
+      "expectedTotal": 6,
+      "expectedMoveMax": 5
+    },
+    {
+      "id": "A3-23c",
+      "ship": "caravela",
+      "sail": 6,
+      "apBonus": 0,
+      "overload": 0,
+      "expectedTotal": 5,
+      "expectedMoveMax": 5
+    },
+    {
+      "id": "A3-23d",
+      "ship": "galeao",
+      "sail": 4,
+      "apBonus": 0,
+      "overload": 0,
+      "expectedTotal": 4,
+      "expectedMoveMax": 4
+    },
+    {
+      "id": "A3-24a",
+      "ship": "escuna",
+      "sail": 6,
+      "apBonus": 1,
+      "overload": 0,
+      "expectedTotal": 7,
+      "expectedMoveMax": 6,
+      "note": "formula D5 (Naufrago como fonte de bonus e F2)"
+    },
+    {
+      "id": "A3-24b",
+      "ship": "escuna",
+      "sail": 6,
+      "apBonus": 0,
+      "overload": 2,
+      "expectedTotal": 6,
+      "expectedMoveMax": 4,
+      "note": "formula D5 (Sobrecarga como fonte e F2)"
+    }
+  ],
+  "rotation": [
+    {
+      "id": "D4-01",
+      "start": "N",
+      "delta90": 1,
+      "alreadyUsedFree": false,
+      "expectedBow": "E",
+      "expectedPaCost": 0,
+      "expectedFreeUsed": true
+    },
+    {
+      "id": "D4-02",
+      "start": "E",
+      "delta90": 1,
+      "alreadyUsedFree": true,
+      "expectedBow": "S",
+      "expectedPaCost": 1,
+      "expectedFreeUsed": true
+    },
+    {
+      "id": "D4-03",
+      "start": "N",
+      "delta90": -1,
+      "alreadyUsedFree": false,
+      "expectedBow": "W",
+      "expectedPaCost": 0,
+      "expectedFreeUsed": true
+    },
+    {
+      "id": "D4-04",
+      "start": "N",
+      "delta90": 2,
+      "alreadyUsedFree": false,
+      "expectedBow": "S",
+      "expectedPaCost": 1,
+      "expectedFreeUsed": true
+    },
+    {
+      "id": "D4-05",
+      "start": "N",
+      "delta90": -3,
+      "alreadyUsedFree": false,
+      "expectedBow": "E",
+      "expectedPaCost": 2,
+      "expectedFreeUsed": true
+    },
+    {
+      "id": "D4-06",
+      "start": "N",
+      "delta90": 0,
+      "alreadyUsedFree": false,
+      "expectedBow": "N",
+      "expectedPaCost": 0,
+      "expectedFreeUsed": false
+    }
+  ],
+  "f2Pending": [
+    {
+      "vector": "A3-22 (Caravela com Velas de Corrida)",
+      "reason": "bonus de movimento base da skill passiva velas_de_corrida (F2)"
+    },
+    {
+      "vector": "A3-24 (fontes Naufrago/Sobrecarga)",
+      "reason": "missoes/armas que aplicam os modificadores sao F2; a formula D5 ja e testada nas linhas A3-24a/b"
+    },
+    {
+      "vector": "A3-25/26 (recife e vento)",
+      "reason": "terrenos/vento fora do escopo da F1"
+    },
+    {
+      "vector": "A3-27/28 (Tempestade e Neblina)",
+      "reason": "F2"
+    }
+  ]
+}

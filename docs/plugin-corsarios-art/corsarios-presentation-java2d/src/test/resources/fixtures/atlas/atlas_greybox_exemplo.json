@@ -1,0 +1,60 @@
+{
+  "frames": {
+    "ship_escuna_corsario_0_idle": {
+      "x": 0, "y": 0, "w": 64, "h": 64,
+      "pivot": { "x": 32, "y": 40 }
+    },
+    "ship_escuna_corsario_1_idle": {
+      "x": 64, "y": 0, "w": 64, "h": 64,
+      "pivot": { "x": 32, "y": 40 }
+    },
+    "tile_arquipelago_mar_profundo": {
+      "x": 0, "y": 64, "w": 64, "h": 32
+    },
+    "icon_arma_canhao_leve_normal": {
+      "x": 64, "y": 64, "w": 32, "h": 32,
+      "pivot": { "x": 16, "y": 16 }
+    },
+    "vfx_disparo_direto_0": {
+      "x": 96, "y": 64, "w": 32, "h": 32
+    }
+  },
+  "corsarios": {
+    "schemaVersion": "1.0",
+    "frames": {
+      "ship_escuna_corsario_0_idle": {
+        "logicalId": "ship/escuna/corsario/0/idle",
+        "anchor": { "x": 0.5, "y": 0.625 },
+        "facing": 0,
+        "padding": 16,
+        "sizeClass": "escuna"
+      },
+      "ship_escuna_corsario_1_idle": {
+        "logicalId": "ship/escuna/corsario/1/idle",
+        "anchor": { "x": 0.5, "y": 0.625 },
+        "facing": 1,
+        "padding": 16,
+        "sizeClass": "escuna"
+      },
+      "tile_arquipelago_mar_profundo": {
+        "logicalId": "tile/arquipelago/mar_profundo",
+        "anchor": { "x": 0.5, "y": 0.5 },
+        "padding": 0,
+        "sizeClass": "tile"
+      },
+      "icon_arma_canhao_leve_normal": {
+        "logicalId": "icon/arma_canhao_leve/normal",
+        "anchor": { "x": 0.5, "y": 0.5 },
+        "facing": 0,
+        "padding": 0,
+        "sizeClass": "icon"
+      },
+      "vfx_disparo_direto_0": {
+        "logicalId": "vfx/disparo_direto/0",
+        "anchor": { "x": 0.5, "y": 0.5 },
+        "padding": 0,
+        "sizeClass": "vfx"
+      }
+    }
+  }
+}

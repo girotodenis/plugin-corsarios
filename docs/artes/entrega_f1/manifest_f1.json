@@ -1,0 +1,6507 @@
+{
+ "projeto": "Corsários vs Bucaneiros",
+ "entrega": "entrega_f1",
+ "schema": "manifest_f1 (papel → arquivo, dimensões, pivô/âncora)",
+ "versao": "1.0",
+ "data": "2026-12-31",
+ "gerado_por": "Artista",
+ "base_path": "/home/dsgiroto/OpenBot/Shared/Producao/CorsariosVsBucaneiros/artes/entrega_f1",
+ "convencao": {
+  "arquivo": "sempre relativo a base_path (esta pasta entrega_f1/)",
+  "dimensoes": "[largura_px, altura_px] em tamanho natural",
+  "pivo": "ponto de ancoragem em pixels a partir do canto superior esquerdo da imagem; desenhar em (x - pivo[0], y - pivo[1])",
+  "ancora": "rótulo do tipo de pivô (centro, base-centro, top_left)",
+  "facing_deg": "0=Norte (proa para cima), sentido horário; presente nos sprites de navio"
+ },
+ "lacunas_e_avisos": [
+  "Navios: só existe o estado base idle/navegação (sem quadros de animação de casco: bob, navegar, girar, disparar, dano, brace, evasão, afundar). Usar VFX + ui_anel_brace/evasao e ícones de estado para o feedback.",
+  "Kit Bucaneiros: entregue como VARRIAÇÃO RECOLORIDA programaticamente do kit Corsários (vermelho-sangue #A63232, ocre oxidado #C97B36, velas linho sujo #C9B79A), mesmos 4 cascos × 8 direções × 1x/2x, mesmos pivôs/padding/ângulos. Não tem patchwork nem bandeiras rasgadas desenhadas. Funciona como inimigo em F1; se desejar arte bespoke por IA depois, é só pedir.",
+  "Farol: apenas o estado NEUTRO foi incluído (os outros 4 estados estão em ../cenario/ para F2).",
+  "Telas ui_tela_*.png do pacote NÃO foram incluídas na entrega (são mockups de referência com texto embutido). No runtime, compor a UI com os componentes textless de ui/ e desenhar o texto na engine.",
+  "Fontes dos mockups (referência): DejaVu Serif/Sans, substitutas offline de Cinzel/Barlow/IBM Plex.",
+  "VFX: 4 folhas opcionais incluídas; todas são PNG RGBA com 6 quadros de 256×256 em linha horizontal (blend normal). Demais 12 folhas (inclusive feixe do farol aditivo e anéis de estado) em ../vfx/."
+ ],
+ "totais": {
+  "total_itens": 337,
+  "por_categoria": {
+   "menu": 2,
+   "resultado": 4,
+   "tile": 10,
+   "farol": 1,
+   "marcador": 2,
+   "navio": 128,
+   "ui": 63,
+   "icone": 123,
+   "vfx": 4
+  }
+ },
+ "icones_obrigatorios_f1": [
+  "icon_arma_canhao_leve",
+  "icon_arma_morteiro",
+  "icon_skill_manobra_evasao",
+  "icon_skill_brace",
+  "icon_status_armadura",
+  "icon_status_evasao",
+  "icon_status_brace",
+  "icon_status_sobrecarga",
+  "icon_status_fogo",
+  "icon_status_fumaca",
+  "icon_status_vigia_farol",
+  "icon_status_revelado",
+  "icon_pa_disponivel",
+  "icon_pa_gasto",
+  "icon_pa_movimento",
+  "icon_pa_sobrecarga",
+  "icon_casco_inteiro",
+  "icon_casco_danificado",
+  "icon_casco_critico",
+  "icon_casco_afundado",
+  "icon_velame_inteiro",
+  "icon_velame_danificado",
+  "icon_velame_critico",
+  "icon_velame_rasgado",
+  "icon_missao_caixa_polvora",
+  "icon_missao_naufrago_sinalizador",
+  "icon_missao_restos_blindagem"
+ ],
+ "arquivos_navios_manifestos": [
+  "sprites/sprites.json",
+  "sprites_bucaneiros/sprites_bucaneiros.json"
+ ],
+ "itens": [
+  {
+   "papel": "menu.fundo.1920x1080",
+   "arquivo": "ilustracoes/ilustracao_key_art_menu_principal_1920x1080.png",
+   "tipo": "ilustracao",
+   "dimensoes": [
+    1920,
+    1080
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Fundo em tela cheia do Menu Principal."
+  },
+  {
+   "papel": "menu.fundo.1280x720",
+   "arquivo": "ilustracoes/ilustracao_key_art_menu_principal_1280x720.png",
+   "tipo": "ilustracao",
+   "dimensoes": [
+    1280,
+    720
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Fundo do Menu Principal em 720p."
+  },
+  {
+   "papel": "resultado.vitoria.1920x1080",
+   "arquivo": "ilustracoes/ilustracao_resultado_vitoria_1920x1080.png",
+   "tipo": "ilustracao",
+   "dimensoes": [
+    1920,
+    1080
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Fundo da tela de Resultado quando o jogador vence."
+  },
+  {
+   "papel": "resultado.vitoria.1280x720",
+   "arquivo": "ilustracoes/ilustracao_resultado_vitoria_1280x720.png",
+   "tipo": "ilustracao",
+   "dimensoes": [
+    1280,
+    720
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Fundo de Resultado (vitória) em 720p."
+  },
+  {
+   "papel": "resultado.derrota.1920x1080",
+   "arquivo": "ilustracoes/ilustracao_resultado_derrota_1920x1080.png",
+   "tipo": "ilustracao",
+   "dimensoes": [
+    1920,
+    1080
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Fundo da tela de Resultado quando o jogador perde."
+  },
+  {
+   "papel": "resultado.derrota.1280x720",
+   "arquivo": "ilustracoes/ilustracao_resultado_derrota_1280x720.png",
+   "tipo": "ilustracao",
+   "dimensoes": [
+    1280,
+    720
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Fundo de Resultado (derrota) em 720p."
+  },
+  {
+   "papel": "tile.mar_profundo.hd",
+   "arquivo": "cenario/tile_mar_profundo_256x128.png",
+   "tipo": "tile isometrico 2:1",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "pivo": [
+    128.0,
+    64.0
+   ],
+   "ancora": "centro",
+   "observacao": "PNG RGBA transparente fora do losango; desenhar em ordem (linha+coluna) crescente. Versão HD principal."
+  },
+  {
+   "papel": "tile.mar_profundo.base",
+   "arquivo": "cenario/tile_mar_profundo_128x64.png",
+   "tipo": "tile isometrico 2:1",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "pivo": [
+    64.0,
+    32.0
+   ],
+   "ancora": "centro",
+   "observacao": "PNG RGBA transparente fora do losango; desenhar em ordem (linha+coluna) crescente. Versão base/menor (opcional)."
+  },
+  {
+   "papel": "tile.mar_raso.hd",
+   "arquivo": "cenario/tile_mar_raso_256x128.png",
+   "tipo": "tile isometrico 2:1",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "pivo": [
+    128.0,
+    64.0
+   ],
+   "ancora": "centro",
+   "observacao": "PNG RGBA transparente fora do losango; desenhar em ordem (linha+coluna) crescente. Versão HD principal."
+  },
+  {
+   "papel": "tile.mar_raso.base",
+   "arquivo": "cenario/tile_mar_raso_128x64.png",
+   "tipo": "tile isometrico 2:1",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "pivo": [
+    64.0,
+    32.0
+   ],
+   "ancora": "centro",
+   "observacao": "PNG RGBA transparente fora do losango; desenhar em ordem (linha+coluna) crescente. Versão base/menor (opcional)."
+  },
+  {
+   "papel": "tile.mar_espuma.hd",
+   "arquivo": "cenario/tile_mar_espuma_256x128.png",
+   "tipo": "tile isometrico 2:1",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "pivo": [
+    128.0,
+    64.0
+   ],
+   "ancora": "centro",
+   "observacao": "PNG RGBA transparente fora do losango; desenhar em ordem (linha+coluna) crescente. Versão HD principal."
+  },
+  {
+   "papel": "tile.mar_espuma.base",
+   "arquivo": "cenario/tile_mar_espuma_128x64.png",
+   "tipo": "tile isometrico 2:1",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "pivo": [
+    64.0,
+    32.0
+   ],
+   "ancora": "centro",
+   "observacao": "PNG RGBA transparente fora do losango; desenhar em ordem (linha+coluna) crescente. Versão base/menor (opcional)."
+  },
+  {
+   "papel": "tile.ilha_rochedo.hd",
+   "arquivo": "cenario/tile_ilha_rochedo_256x128.png",
+   "tipo": "tile isometrico 2:1",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "pivo": [
+    128.0,
+    64.0
+   ],
+   "ancora": "centro",
+   "observacao": "PNG RGBA transparente fora do losango; desenhar em ordem (linha+coluna) crescente. Versão HD principal."
+  },
+  {
+   "papel": "tile.ilha_rochedo.base",
+   "arquivo": "cenario/tile_ilha_rochedo_128x64.png",
+   "tipo": "tile isometrico 2:1",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "pivo": [
+    64.0,
+    32.0
+   ],
+   "ancora": "centro",
+   "observacao": "PNG RGBA transparente fora do losango; desenhar em ordem (linha+coluna) crescente. Versão base/menor (opcional)."
+  },
+  {
+   "papel": "tile.rochedo_isolado.hd",
+   "arquivo": "cenario/tile_rochedo_isolado_256x128.png",
+   "tipo": "tile isometrico 2:1",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "pivo": [
+    128.0,
+    64.0
+   ],
+   "ancora": "centro",
+   "observacao": "PNG RGBA transparente fora do losango; desenhar em ordem (linha+coluna) crescente. Versão HD principal."
+  },
+  {
+   "papel": "tile.rochedo_isolado.base",
+   "arquivo": "cenario/tile_rochedo_isolado_128x64.png",
+   "tipo": "tile isometrico 2:1",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "pivo": [
+    64.0,
+    32.0
+   ],
+   "ancora": "centro",
+   "observacao": "PNG RGBA transparente fora do losango; desenhar em ordem (linha+coluna) crescente. Versão base/menor (opcional)."
+  },
+  {
+   "papel": "farol.neutro",
+   "arquivo": "cenario/farol_arquipelago_estado_neutro.png",
+   "tipo": "marco fixo (Farol do Arquipélago)",
+   "dimensoes": [
+    512,
+    640
+   ],
+   "pivo": [
+    256,
+    628
+   ],
+   "ancora": "base-centro",
+   "observacao": "Setor reservado do Farol (centro 5,5). Estados corsarios/bucaneiros/disputado/apagado ficam para F2 (disponíveis em ../cenario/)."
+  },
+  {
+   "papel": "marcador.caixa_polvora.64x64",
+   "arquivo": "cenario/marcador_caixa_polvora_64x64.png",
+   "tipo": "marcador de missao",
+   "dimensoes": [
+    64,
+    64
+   ],
+   "pivo": [
+    32.0,
+    32.0
+   ],
+   "ancora": "centro",
+   "observacao": "Marcador da missão Caixa de Pólvora (+25% de dano). Outros marcadores: ../cenario/marcador_*.png"
+  },
+  {
+   "papel": "marcador.caixa_polvora.128x128",
+   "arquivo": "cenario/marcador_caixa_polvora.png",
+   "tipo": "marcador de missao",
+   "dimensoes": [
+    128,
+    128
+   ],
+   "pivo": [
+    64.0,
+    64.0
+   ],
+   "ancora": "centro",
+   "observacao": "Marcador da missão Caixa de Pólvora (+25% de dano). Outros marcadores: ../cenario/marcador_*.png"
+  },
+  {
+   "papel": "navio.corsarios.1x.escuna.N",
+   "arquivo": "sprites/1x/escuna/ship_escuna_corsarios_N.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    192,
+    192
+   ],
+   "pivo": [
+    96,
+    176
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 0,
+   "padding_px": 16,
+   "hull": "escuna",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.escuna.NE",
+   "arquivo": "sprites/1x/escuna/ship_escuna_corsarios_NE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    192,
+    192
+   ],
+   "pivo": [
+    96,
+    176
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 45,
+   "padding_px": 16,
+   "hull": "escuna",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.escuna.E",
+   "arquivo": "sprites/1x/escuna/ship_escuna_corsarios_E.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    192,
+    192
+   ],
+   "pivo": [
+    96,
+    176
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 90,
+   "padding_px": 16,
+   "hull": "escuna",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.escuna.SE",
+   "arquivo": "sprites/1x/escuna/ship_escuna_corsarios_SE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    192,
+    192
+   ],
+   "pivo": [
+    96,
+    176
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 135,
+   "padding_px": 16,
+   "hull": "escuna",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.escuna.S",
+   "arquivo": "sprites/1x/escuna/ship_escuna_corsarios_S.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    192,
+    192
+   ],
+   "pivo": [
+    96,
+    176
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 180,
+   "padding_px": 16,
+   "hull": "escuna",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.escuna.SW",
+   "arquivo": "sprites/1x/escuna/ship_escuna_corsarios_SW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    192,
+    192
+   ],
+   "pivo": [
+    96,
+    176
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 225,
+   "padding_px": 16,
+   "hull": "escuna",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.escuna.W",
+   "arquivo": "sprites/1x/escuna/ship_escuna_corsarios_W.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    192,
+    192
+   ],
+   "pivo": [
+    96,
+    176
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 270,
+   "padding_px": 16,
+   "hull": "escuna",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.escuna.NW",
+   "arquivo": "sprites/1x/escuna/ship_escuna_corsarios_NW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    192,
+    192
+   ],
+   "pivo": [
+    96,
+    176
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 315,
+   "padding_px": 16,
+   "hull": "escuna",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.escuna.N",
+   "arquivo": "sprites/2x/escuna/ship_escuna_corsarios_N.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    384,
+    384
+   ],
+   "pivo": [
+    192,
+    352
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 0,
+   "padding_px": 32,
+   "hull": "escuna",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.escuna.NE",
+   "arquivo": "sprites/2x/escuna/ship_escuna_corsarios_NE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    384,
+    384
+   ],
+   "pivo": [
+    192,
+    352
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 45,
+   "padding_px": 32,
+   "hull": "escuna",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.escuna.E",
+   "arquivo": "sprites/2x/escuna/ship_escuna_corsarios_E.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    384,
+    384
+   ],
+   "pivo": [
+    192,
+    352
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 90,
+   "padding_px": 32,
+   "hull": "escuna",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.escuna.SE",
+   "arquivo": "sprites/2x/escuna/ship_escuna_corsarios_SE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    384,
+    384
+   ],
+   "pivo": [
+    192,
+    352
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 135,
+   "padding_px": 32,
+   "hull": "escuna",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.escuna.S",
+   "arquivo": "sprites/2x/escuna/ship_escuna_corsarios_S.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    384,
+    384
+   ],
+   "pivo": [
+    192,
+    352
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 180,
+   "padding_px": 32,
+   "hull": "escuna",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.escuna.SW",
+   "arquivo": "sprites/2x/escuna/ship_escuna_corsarios_SW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    384,
+    384
+   ],
+   "pivo": [
+    192,
+    352
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 225,
+   "padding_px": 32,
+   "hull": "escuna",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.escuna.W",
+   "arquivo": "sprites/2x/escuna/ship_escuna_corsarios_W.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    384,
+    384
+   ],
+   "pivo": [
+    192,
+    352
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 270,
+   "padding_px": 32,
+   "hull": "escuna",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.escuna.NW",
+   "arquivo": "sprites/2x/escuna/ship_escuna_corsarios_NW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    384,
+    384
+   ],
+   "pivo": [
+    192,
+    352
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 315,
+   "padding_px": 32,
+   "hull": "escuna",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.caravela.N",
+   "arquivo": "sprites/1x/caravela/ship_caravela_corsarios_N.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    224,
+    224
+   ],
+   "pivo": [
+    112,
+    208
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 0,
+   "padding_px": 16,
+   "hull": "caravela",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.caravela.NE",
+   "arquivo": "sprites/1x/caravela/ship_caravela_corsarios_NE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    224,
+    224
+   ],
+   "pivo": [
+    112,
+    208
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 45,
+   "padding_px": 16,
+   "hull": "caravela",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.caravela.E",
+   "arquivo": "sprites/1x/caravela/ship_caravela_corsarios_E.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    224,
+    224
+   ],
+   "pivo": [
+    112,
+    208
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 90,
+   "padding_px": 16,
+   "hull": "caravela",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.caravela.SE",
+   "arquivo": "sprites/1x/caravela/ship_caravela_corsarios_SE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    224,
+    224
+   ],
+   "pivo": [
+    112,
+    208
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 135,
+   "padding_px": 16,
+   "hull": "caravela",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.caravela.S",
+   "arquivo": "sprites/1x/caravela/ship_caravela_corsarios_S.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    224,
+    224
+   ],
+   "pivo": [
+    112,
+    208
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 180,
+   "padding_px": 16,
+   "hull": "caravela",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.caravela.SW",
+   "arquivo": "sprites/1x/caravela/ship_caravela_corsarios_SW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    224,
+    224
+   ],
+   "pivo": [
+    112,
+    208
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 225,
+   "padding_px": 16,
+   "hull": "caravela",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.caravela.W",
+   "arquivo": "sprites/1x/caravela/ship_caravela_corsarios_W.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    224,
+    224
+   ],
+   "pivo": [
+    112,
+    208
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 270,
+   "padding_px": 16,
+   "hull": "caravela",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.caravela.NW",
+   "arquivo": "sprites/1x/caravela/ship_caravela_corsarios_NW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    224,
+    224
+   ],
+   "pivo": [
+    112,
+    208
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 315,
+   "padding_px": 16,
+   "hull": "caravela",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.caravela.N",
+   "arquivo": "sprites/2x/caravela/ship_caravela_corsarios_N.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    448,
+    448
+   ],
+   "pivo": [
+    224,
+    416
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 0,
+   "padding_px": 32,
+   "hull": "caravela",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.caravela.NE",
+   "arquivo": "sprites/2x/caravela/ship_caravela_corsarios_NE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    448,
+    448
+   ],
+   "pivo": [
+    224,
+    416
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 45,
+   "padding_px": 32,
+   "hull": "caravela",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.caravela.E",
+   "arquivo": "sprites/2x/caravela/ship_caravela_corsarios_E.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    448,
+    448
+   ],
+   "pivo": [
+    224,
+    416
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 90,
+   "padding_px": 32,
+   "hull": "caravela",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.caravela.SE",
+   "arquivo": "sprites/2x/caravela/ship_caravela_corsarios_SE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    448,
+    448
+   ],
+   "pivo": [
+    224,
+    416
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 135,
+   "padding_px": 32,
+   "hull": "caravela",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.caravela.S",
+   "arquivo": "sprites/2x/caravela/ship_caravela_corsarios_S.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    448,
+    448
+   ],
+   "pivo": [
+    224,
+    416
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 180,
+   "padding_px": 32,
+   "hull": "caravela",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.caravela.SW",
+   "arquivo": "sprites/2x/caravela/ship_caravela_corsarios_SW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    448,
+    448
+   ],
+   "pivo": [
+    224,
+    416
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 225,
+   "padding_px": 32,
+   "hull": "caravela",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.caravela.W",
+   "arquivo": "sprites/2x/caravela/ship_caravela_corsarios_W.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    448,
+    448
+   ],
+   "pivo": [
+    224,
+    416
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 270,
+   "padding_px": 32,
+   "hull": "caravela",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.caravela.NW",
+   "arquivo": "sprites/2x/caravela/ship_caravela_corsarios_NW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    448,
+    448
+   ],
+   "pivo": [
+    224,
+    416
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 315,
+   "padding_px": 32,
+   "hull": "caravela",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.fragata.N",
+   "arquivo": "sprites/1x/fragata/ship_fragata_corsarios_N.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    256,
+    256
+   ],
+   "pivo": [
+    128,
+    240
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 0,
+   "padding_px": 16,
+   "hull": "fragata",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.fragata.NE",
+   "arquivo": "sprites/1x/fragata/ship_fragata_corsarios_NE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    256,
+    256
+   ],
+   "pivo": [
+    128,
+    240
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 45,
+   "padding_px": 16,
+   "hull": "fragata",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.fragata.E",
+   "arquivo": "sprites/1x/fragata/ship_fragata_corsarios_E.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    256,
+    256
+   ],
+   "pivo": [
+    128,
+    240
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 90,
+   "padding_px": 16,
+   "hull": "fragata",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.fragata.SE",
+   "arquivo": "sprites/1x/fragata/ship_fragata_corsarios_SE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    256,
+    256
+   ],
+   "pivo": [
+    128,
+    240
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 135,
+   "padding_px": 16,
+   "hull": "fragata",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.fragata.S",
+   "arquivo": "sprites/1x/fragata/ship_fragata_corsarios_S.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    256,
+    256
+   ],
+   "pivo": [
+    128,
+    240
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 180,
+   "padding_px": 16,
+   "hull": "fragata",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.fragata.SW",
+   "arquivo": "sprites/1x/fragata/ship_fragata_corsarios_SW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    256,
+    256
+   ],
+   "pivo": [
+    128,
+    240
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 225,
+   "padding_px": 16,
+   "hull": "fragata",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.fragata.W",
+   "arquivo": "sprites/1x/fragata/ship_fragata_corsarios_W.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    256,
+    256
+   ],
+   "pivo": [
+    128,
+    240
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 270,
+   "padding_px": 16,
+   "hull": "fragata",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.fragata.NW",
+   "arquivo": "sprites/1x/fragata/ship_fragata_corsarios_NW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    256,
+    256
+   ],
+   "pivo": [
+    128,
+    240
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 315,
+   "padding_px": 16,
+   "hull": "fragata",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.fragata.N",
+   "arquivo": "sprites/2x/fragata/ship_fragata_corsarios_N.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    512,
+    512
+   ],
+   "pivo": [
+    256,
+    480
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 0,
+   "padding_px": 32,
+   "hull": "fragata",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.fragata.NE",
+   "arquivo": "sprites/2x/fragata/ship_fragata_corsarios_NE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    512,
+    512
+   ],
+   "pivo": [
+    256,
+    480
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 45,
+   "padding_px": 32,
+   "hull": "fragata",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.fragata.E",
+   "arquivo": "sprites/2x/fragata/ship_fragata_corsarios_E.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    512,
+    512
+   ],
+   "pivo": [
+    256,
+    480
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 90,
+   "padding_px": 32,
+   "hull": "fragata",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.fragata.SE",
+   "arquivo": "sprites/2x/fragata/ship_fragata_corsarios_SE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    512,
+    512
+   ],
+   "pivo": [
+    256,
+    480
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 135,
+   "padding_px": 32,
+   "hull": "fragata",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.fragata.S",
+   "arquivo": "sprites/2x/fragata/ship_fragata_corsarios_S.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    512,
+    512
+   ],
+   "pivo": [
+    256,
+    480
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 180,
+   "padding_px": 32,
+   "hull": "fragata",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.fragata.SW",
+   "arquivo": "sprites/2x/fragata/ship_fragata_corsarios_SW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    512,
+    512
+   ],
+   "pivo": [
+    256,
+    480
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 225,
+   "padding_px": 32,
+   "hull": "fragata",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.fragata.W",
+   "arquivo": "sprites/2x/fragata/ship_fragata_corsarios_W.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    512,
+    512
+   ],
+   "pivo": [
+    256,
+    480
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 270,
+   "padding_px": 32,
+   "hull": "fragata",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.fragata.NW",
+   "arquivo": "sprites/2x/fragata/ship_fragata_corsarios_NW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    512,
+    512
+   ],
+   "pivo": [
+    256,
+    480
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 315,
+   "padding_px": 32,
+   "hull": "fragata",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.galeao.N",
+   "arquivo": "sprites/1x/galeao/ship_galeao_corsarios_N.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    288,
+    288
+   ],
+   "pivo": [
+    144,
+    272
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 0,
+   "padding_px": 16,
+   "hull": "galeao",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.galeao.NE",
+   "arquivo": "sprites/1x/galeao/ship_galeao_corsarios_NE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    288,
+    288
+   ],
+   "pivo": [
+    144,
+    272
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 45,
+   "padding_px": 16,
+   "hull": "galeao",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.galeao.E",
+   "arquivo": "sprites/1x/galeao/ship_galeao_corsarios_E.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    288,
+    288
+   ],
+   "pivo": [
+    144,
+    272
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 90,
+   "padding_px": 16,
+   "hull": "galeao",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.galeao.SE",
+   "arquivo": "sprites/1x/galeao/ship_galeao_corsarios_SE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    288,
+    288
+   ],
+   "pivo": [
+    144,
+    272
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 135,
+   "padding_px": 16,
+   "hull": "galeao",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.galeao.S",
+   "arquivo": "sprites/1x/galeao/ship_galeao_corsarios_S.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    288,
+    288
+   ],
+   "pivo": [
+    144,
+    272
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 180,
+   "padding_px": 16,
+   "hull": "galeao",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.galeao.SW",
+   "arquivo": "sprites/1x/galeao/ship_galeao_corsarios_SW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    288,
+    288
+   ],
+   "pivo": [
+    144,
+    272
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 225,
+   "padding_px": 16,
+   "hull": "galeao",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.galeao.W",
+   "arquivo": "sprites/1x/galeao/ship_galeao_corsarios_W.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    288,
+    288
+   ],
+   "pivo": [
+    144,
+    272
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 270,
+   "padding_px": 16,
+   "hull": "galeao",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.1x.galeao.NW",
+   "arquivo": "sprites/1x/galeao/ship_galeao_corsarios_NW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    288,
+    288
+   ],
+   "pivo": [
+    144,
+    272
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 315,
+   "padding_px": 16,
+   "hull": "galeao",
+   "faccao": "corsarios",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.galeao.N",
+   "arquivo": "sprites/2x/galeao/ship_galeao_corsarios_N.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    576,
+    576
+   ],
+   "pivo": [
+    288,
+    544
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 0,
+   "padding_px": 32,
+   "hull": "galeao",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.galeao.NE",
+   "arquivo": "sprites/2x/galeao/ship_galeao_corsarios_NE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    576,
+    576
+   ],
+   "pivo": [
+    288,
+    544
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 45,
+   "padding_px": 32,
+   "hull": "galeao",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.galeao.E",
+   "arquivo": "sprites/2x/galeao/ship_galeao_corsarios_E.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    576,
+    576
+   ],
+   "pivo": [
+    288,
+    544
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 90,
+   "padding_px": 32,
+   "hull": "galeao",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.galeao.SE",
+   "arquivo": "sprites/2x/galeao/ship_galeao_corsarios_SE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    576,
+    576
+   ],
+   "pivo": [
+    288,
+    544
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 135,
+   "padding_px": 32,
+   "hull": "galeao",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.galeao.S",
+   "arquivo": "sprites/2x/galeao/ship_galeao_corsarios_S.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    576,
+    576
+   ],
+   "pivo": [
+    288,
+    544
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 180,
+   "padding_px": 32,
+   "hull": "galeao",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.galeao.SW",
+   "arquivo": "sprites/2x/galeao/ship_galeao_corsarios_SW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    576,
+    576
+   ],
+   "pivo": [
+    288,
+    544
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 225,
+   "padding_px": 32,
+   "hull": "galeao",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.galeao.W",
+   "arquivo": "sprites/2x/galeao/ship_galeao_corsarios_W.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    576,
+    576
+   ],
+   "pivo": [
+    288,
+    544
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 270,
+   "padding_px": 32,
+   "hull": "galeao",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.corsarios.2x.galeao.NW",
+   "arquivo": "sprites/2x/galeao/ship_galeao_corsarios_NW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    576,
+    576
+   ],
+   "pivo": [
+    288,
+    544
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 315,
+   "padding_px": 32,
+   "hull": "galeao",
+   "faccao": "corsarios",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Corsários (pacote sprites/ pré-existente, inalterado)."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.escuna.N",
+   "arquivo": "sprites_bucaneiros/1x/escuna/ship_escuna_bucaneiros_N.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    192,
+    192
+   ],
+   "pivo": [
+    96,
+    176
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 0,
+   "padding_px": 16,
+   "hull": "escuna",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.escuna.NE",
+   "arquivo": "sprites_bucaneiros/1x/escuna/ship_escuna_bucaneiros_NE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    192,
+    192
+   ],
+   "pivo": [
+    96,
+    176
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 45,
+   "padding_px": 16,
+   "hull": "escuna",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.escuna.E",
+   "arquivo": "sprites_bucaneiros/1x/escuna/ship_escuna_bucaneiros_E.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    192,
+    192
+   ],
+   "pivo": [
+    96,
+    176
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 90,
+   "padding_px": 16,
+   "hull": "escuna",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.escuna.SE",
+   "arquivo": "sprites_bucaneiros/1x/escuna/ship_escuna_bucaneiros_SE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    192,
+    192
+   ],
+   "pivo": [
+    96,
+    176
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 135,
+   "padding_px": 16,
+   "hull": "escuna",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.escuna.S",
+   "arquivo": "sprites_bucaneiros/1x/escuna/ship_escuna_bucaneiros_S.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    192,
+    192
+   ],
+   "pivo": [
+    96,
+    176
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 180,
+   "padding_px": 16,
+   "hull": "escuna",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.escuna.SW",
+   "arquivo": "sprites_bucaneiros/1x/escuna/ship_escuna_bucaneiros_SW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    192,
+    192
+   ],
+   "pivo": [
+    96,
+    176
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 225,
+   "padding_px": 16,
+   "hull": "escuna",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.escuna.W",
+   "arquivo": "sprites_bucaneiros/1x/escuna/ship_escuna_bucaneiros_W.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    192,
+    192
+   ],
+   "pivo": [
+    96,
+    176
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 270,
+   "padding_px": 16,
+   "hull": "escuna",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.escuna.NW",
+   "arquivo": "sprites_bucaneiros/1x/escuna/ship_escuna_bucaneiros_NW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    192,
+    192
+   ],
+   "pivo": [
+    96,
+    176
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 315,
+   "padding_px": 16,
+   "hull": "escuna",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.escuna.N",
+   "arquivo": "sprites_bucaneiros/2x/escuna/ship_escuna_bucaneiros_N.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    384,
+    384
+   ],
+   "pivo": [
+    192,
+    352
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 0,
+   "padding_px": 32,
+   "hull": "escuna",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.escuna.NE",
+   "arquivo": "sprites_bucaneiros/2x/escuna/ship_escuna_bucaneiros_NE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    384,
+    384
+   ],
+   "pivo": [
+    192,
+    352
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 45,
+   "padding_px": 32,
+   "hull": "escuna",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.escuna.E",
+   "arquivo": "sprites_bucaneiros/2x/escuna/ship_escuna_bucaneiros_E.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    384,
+    384
+   ],
+   "pivo": [
+    192,
+    352
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 90,
+   "padding_px": 32,
+   "hull": "escuna",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.escuna.SE",
+   "arquivo": "sprites_bucaneiros/2x/escuna/ship_escuna_bucaneiros_SE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    384,
+    384
+   ],
+   "pivo": [
+    192,
+    352
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 135,
+   "padding_px": 32,
+   "hull": "escuna",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.escuna.S",
+   "arquivo": "sprites_bucaneiros/2x/escuna/ship_escuna_bucaneiros_S.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    384,
+    384
+   ],
+   "pivo": [
+    192,
+    352
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 180,
+   "padding_px": 32,
+   "hull": "escuna",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.escuna.SW",
+   "arquivo": "sprites_bucaneiros/2x/escuna/ship_escuna_bucaneiros_SW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    384,
+    384
+   ],
+   "pivo": [
+    192,
+    352
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 225,
+   "padding_px": 32,
+   "hull": "escuna",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.escuna.W",
+   "arquivo": "sprites_bucaneiros/2x/escuna/ship_escuna_bucaneiros_W.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    384,
+    384
+   ],
+   "pivo": [
+    192,
+    352
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 270,
+   "padding_px": 32,
+   "hull": "escuna",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.escuna.NW",
+   "arquivo": "sprites_bucaneiros/2x/escuna/ship_escuna_bucaneiros_NW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    384,
+    384
+   ],
+   "pivo": [
+    192,
+    352
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 315,
+   "padding_px": 32,
+   "hull": "escuna",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.caravela.N",
+   "arquivo": "sprites_bucaneiros/1x/caravela/ship_caravela_bucaneiros_N.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    224,
+    224
+   ],
+   "pivo": [
+    112,
+    208
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 0,
+   "padding_px": 16,
+   "hull": "caravela",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.caravela.NE",
+   "arquivo": "sprites_bucaneiros/1x/caravela/ship_caravela_bucaneiros_NE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    224,
+    224
+   ],
+   "pivo": [
+    112,
+    208
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 45,
+   "padding_px": 16,
+   "hull": "caravela",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.caravela.E",
+   "arquivo": "sprites_bucaneiros/1x/caravela/ship_caravela_bucaneiros_E.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    224,
+    224
+   ],
+   "pivo": [
+    112,
+    208
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 90,
+   "padding_px": 16,
+   "hull": "caravela",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.caravela.SE",
+   "arquivo": "sprites_bucaneiros/1x/caravela/ship_caravela_bucaneiros_SE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    224,
+    224
+   ],
+   "pivo": [
+    112,
+    208
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 135,
+   "padding_px": 16,
+   "hull": "caravela",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.caravela.S",
+   "arquivo": "sprites_bucaneiros/1x/caravela/ship_caravela_bucaneiros_S.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    224,
+    224
+   ],
+   "pivo": [
+    112,
+    208
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 180,
+   "padding_px": 16,
+   "hull": "caravela",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.caravela.SW",
+   "arquivo": "sprites_bucaneiros/1x/caravela/ship_caravela_bucaneiros_SW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    224,
+    224
+   ],
+   "pivo": [
+    112,
+    208
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 225,
+   "padding_px": 16,
+   "hull": "caravela",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.caravela.W",
+   "arquivo": "sprites_bucaneiros/1x/caravela/ship_caravela_bucaneiros_W.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    224,
+    224
+   ],
+   "pivo": [
+    112,
+    208
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 270,
+   "padding_px": 16,
+   "hull": "caravela",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.caravela.NW",
+   "arquivo": "sprites_bucaneiros/1x/caravela/ship_caravela_bucaneiros_NW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    224,
+    224
+   ],
+   "pivo": [
+    112,
+    208
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 315,
+   "padding_px": 16,
+   "hull": "caravela",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.caravela.N",
+   "arquivo": "sprites_bucaneiros/2x/caravela/ship_caravela_bucaneiros_N.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    448,
+    448
+   ],
+   "pivo": [
+    224,
+    416
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 0,
+   "padding_px": 32,
+   "hull": "caravela",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.caravela.NE",
+   "arquivo": "sprites_bucaneiros/2x/caravela/ship_caravela_bucaneiros_NE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    448,
+    448
+   ],
+   "pivo": [
+    224,
+    416
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 45,
+   "padding_px": 32,
+   "hull": "caravela",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.caravela.E",
+   "arquivo": "sprites_bucaneiros/2x/caravela/ship_caravela_bucaneiros_E.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    448,
+    448
+   ],
+   "pivo": [
+    224,
+    416
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 90,
+   "padding_px": 32,
+   "hull": "caravela",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.caravela.SE",
+   "arquivo": "sprites_bucaneiros/2x/caravela/ship_caravela_bucaneiros_SE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    448,
+    448
+   ],
+   "pivo": [
+    224,
+    416
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 135,
+   "padding_px": 32,
+   "hull": "caravela",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.caravela.S",
+   "arquivo": "sprites_bucaneiros/2x/caravela/ship_caravela_bucaneiros_S.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    448,
+    448
+   ],
+   "pivo": [
+    224,
+    416
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 180,
+   "padding_px": 32,
+   "hull": "caravela",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.caravela.SW",
+   "arquivo": "sprites_bucaneiros/2x/caravela/ship_caravela_bucaneiros_SW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    448,
+    448
+   ],
+   "pivo": [
+    224,
+    416
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 225,
+   "padding_px": 32,
+   "hull": "caravela",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.caravela.W",
+   "arquivo": "sprites_bucaneiros/2x/caravela/ship_caravela_bucaneiros_W.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    448,
+    448
+   ],
+   "pivo": [
+    224,
+    416
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 270,
+   "padding_px": 32,
+   "hull": "caravela",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.caravela.NW",
+   "arquivo": "sprites_bucaneiros/2x/caravela/ship_caravela_bucaneiros_NW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    448,
+    448
+   ],
+   "pivo": [
+    224,
+    416
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 315,
+   "padding_px": 32,
+   "hull": "caravela",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.fragata.N",
+   "arquivo": "sprites_bucaneiros/1x/fragata/ship_fragata_bucaneiros_N.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    256,
+    256
+   ],
+   "pivo": [
+    128,
+    240
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 0,
+   "padding_px": 16,
+   "hull": "fragata",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.fragata.NE",
+   "arquivo": "sprites_bucaneiros/1x/fragata/ship_fragata_bucaneiros_NE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    256,
+    256
+   ],
+   "pivo": [
+    128,
+    240
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 45,
+   "padding_px": 16,
+   "hull": "fragata",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.fragata.E",
+   "arquivo": "sprites_bucaneiros/1x/fragata/ship_fragata_bucaneiros_E.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    256,
+    256
+   ],
+   "pivo": [
+    128,
+    240
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 90,
+   "padding_px": 16,
+   "hull": "fragata",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.fragata.SE",
+   "arquivo": "sprites_bucaneiros/1x/fragata/ship_fragata_bucaneiros_SE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    256,
+    256
+   ],
+   "pivo": [
+    128,
+    240
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 135,
+   "padding_px": 16,
+   "hull": "fragata",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.fragata.S",
+   "arquivo": "sprites_bucaneiros/1x/fragata/ship_fragata_bucaneiros_S.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    256,
+    256
+   ],
+   "pivo": [
+    128,
+    240
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 180,
+   "padding_px": 16,
+   "hull": "fragata",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.fragata.SW",
+   "arquivo": "sprites_bucaneiros/1x/fragata/ship_fragata_bucaneiros_SW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    256,
+    256
+   ],
+   "pivo": [
+    128,
+    240
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 225,
+   "padding_px": 16,
+   "hull": "fragata",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.fragata.W",
+   "arquivo": "sprites_bucaneiros/1x/fragata/ship_fragata_bucaneiros_W.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    256,
+    256
+   ],
+   "pivo": [
+    128,
+    240
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 270,
+   "padding_px": 16,
+   "hull": "fragata",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.fragata.NW",
+   "arquivo": "sprites_bucaneiros/1x/fragata/ship_fragata_bucaneiros_NW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    256,
+    256
+   ],
+   "pivo": [
+    128,
+    240
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 315,
+   "padding_px": 16,
+   "hull": "fragata",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.fragata.N",
+   "arquivo": "sprites_bucaneiros/2x/fragata/ship_fragata_bucaneiros_N.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    512,
+    512
+   ],
+   "pivo": [
+    256,
+    480
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 0,
+   "padding_px": 32,
+   "hull": "fragata",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.fragata.NE",
+   "arquivo": "sprites_bucaneiros/2x/fragata/ship_fragata_bucaneiros_NE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    512,
+    512
+   ],
+   "pivo": [
+    256,
+    480
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 45,
+   "padding_px": 32,
+   "hull": "fragata",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.fragata.E",
+   "arquivo": "sprites_bucaneiros/2x/fragata/ship_fragata_bucaneiros_E.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    512,
+    512
+   ],
+   "pivo": [
+    256,
+    480
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 90,
+   "padding_px": 32,
+   "hull": "fragata",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.fragata.SE",
+   "arquivo": "sprites_bucaneiros/2x/fragata/ship_fragata_bucaneiros_SE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    512,
+    512
+   ],
+   "pivo": [
+    256,
+    480
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 135,
+   "padding_px": 32,
+   "hull": "fragata",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.fragata.S",
+   "arquivo": "sprites_bucaneiros/2x/fragata/ship_fragata_bucaneiros_S.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    512,
+    512
+   ],
+   "pivo": [
+    256,
+    480
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 180,
+   "padding_px": 32,
+   "hull": "fragata",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.fragata.SW",
+   "arquivo": "sprites_bucaneiros/2x/fragata/ship_fragata_bucaneiros_SW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    512,
+    512
+   ],
+   "pivo": [
+    256,
+    480
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 225,
+   "padding_px": 32,
+   "hull": "fragata",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.fragata.W",
+   "arquivo": "sprites_bucaneiros/2x/fragata/ship_fragata_bucaneiros_W.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    512,
+    512
+   ],
+   "pivo": [
+    256,
+    480
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 270,
+   "padding_px": 32,
+   "hull": "fragata",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.fragata.NW",
+   "arquivo": "sprites_bucaneiros/2x/fragata/ship_fragata_bucaneiros_NW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    512,
+    512
+   ],
+   "pivo": [
+    256,
+    480
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 315,
+   "padding_px": 32,
+   "hull": "fragata",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.galeao.N",
+   "arquivo": "sprites_bucaneiros/1x/galeao/ship_galeao_bucaneiros_N.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    288,
+    288
+   ],
+   "pivo": [
+    144,
+    272
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 0,
+   "padding_px": 16,
+   "hull": "galeao",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.galeao.NE",
+   "arquivo": "sprites_bucaneiros/1x/galeao/ship_galeao_bucaneiros_NE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    288,
+    288
+   ],
+   "pivo": [
+    144,
+    272
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 45,
+   "padding_px": 16,
+   "hull": "galeao",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.galeao.E",
+   "arquivo": "sprites_bucaneiros/1x/galeao/ship_galeao_bucaneiros_E.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    288,
+    288
+   ],
+   "pivo": [
+    144,
+    272
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 90,
+   "padding_px": 16,
+   "hull": "galeao",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.galeao.SE",
+   "arquivo": "sprites_bucaneiros/1x/galeao/ship_galeao_bucaneiros_SE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    288,
+    288
+   ],
+   "pivo": [
+    144,
+    272
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 135,
+   "padding_px": 16,
+   "hull": "galeao",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.galeao.S",
+   "arquivo": "sprites_bucaneiros/1x/galeao/ship_galeao_bucaneiros_S.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    288,
+    288
+   ],
+   "pivo": [
+    144,
+    272
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 180,
+   "padding_px": 16,
+   "hull": "galeao",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.galeao.SW",
+   "arquivo": "sprites_bucaneiros/1x/galeao/ship_galeao_bucaneiros_SW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    288,
+    288
+   ],
+   "pivo": [
+    144,
+    272
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 225,
+   "padding_px": 16,
+   "hull": "galeao",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.galeao.W",
+   "arquivo": "sprites_bucaneiros/1x/galeao/ship_galeao_bucaneiros_W.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    288,
+    288
+   ],
+   "pivo": [
+    144,
+    272
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 270,
+   "padding_px": 16,
+   "hull": "galeao",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.1x.galeao.NW",
+   "arquivo": "sprites_bucaneiros/1x/galeao/ship_galeao_bucaneiros_NW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    288,
+    288
+   ],
+   "pivo": [
+    144,
+    272
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 315,
+   "padding_px": 16,
+   "hull": "galeao",
+   "faccao": "bucaneiros",
+   "escala": "1x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.galeao.N",
+   "arquivo": "sprites_bucaneiros/2x/galeao/ship_galeao_bucaneiros_N.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    576,
+    576
+   ],
+   "pivo": [
+    288,
+    544
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 0,
+   "padding_px": 32,
+   "hull": "galeao",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.galeao.NE",
+   "arquivo": "sprites_bucaneiros/2x/galeao/ship_galeao_bucaneiros_NE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    576,
+    576
+   ],
+   "pivo": [
+    288,
+    544
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 45,
+   "padding_px": 32,
+   "hull": "galeao",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.galeao.E",
+   "arquivo": "sprites_bucaneiros/2x/galeao/ship_galeao_bucaneiros_E.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    576,
+    576
+   ],
+   "pivo": [
+    288,
+    544
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 90,
+   "padding_px": 32,
+   "hull": "galeao",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.galeao.SE",
+   "arquivo": "sprites_bucaneiros/2x/galeao/ship_galeao_bucaneiros_SE.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    576,
+    576
+   ],
+   "pivo": [
+    288,
+    544
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 135,
+   "padding_px": 32,
+   "hull": "galeao",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.galeao.S",
+   "arquivo": "sprites_bucaneiros/2x/galeao/ship_galeao_bucaneiros_S.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    576,
+    576
+   ],
+   "pivo": [
+    288,
+    544
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 180,
+   "padding_px": 32,
+   "hull": "galeao",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.galeao.SW",
+   "arquivo": "sprites_bucaneiros/2x/galeao/ship_galeao_bucaneiros_SW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    576,
+    576
+   ],
+   "pivo": [
+    288,
+    544
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 225,
+   "padding_px": 32,
+   "hull": "galeao",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.galeao.W",
+   "arquivo": "sprites_bucaneiros/2x/galeao/ship_galeao_bucaneiros_W.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    576,
+    576
+   ],
+   "pivo": [
+    288,
+    544
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 270,
+   "padding_px": 32,
+   "hull": "galeao",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "navio.bucaneiros.2x.galeao.NW",
+   "arquivo": "sprites_bucaneiros/2x/galeao/ship_galeao_bucaneiros_NW.png",
+   "tipo": "sprite de navio",
+   "dimensoes": [
+    576,
+    576
+   ],
+   "pivo": [
+    288,
+    544
+   ],
+   "ancora": "base-centro (linha d'água)",
+   "facing_deg": 315,
+   "padding_px": 32,
+   "hull": "galeao",
+   "faccao": "bucaneiros",
+   "escala": "2x",
+   "estado": "idle_navegacao",
+   "observacao": "Kit Bucaneiros: variação recolorida programaticamente do kit Corsários (coral-ocre/linho sujo), mesmo canvas, pivô, ângulo e padding. Sem patchwork/rasgos desenhados."
+  },
+  {
+   "papel": "ui.ui_painel_escuro_latao",
+   "logicalId": "ui_painel_escuro_latao",
+   "arquivo": "ui/paineis/ui_painel_escuro_latao.png",
+   "tipo": "painel de UI",
+   "dimensoes": [
+    512,
+    256
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Painel escuro azul-petróleo translúcido com moldura de latão e rebites (esticável 9-slice). Uso: Painéis de HUD, janelas e fundos de texto.",
+   "nine_slice_px": 28
+  },
+  {
+   "papel": "ui.ui_painel_hud_topo",
+   "logicalId": "ui_painel_hud_topo",
+   "arquivo": "ui/paineis/ui_painel_hud_topo.png",
+   "tipo": "painel de UI",
+   "dimensoes": [
+    1920,
+    96
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Barra superior de HUD 1920×96 em azul-petróleo com filete de latão. Uso: Faixa de topo das telas Tabuleiro e Arena."
+  },
+  {
+   "papel": "ui.ui_painel_mesa_aberta",
+   "logicalId": "ui_painel_mesa_aberta",
+   "arquivo": "ui/paineis/ui_painel_mesa_aberta.png",
+   "tipo": "painel de UI",
+   "dimensoes": [
+    320,
+    640
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Painel lateral 320×640 para a Mesa Aberta (F2), borda de latão. Uso: Painel de estado público do navio (Tabuleiro/Arena).",
+   "nine_slice_px": 24
+  },
+  {
+   "papel": "ui.ui_painel_ficha_navio",
+   "logicalId": "ui_painel_ficha_navio",
+   "arquivo": "ui/paineis/ui_painel_ficha_navio.png",
+   "tipo": "painel de UI",
+   "dimensoes": [
+    320,
+    420
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Painel 320×420 para a ficha do navio ativo (casco, velame, PA, proa). Uso: Coluna esquerda da Arena e painel direito da Montagem."
+  },
+  {
+   "papel": "ui.ui_painel_missao",
+   "logicalId": "ui_painel_missao",
+   "arquivo": "ui/paineis/ui_painel_missao.png",
+   "tipo": "painel de UI",
+   "dimensoes": [
+    360,
+    120
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Cartão 360×120 para missão secundária ativa. Uso: Lista de missões no canto inferior direito do Tabuleiro."
+  },
+  {
+   "papel": "ui.ui_painel_tooltip",
+   "logicalId": "ui_painel_tooltip",
+   "arquivo": "ui/paineis/ui_painel_tooltip.png",
+   "tipo": "painel de UI",
+   "dimensoes": [
+    420,
+    128
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Caixa de tooltip 420×128 com moldura de latão. Uso: Tooltips e avisos de bloqueio."
+  },
+  {
+   "papel": "ui.ui_painel_pergaminho",
+   "logicalId": "ui_painel_pergaminho",
+   "arquivo": "ui/paineis/ui_painel_pergaminho.png",
+   "tipo": "painel de UI",
+   "dimensoes": [
+    512,
+    256
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Painel de pergaminho creme com borda orgânica e vinheta suave. Uso: Leitura longa: ajuda, resultado, créditos, descrições."
+  },
+  {
+   "papel": "ui.ui_botao_latao_normal",
+   "logicalId": "ui_botao_latao_normal",
+   "arquivo": "ui/botoes/ui_botao_latao_normal.png",
+   "tipo": "botao de UI",
+   "dimensoes": [
+    256,
+    64
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Botão primário de latão — estado normal. Uso: Ação principal (Jogar, Pronto, Confirmar, Encerrar turno).",
+   "nine_slice_px": 16
+  },
+  {
+   "papel": "ui.ui_botao_contorno_normal",
+   "logicalId": "ui_botao_contorno_normal",
+   "arquivo": "ui/botoes/ui_botao_contorno_normal.png",
+   "tipo": "botao de UI",
+   "dimensoes": [
+    256,
+    64
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Botão secundário de contorno creme — estado normal. Uso: Ações secundárias (Cancelar, Opções, Voltar).",
+   "nine_slice_px": 16
+  },
+  {
+   "papel": "ui.ui_botao_latao_ativo",
+   "logicalId": "ui_botao_latao_ativo",
+   "arquivo": "ui/botoes/ui_botao_latao_ativo.png",
+   "tipo": "botao de UI",
+   "dimensoes": [
+    256,
+    64
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Botão primário de latão — estado ativo. Uso: Ação principal (Jogar, Pronto, Confirmar, Encerrar turno).",
+   "nine_slice_px": 16
+  },
+  {
+   "papel": "ui.ui_botao_contorno_ativo",
+   "logicalId": "ui_botao_contorno_ativo",
+   "arquivo": "ui/botoes/ui_botao_contorno_ativo.png",
+   "tipo": "botao de UI",
+   "dimensoes": [
+    256,
+    64
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Botão secundário de contorno creme — estado ativo. Uso: Ações secundárias (Cancelar, Opções, Voltar).",
+   "nine_slice_px": 16
+  },
+  {
+   "papel": "ui.ui_botao_latao_pressionado",
+   "logicalId": "ui_botao_latao_pressionado",
+   "arquivo": "ui/botoes/ui_botao_latao_pressionado.png",
+   "tipo": "botao de UI",
+   "dimensoes": [
+    256,
+    64
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Botão primário de latão — estado pressionado. Uso: Ação principal (Jogar, Pronto, Confirmar, Encerrar turno).",
+   "nine_slice_px": 16
+  },
+  {
+   "papel": "ui.ui_botao_contorno_pressionado",
+   "logicalId": "ui_botao_contorno_pressionado",
+   "arquivo": "ui/botoes/ui_botao_contorno_pressionado.png",
+   "tipo": "botao de UI",
+   "dimensoes": [
+    256,
+    64
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Botão secundário de contorno creme — estado pressionado. Uso: Ações secundárias (Cancelar, Opções, Voltar).",
+   "nine_slice_px": 16
+  },
+  {
+   "papel": "ui.ui_botao_latao_desabilitado",
+   "logicalId": "ui_botao_latao_desabilitado",
+   "arquivo": "ui/botoes/ui_botao_latao_desabilitado.png",
+   "tipo": "botao de UI",
+   "dimensoes": [
+    256,
+    64
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Botão primário de latão — estado desabilitado. Uso: Ação principal (Jogar, Pronto, Confirmar, Encerrar turno).",
+   "nine_slice_px": 16
+  },
+  {
+   "papel": "ui.ui_botao_contorno_desabilitado",
+   "logicalId": "ui_botao_contorno_desabilitado",
+   "arquivo": "ui/botoes/ui_botao_contorno_desabilitado.png",
+   "tipo": "botao de UI",
+   "dimensoes": [
+    256,
+    64
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Botão secundário de contorno creme — estado desabilitado. Uso: Ações secundárias (Cancelar, Opções, Voltar).",
+   "nine_slice_px": 16
+  },
+  {
+   "papel": "ui.ui_botao_icone_normal",
+   "logicalId": "ui_botao_icone_normal",
+   "arquivo": "ui/botoes/ui_botao_icone_normal.png",
+   "tipo": "botao de UI",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Botão quadrado de ícone 96×96 — estado normal. Uso: Botões de ícone do HUD (Mapa de Ameaça, Brace, etc.).",
+   "nine_slice_px": 14
+  },
+  {
+   "papel": "ui.ui_botao_icone_ativo",
+   "logicalId": "ui_botao_icone_ativo",
+   "arquivo": "ui/botoes/ui_botao_icone_ativo.png",
+   "tipo": "botao de UI",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Botão quadrado de ícone 96×96 — estado ativo. Uso: Botões de ícone do HUD (Mapa de Ameaça, Brace, etc.).",
+   "nine_slice_px": 14
+  },
+  {
+   "papel": "ui.ui_botao_icone_pressionado",
+   "logicalId": "ui_botao_icone_pressionado",
+   "arquivo": "ui/botoes/ui_botao_icone_pressionado.png",
+   "tipo": "botao de UI",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Botão quadrado de ícone 96×96 — estado pressionado. Uso: Botões de ícone do HUD (Mapa de Ameaça, Brace, etc.).",
+   "nine_slice_px": 14
+  },
+  {
+   "papel": "ui.ui_botao_icone_desabilitado",
+   "logicalId": "ui_botao_icone_desabilitado",
+   "arquivo": "ui/botoes/ui_botao_icone_desabilitado.png",
+   "tipo": "botao de UI",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Botão quadrado de ícone 96×96 — estado desabilitado. Uso: Botões de ícone do HUD (Mapa de Ameaça, Brace, etc.).",
+   "nine_slice_px": 14
+  },
+  {
+   "papel": "ui.ui_carta_arma_normal",
+   "logicalId": "ui_carta_arma_normal",
+   "arquivo": "ui/cartas/ui_carta_arma_normal.png",
+   "tipo": "carta de arma/skill (moldura sem texto)",
+   "dimensoes": [
+    220,
+    300
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Carta de arma 220×300 — estado normal, sem texto (ícone, custo e nome são compostos pela engine). Uso: Coluna direita da Arena (cartas de arma).",
+   "nine_slice_px": 18
+  },
+  {
+   "papel": "ui.ui_carta_arma_selecionada",
+   "logicalId": "ui_carta_arma_selecionada",
+   "arquivo": "ui/cartas/ui_carta_arma_selecionada.png",
+   "tipo": "carta de arma/skill (moldura sem texto)",
+   "dimensoes": [
+    220,
+    300
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Carta de arma 220×300 — estado selecionada, sem texto (ícone, custo e nome são compostos pela engine). Uso: Coluna direita da Arena (cartas de arma).",
+   "nine_slice_px": 18
+  },
+  {
+   "papel": "ui.ui_carta_arma_desabilitada",
+   "logicalId": "ui_carta_arma_desabilitada",
+   "arquivo": "ui/cartas/ui_carta_arma_desabilitada.png",
+   "tipo": "carta de arma/skill (moldura sem texto)",
+   "dimensoes": [
+    220,
+    300
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Carta de arma 220×300 — estado desabilitada, sem texto (ícone, custo e nome são compostos pela engine). Uso: Coluna direita da Arena (cartas de arma).",
+   "nine_slice_px": 18
+  },
+  {
+   "papel": "ui.ui_carta_skill_normal",
+   "logicalId": "ui_carta_skill_normal",
+   "arquivo": "ui/cartas/ui_carta_skill_normal.png",
+   "tipo": "carta de arma/skill (moldura sem texto)",
+   "dimensoes": [
+    220,
+    300
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Carta de skill 220×300 — estado normal, sem texto (ícone, custo e nome são compostos pela engine). Uso: Coluna direita da Arena (cartas de skill).",
+   "nine_slice_px": 18
+  },
+  {
+   "papel": "ui.ui_carta_skill_selecionada",
+   "logicalId": "ui_carta_skill_selecionada",
+   "arquivo": "ui/cartas/ui_carta_skill_selecionada.png",
+   "tipo": "carta de arma/skill (moldura sem texto)",
+   "dimensoes": [
+    220,
+    300
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Carta de skill 220×300 — estado selecionada, sem texto (ícone, custo e nome são compostos pela engine). Uso: Coluna direita da Arena (cartas de skill).",
+   "nine_slice_px": 18
+  },
+  {
+   "papel": "ui.ui_carta_skill_desabilitada",
+   "logicalId": "ui_carta_skill_desabilitada",
+   "arquivo": "ui/cartas/ui_carta_skill_desabilitada.png",
+   "tipo": "carta de arma/skill (moldura sem texto)",
+   "dimensoes": [
+    220,
+    300
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Carta de skill 220×300 — estado desabilitada, sem texto (ícone, custo e nome são compostos pela engine). Uso: Coluna direita da Arena (cartas de skill).",
+   "nine_slice_px": 18
+  },
+  {
+   "papel": "ui.ui_barra_casco_cheia",
+   "logicalId": "ui_barra_casco_cheia",
+   "arquivo": "ui/barras/ui_barra_casco_cheia.png",
+   "tipo": "barra de HUD",
+   "dimensoes": [
+    160,
+    12
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Barra de casco — estado cheia (160×12). Uso: HUD do navio (casco)."
+  },
+  {
+   "papel": "ui.ui_barra_casco_cheia_2x",
+   "logicalId": "ui_barra_casco_cheia_2x",
+   "arquivo": "ui/barras/ui_barra_casco_cheia_2x.png",
+   "tipo": "barra de HUD",
+   "dimensoes": [
+    320,
+    24
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Barra de casco — estado cheia (320×24). Uso: HUD do navio (casco)."
+  },
+  {
+   "papel": "ui.ui_barra_casco_danificada",
+   "logicalId": "ui_barra_casco_danificada",
+   "arquivo": "ui/barras/ui_barra_casco_danificada.png",
+   "tipo": "barra de HUD",
+   "dimensoes": [
+    160,
+    12
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Barra de casco — estado danificada (160×12). Uso: HUD do navio (casco)."
+  },
+  {
+   "papel": "ui.ui_barra_casco_danificada_2x",
+   "logicalId": "ui_barra_casco_danificada_2x",
+   "arquivo": "ui/barras/ui_barra_casco_danificada_2x.png",
+   "tipo": "barra de HUD",
+   "dimensoes": [
+    320,
+    24
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Barra de casco — estado danificada (320×24). Uso: HUD do navio (casco)."
+  },
+  {
+   "papel": "ui.ui_barra_casco_critica",
+   "logicalId": "ui_barra_casco_critica",
+   "arquivo": "ui/barras/ui_barra_casco_critica.png",
+   "tipo": "barra de HUD",
+   "dimensoes": [
+    160,
+    12
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Barra de casco — estado critica (160×12). Uso: HUD do navio (casco)."
+  },
+  {
+   "papel": "ui.ui_barra_casco_critica_2x",
+   "logicalId": "ui_barra_casco_critica_2x",
+   "arquivo": "ui/barras/ui_barra_casco_critica_2x.png",
+   "tipo": "barra de HUD",
+   "dimensoes": [
+    320,
+    24
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Barra de casco — estado critica (320×24). Uso: HUD do navio (casco)."
+  },
+  {
+   "papel": "ui.ui_barra_casco_reparando",
+   "logicalId": "ui_barra_casco_reparando",
+   "arquivo": "ui/barras/ui_barra_casco_reparando.png",
+   "tipo": "barra de HUD",
+   "dimensoes": [
+    160,
+    12
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Barra de casco — estado reparando (160×12). Uso: HUD do navio (casco)."
+  },
+  {
+   "papel": "ui.ui_barra_casco_reparando_2x",
+   "logicalId": "ui_barra_casco_reparando_2x",
+   "arquivo": "ui/barras/ui_barra_casco_reparando_2x.png",
+   "tipo": "barra de HUD",
+   "dimensoes": [
+    320,
+    24
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Barra de casco — estado reparando (320×24). Uso: HUD do navio (casco)."
+  },
+  {
+   "papel": "ui.ui_barra_velame_cheia",
+   "logicalId": "ui_barra_velame_cheia",
+   "arquivo": "ui/barras/ui_barra_velame_cheia.png",
+   "tipo": "barra de HUD",
+   "dimensoes": [
+    160,
+    12
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Barra de velame — estado cheia (160×12). Uso: HUD do navio (velame)."
+  },
+  {
+   "papel": "ui.ui_barra_velame_cheia_2x",
+   "logicalId": "ui_barra_velame_cheia_2x",
+   "arquivo": "ui/barras/ui_barra_velame_cheia_2x.png",
+   "tipo": "barra de HUD",
+   "dimensoes": [
+    320,
+    24
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Barra de velame — estado cheia (320×24). Uso: HUD do navio (velame)."
+  },
+  {
+   "papel": "ui.ui_barra_velame_danificada",
+   "logicalId": "ui_barra_velame_danificada",
+   "arquivo": "ui/barras/ui_barra_velame_danificada.png",
+   "tipo": "barra de HUD",
+   "dimensoes": [
+    160,
+    12
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Barra de velame — estado danificada (160×12). Uso: HUD do navio (velame)."
+  },
+  {
+   "papel": "ui.ui_barra_velame_danificada_2x",
+   "logicalId": "ui_barra_velame_danificada_2x",
+   "arquivo": "ui/barras/ui_barra_velame_danificada_2x.png",
+   "tipo": "barra de HUD",
+   "dimensoes": [
+    320,
+    24
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Barra de velame — estado danificada (320×24). Uso: HUD do navio (velame)."
+  },
+  {
+   "papel": "ui.ui_barra_velame_critica",
+   "logicalId": "ui_barra_velame_critica",
+   "arquivo": "ui/barras/ui_barra_velame_critica.png",
+   "tipo": "barra de HUD",
+   "dimensoes": [
+    160,
+    12
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Barra de velame — estado critica (160×12). Uso: HUD do navio (velame)."
+  },
+  {
+   "papel": "ui.ui_barra_velame_critica_2x",
+   "logicalId": "ui_barra_velame_critica_2x",
+   "arquivo": "ui/barras/ui_barra_velame_critica_2x.png",
+   "tipo": "barra de HUD",
+   "dimensoes": [
+    320,
+    24
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Barra de velame — estado critica (320×24). Uso: HUD do navio (velame)."
+  },
+  {
+   "papel": "ui.ui_barra_velame_rasgada",
+   "logicalId": "ui_barra_velame_rasgada",
+   "arquivo": "ui/barras/ui_barra_velame_rasgada.png",
+   "tipo": "barra de HUD",
+   "dimensoes": [
+    160,
+    12
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Barra de velame — estado rasgada (160×12). Uso: HUD do navio (velame)."
+  },
+  {
+   "papel": "ui.ui_barra_velame_rasgada_2x",
+   "logicalId": "ui_barra_velame_rasgada_2x",
+   "arquivo": "ui/barras/ui_barra_velame_rasgada_2x.png",
+   "tipo": "barra de HUD",
+   "dimensoes": [
+    320,
+    24
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Barra de velame — estado rasgada (320×24). Uso: HUD do navio (velame)."
+  },
+  {
+   "papel": "ui.ui_pip_pa_disponivel",
+   "logicalId": "ui_pip_pa_disponivel",
+   "arquivo": "ui/paineis/ui_pip_pa_disponivel.png",
+   "tipo": "painel de UI",
+   "dimensoes": [
+    32,
+    32
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Pip de PA (bala de canhão) — disponivel, 32×32. Uso: Fileira de PA no HUD do navio e sobre a base selecionada."
+  },
+  {
+   "papel": "ui.ui_pip_pa_disponivel_24x24",
+   "logicalId": "ui_pip_pa_disponivel_24x24",
+   "arquivo": "ui/paineis/ui_pip_pa_disponivel_24x24.png",
+   "tipo": "painel de UI",
+   "dimensoes": [
+    24,
+    24
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Pip de PA — disponivel, 24×24. Uso: Versão compacta para sobreposição na base."
+  },
+  {
+   "papel": "ui.ui_pip_pa_gasto",
+   "logicalId": "ui_pip_pa_gasto",
+   "arquivo": "ui/paineis/ui_pip_pa_gasto.png",
+   "tipo": "painel de UI",
+   "dimensoes": [
+    32,
+    32
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Pip de PA (bala de canhão) — gasto, 32×32. Uso: Fileira de PA no HUD do navio e sobre a base selecionada."
+  },
+  {
+   "papel": "ui.ui_pip_pa_gasto_24x24",
+   "logicalId": "ui_pip_pa_gasto_24x24",
+   "arquivo": "ui/paineis/ui_pip_pa_gasto_24x24.png",
+   "tipo": "painel de UI",
+   "dimensoes": [
+    24,
+    24
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Pip de PA — gasto, 24×24. Uso: Versão compacta para sobreposição na base."
+  },
+  {
+   "papel": "ui.ui_pip_pa_movimento",
+   "logicalId": "ui_pip_pa_movimento",
+   "arquivo": "ui/paineis/ui_pip_pa_movimento.png",
+   "tipo": "painel de UI",
+   "dimensoes": [
+    32,
+    32
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Pip de PA (bala de canhão) — movimento, 32×32. Uso: Fileira de PA no HUD do navio e sobre a base selecionada."
+  },
+  {
+   "papel": "ui.ui_pip_pa_movimento_24x24",
+   "logicalId": "ui_pip_pa_movimento_24x24",
+   "arquivo": "ui/paineis/ui_pip_pa_movimento_24x24.png",
+   "tipo": "painel de UI",
+   "dimensoes": [
+    24,
+    24
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Pip de PA — movimento, 24×24. Uso: Versão compacta para sobreposição na base."
+  },
+  {
+   "papel": "ui.ui_pip_pa_sobrecarga",
+   "logicalId": "ui_pip_pa_sobrecarga",
+   "arquivo": "ui/paineis/ui_pip_pa_sobrecarga.png",
+   "tipo": "painel de UI",
+   "dimensoes": [
+    32,
+    32
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Pip de PA (bala de canhão) — sobrecarga, 32×32. Uso: Fileira de PA no HUD do navio e sobre a base selecionada."
+  },
+  {
+   "papel": "ui.ui_pip_pa_sobrecarga_24x24",
+   "logicalId": "ui_pip_pa_sobrecarga_24x24",
+   "arquivo": "ui/paineis/ui_pip_pa_sobrecarga_24x24.png",
+   "tipo": "painel de UI",
+   "dimensoes": [
+    24,
+    24
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Pip de PA — sobrecarga, 24×24. Uso: Versão compacta para sobreposição na base."
+  },
+  {
+   "papel": "ui.ui_anel_selecao_aliado",
+   "logicalId": "ui_anel_selecao_aliado",
+   "arquivo": "ui/aneis/ui_anel_selecao_aliado.png",
+   "tipo": "anel/overlay isometrico",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Anel elíptico ciano sólido 256×128 com triângulo apontador (aliado). Uso: Seleção de navio aliado no Tabuleiro/Arena (âncora na base)."
+  },
+  {
+   "papel": "ui.ui_anel_inimigo",
+   "logicalId": "ui_anel_inimigo",
+   "arquivo": "ui/aneis/ui_anel_inimigo.png",
+   "tipo": "anel/overlay isometrico",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Anel elíptico coral tracejado 256×128 com losango apontador (inimigo). Uso: Indicação de navio inimigo (forma + cor, daltônico-safe)."
+  },
+  {
+   "papel": "ui.ui_anel_brace",
+   "logicalId": "ui_anel_brace",
+   "arquivo": "ui/aneis/ui_anel_brace.png",
+   "tipo": "anel/overlay isometrico",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Anel elíptico duplo de latão 256×128 com rebites (postura defensiva). Uso: Sobreposição de base do navio em Brace (anel duplo, distinto do anel ciano simples)."
+  },
+  {
+   "papel": "ui.ui_anel_evasao",
+   "logicalId": "ui_anel_evasao",
+   "arquivo": "ui/aneis/ui_anel_evasao.png",
+   "tipo": "anel/overlay isometrico",
+   "dimensoes": [
+    256,
+    128
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Anel elíptico creme/ciano tracejado com setas curvas de evasão 256×128. Uso: Sobreposição de estado Evasão / Manobra de Evasão."
+  },
+  {
+   "papel": "ui.ui_anel_alcance",
+   "logicalId": "ui_anel_alcance",
+   "arquivo": "ui/aneis/ui_anel_alcance.png",
+   "tipo": "anel/overlay isometrico",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Célula de alcance verde translúcida 128×64 com contorno. Uso: Sobreposição tática na grade isométrica (abaixo dos navios)."
+  },
+  {
+   "papel": "ui.ui_anel_bloqueio",
+   "logicalId": "ui_anel_bloqueio",
+   "arquivo": "ui/aneis/ui_anel_bloqueio.png",
+   "tipo": "anel/overlay isometrico",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Célula bloqueada: losango coral tracejado com X. Uso: Sobreposição tática na grade isométrica (abaixo dos navios)."
+  },
+  {
+   "papel": "ui.ui_anel_ameaca_hachura",
+   "logicalId": "ui_anel_ameaca_hachura",
+   "arquivo": "ui/aneis/ui_anel_ameaca_hachura.png",
+   "tipo": "anel/overlay isometrico",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Camada Mapa de Ameaça: célula violeta 128×64 com hachura diagonal (tiro direto). Uso: Sobreposição tática na grade isométrica (abaixo dos navios)."
+  },
+  {
+   "papel": "ui.ui_anel_ameaca_morteiro",
+   "logicalId": "ui_anel_ameaca_morteiro",
+   "arquivo": "ui/aneis/ui_anel_ameaca_morteiro.png",
+   "tipo": "anel/overlay isometrico",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Camada Mapa de Ameaça: célula violeta 128×64 com pontilhado (área 3×3 do Morteiro). Uso: Sobreposição tática na grade isométrica (abaixo dos navios)."
+  },
+  {
+   "papel": "ui.ui_anel_ameaca_fogo",
+   "logicalId": "ui_anel_ameaca_fogo",
+   "arquivo": "ui/aneis/ui_anel_ameaca_fogo.png",
+   "tipo": "anel/overlay isometrico",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Camada Mapa de Ameaça: halo âmbar/laranja com chama (piche/fogo). Uso: Sobreposição tática na grade isométrica (abaixo dos navios)."
+  },
+  {
+   "papel": "ui.ui_anel_contato",
+   "logicalId": "ui_anel_contato",
+   "arquivo": "ui/aneis/ui_anel_contato.png",
+   "tipo": "anel/overlay isometrico",
+   "dimensoes": [
+    128,
+    64
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Setor de contato (F3): losango de borda sólida amarelo-lanterna 128×64. Uso: Sobreposição tática na grade isométrica (abaixo dos navios)."
+  },
+  {
+   "papel": "ui.ui_marcador_angulo_frontal",
+   "logicalId": "ui_marcador_angulo_frontal",
+   "arquivo": "ui/selos/ui_marcador_angulo_frontal.png",
+   "tipo": "selo/marcador de angulo",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Marcador de ângulo frontal (neutro, creme). 96×96, forma + cor. Uso: Seta/arco de ângulo de tiro sobre o alvo e selo no HUD."
+  },
+  {
+   "papel": "ui.ui_marcador_angulo_flanco",
+   "logicalId": "ui_marcador_angulo_flanco",
+   "arquivo": "ui/selos/ui_marcador_angulo_flanco.png",
+   "tipo": "selo/marcador de angulo",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Marcador de ângulo lateral/flanco (âmbar, arco no flanco). 96×96, forma + cor. Uso: Seta/arco de ângulo de tiro sobre o alvo e selo no HUD."
+  },
+  {
+   "papel": "ui.ui_marcador_angulo_popa",
+   "logicalId": "ui_marcador_angulo_popa",
+   "arquivo": "ui/selos/ui_marcador_angulo_popa.png",
+   "tipo": "selo/marcador de angulo",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Marcador de ângulo de popa (âmbar, arco na popa). 96×96, forma + cor. Uso: Seta/arco de ângulo de tiro sobre o alvo e selo no HUD."
+  },
+  {
+   "papel": "ui.ui_selo_vigia_farol",
+   "logicalId": "ui_selo_vigia_farol",
+   "arquivo": "ui/selos/ui_selo_vigia_farol.png",
+   "tipo": "selo/marcador de angulo",
+   "dimensoes": [
+    360,
+    64
+   ],
+   "pivo": [
+    0,
+    0
+   ],
+   "ancora": "top_left",
+   "observacao": "Selo \"Vigia do Farol\" 360×64: placa azul-petróleo com borda dupla amarelo-lanterna e ícone farol+olho; espaço à direita para o texto de duração (engine). Uso: Selo no topo do Tabuleiro e do HUD quando o efeito está ativo."
+  },
+  {
+   "papel": "icone.icon_arma_canhao_leve.normal",
+   "logicalId": "icon_arma_canhao_leve_normal",
+   "arquivo": "ui/icones/icon_arma_canhao_leve_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_arma_canhao_leve",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_arma_canhao_leve.ativo",
+   "logicalId": "icon_arma_canhao_leve_ativo",
+   "arquivo": "ui/icones/icon_arma_canhao_leve_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_arma_canhao_leve",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_arma_canhao_leve.desabilitado",
+   "logicalId": "icon_arma_canhao_leve_desabilitado",
+   "arquivo": "ui/icones/icon_arma_canhao_leve_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_arma_canhao_leve",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_arma_caronada.normal",
+   "logicalId": "icon_arma_caronada_normal",
+   "arquivo": "ui/icones/icon_arma_caronada_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_arma_caronada",
+   "estado": "normal",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_arma_caronada.ativo",
+   "logicalId": "icon_arma_caronada_ativo",
+   "arquivo": "ui/icones/icon_arma_caronada_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_arma_caronada",
+   "estado": "ativo",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_arma_caronada.desabilitado",
+   "logicalId": "icon_arma_caronada_desabilitado",
+   "arquivo": "ui/icones/icon_arma_caronada_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_arma_caronada",
+   "estado": "desabilitado",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_arma_canhao_longo.normal",
+   "logicalId": "icon_arma_canhao_longo_normal",
+   "arquivo": "ui/icones/icon_arma_canhao_longo_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_arma_canhao_longo",
+   "estado": "normal",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_arma_canhao_longo.ativo",
+   "logicalId": "icon_arma_canhao_longo_ativo",
+   "arquivo": "ui/icones/icon_arma_canhao_longo_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_arma_canhao_longo",
+   "estado": "ativo",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_arma_canhao_longo.desabilitado",
+   "logicalId": "icon_arma_canhao_longo_desabilitado",
+   "arquivo": "ui/icones/icon_arma_canhao_longo_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_arma_canhao_longo",
+   "estado": "desabilitado",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_arma_morteiro.normal",
+   "logicalId": "icon_arma_morteiro_normal",
+   "arquivo": "ui/icones/icon_arma_morteiro_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_arma_morteiro",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_arma_morteiro.ativo",
+   "logicalId": "icon_arma_morteiro_ativo",
+   "arquivo": "ui/icones/icon_arma_morteiro_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_arma_morteiro",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_arma_morteiro.desabilitado",
+   "logicalId": "icon_arma_morteiro_desabilitado",
+   "arquivo": "ui/icones/icon_arma_morteiro_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_arma_morteiro",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_arma_tiro_corrente.normal",
+   "logicalId": "icon_arma_tiro_corrente_normal",
+   "arquivo": "ui/icones/icon_arma_tiro_corrente_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_arma_tiro_corrente",
+   "estado": "normal",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_arma_tiro_corrente.ativo",
+   "logicalId": "icon_arma_tiro_corrente_ativo",
+   "arquivo": "ui/icones/icon_arma_tiro_corrente_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_arma_tiro_corrente",
+   "estado": "ativo",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_arma_tiro_corrente.desabilitado",
+   "logicalId": "icon_arma_tiro_corrente_desabilitado",
+   "arquivo": "ui/icones/icon_arma_tiro_corrente_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_arma_tiro_corrente",
+   "estado": "desabilitado",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_skill_blindagem_reforcada.normal",
+   "logicalId": "icon_skill_blindagem_reforcada_normal",
+   "arquivo": "ui/icones/icon_skill_blindagem_reforcada_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_blindagem_reforcada",
+   "estado": "normal",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_skill_blindagem_reforcada.ativo",
+   "logicalId": "icon_skill_blindagem_reforcada_ativo",
+   "arquivo": "ui/icones/icon_skill_blindagem_reforcada_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_blindagem_reforcada",
+   "estado": "ativo",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_skill_blindagem_reforcada.desabilitado",
+   "logicalId": "icon_skill_blindagem_reforcada_desabilitado",
+   "arquivo": "ui/icones/icon_skill_blindagem_reforcada_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_blindagem_reforcada",
+   "estado": "desabilitado",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_skill_velas_corrida.normal",
+   "logicalId": "icon_skill_velas_corrida_normal",
+   "arquivo": "ui/icones/icon_skill_velas_corrida_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_velas_corrida",
+   "estado": "normal",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_skill_velas_corrida.ativo",
+   "logicalId": "icon_skill_velas_corrida_ativo",
+   "arquivo": "ui/icones/icon_skill_velas_corrida_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_velas_corrida",
+   "estado": "ativo",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_skill_velas_corrida.desabilitado",
+   "logicalId": "icon_skill_velas_corrida_desabilitado",
+   "arquivo": "ui/icones/icon_skill_velas_corrida_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_velas_corrida",
+   "estado": "desabilitado",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_skill_reparo_emergencia.normal",
+   "logicalId": "icon_skill_reparo_emergencia_normal",
+   "arquivo": "ui/icones/icon_skill_reparo_emergencia_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_reparo_emergencia",
+   "estado": "normal",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_skill_reparo_emergencia.ativo",
+   "logicalId": "icon_skill_reparo_emergencia_ativo",
+   "arquivo": "ui/icones/icon_skill_reparo_emergencia_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_reparo_emergencia",
+   "estado": "ativo",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_skill_reparo_emergencia.desabilitado",
+   "logicalId": "icon_skill_reparo_emergencia_desabilitado",
+   "arquivo": "ui/icones/icon_skill_reparo_emergencia_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_reparo_emergencia",
+   "estado": "desabilitado",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_skill_manobra_evasao.normal",
+   "logicalId": "icon_skill_manobra_evasao_normal",
+   "arquivo": "ui/icones/icon_skill_manobra_evasao_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_manobra_evasao",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_skill_manobra_evasao.ativo",
+   "logicalId": "icon_skill_manobra_evasao_ativo",
+   "arquivo": "ui/icones/icon_skill_manobra_evasao_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_manobra_evasao",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_skill_manobra_evasao.desabilitado",
+   "logicalId": "icon_skill_manobra_evasao_desabilitado",
+   "arquivo": "ui/icones/icon_skill_manobra_evasao_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_manobra_evasao",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_skill_barris_piche.normal",
+   "logicalId": "icon_skill_barris_piche_normal",
+   "arquivo": "ui/icones/icon_skill_barris_piche_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_barris_piche",
+   "estado": "normal",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_skill_barris_piche.ativo",
+   "logicalId": "icon_skill_barris_piche_ativo",
+   "arquivo": "ui/icones/icon_skill_barris_piche_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_barris_piche",
+   "estado": "ativo",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_skill_barris_piche.desabilitado",
+   "logicalId": "icon_skill_barris_piche_desabilitado",
+   "arquivo": "ui/icones/icon_skill_barris_piche_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_barris_piche",
+   "estado": "desabilitado",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_skill_cortina_fumaca.normal",
+   "logicalId": "icon_skill_cortina_fumaca_normal",
+   "arquivo": "ui/icones/icon_skill_cortina_fumaca_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_cortina_fumaca",
+   "estado": "normal",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_skill_cortina_fumaca.ativo",
+   "logicalId": "icon_skill_cortina_fumaca_ativo",
+   "arquivo": "ui/icones/icon_skill_cortina_fumaca_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_cortina_fumaca",
+   "estado": "ativo",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_skill_cortina_fumaca.desabilitado",
+   "logicalId": "icon_skill_cortina_fumaca_desabilitado",
+   "arquivo": "ui/icones/icon_skill_cortina_fumaca_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_cortina_fumaca",
+   "estado": "desabilitado",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_skill_brace.normal",
+   "logicalId": "icon_skill_brace_normal",
+   "arquivo": "ui/icones/icon_skill_brace_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_brace",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_skill_brace.ativo",
+   "logicalId": "icon_skill_brace_ativo",
+   "arquivo": "ui/icones/icon_skill_brace_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_brace",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_skill_brace.desabilitado",
+   "logicalId": "icon_skill_brace_desabilitado",
+   "arquivo": "ui/icones/icon_skill_brace_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_skill_brace",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_status_armadura.normal",
+   "logicalId": "icon_status_armadura_normal",
+   "arquivo": "ui/icones/icon_status_armadura_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_armadura",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_status_armadura.ativo",
+   "logicalId": "icon_status_armadura_ativo",
+   "arquivo": "ui/icones/icon_status_armadura_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_armadura",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_status_armadura.desabilitado",
+   "logicalId": "icon_status_armadura_desabilitado",
+   "arquivo": "ui/icones/icon_status_armadura_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_armadura",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_status_evasao.normal",
+   "logicalId": "icon_status_evasao_normal",
+   "arquivo": "ui/icones/icon_status_evasao_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_evasao",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_status_evasao.ativo",
+   "logicalId": "icon_status_evasao_ativo",
+   "arquivo": "ui/icones/icon_status_evasao_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_evasao",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_status_evasao.desabilitado",
+   "logicalId": "icon_status_evasao_desabilitado",
+   "arquivo": "ui/icones/icon_status_evasao_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_evasao",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_status_sobrecarga.normal",
+   "logicalId": "icon_status_sobrecarga_normal",
+   "arquivo": "ui/icones/icon_status_sobrecarga_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_sobrecarga",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_status_sobrecarga.ativo",
+   "logicalId": "icon_status_sobrecarga_ativo",
+   "arquivo": "ui/icones/icon_status_sobrecarga_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_sobrecarga",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_status_sobrecarga.desabilitado",
+   "logicalId": "icon_status_sobrecarga_desabilitado",
+   "arquivo": "ui/icones/icon_status_sobrecarga_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_sobrecarga",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_status_fogo.normal",
+   "logicalId": "icon_status_fogo_normal",
+   "arquivo": "ui/icones/icon_status_fogo_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_fogo",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_status_fogo.ativo",
+   "logicalId": "icon_status_fogo_ativo",
+   "arquivo": "ui/icones/icon_status_fogo_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_fogo",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_status_fogo.desabilitado",
+   "logicalId": "icon_status_fogo_desabilitado",
+   "arquivo": "ui/icones/icon_status_fogo_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_fogo",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_status_fumaca.normal",
+   "logicalId": "icon_status_fumaca_normal",
+   "arquivo": "ui/icones/icon_status_fumaca_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_fumaca",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_status_fumaca.ativo",
+   "logicalId": "icon_status_fumaca_ativo",
+   "arquivo": "ui/icones/icon_status_fumaca_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_fumaca",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_status_fumaca.desabilitado",
+   "logicalId": "icon_status_fumaca_desabilitado",
+   "arquivo": "ui/icones/icon_status_fumaca_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_fumaca",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_status_brace.normal",
+   "logicalId": "icon_status_brace_normal",
+   "arquivo": "ui/icones/icon_status_brace_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_brace",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_status_brace.ativo",
+   "logicalId": "icon_status_brace_ativo",
+   "arquivo": "ui/icones/icon_status_brace_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_brace",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_status_brace.desabilitado",
+   "logicalId": "icon_status_brace_desabilitado",
+   "arquivo": "ui/icones/icon_status_brace_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_brace",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_status_vigia_farol.normal",
+   "logicalId": "icon_status_vigia_farol_normal",
+   "arquivo": "ui/icones/icon_status_vigia_farol_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_vigia_farol",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_status_vigia_farol.ativo",
+   "logicalId": "icon_status_vigia_farol_ativo",
+   "arquivo": "ui/icones/icon_status_vigia_farol_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_vigia_farol",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_status_vigia_farol.desabilitado",
+   "logicalId": "icon_status_vigia_farol_desabilitado",
+   "arquivo": "ui/icones/icon_status_vigia_farol_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_vigia_farol",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_status_revelado.normal",
+   "logicalId": "icon_status_revelado_normal",
+   "arquivo": "ui/icones/icon_status_revelado_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_revelado",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_status_revelado.ativo",
+   "logicalId": "icon_status_revelado_ativo",
+   "arquivo": "ui/icones/icon_status_revelado_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_revelado",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_status_revelado.desabilitado",
+   "logicalId": "icon_status_revelado_desabilitado",
+   "arquivo": "ui/icones/icon_status_revelado_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_status_revelado",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_missao_posto_vigia.normal",
+   "logicalId": "icon_missao_posto_vigia_normal",
+   "arquivo": "ui/icones/icon_missao_posto_vigia_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_missao_posto_vigia",
+   "estado": "normal",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_missao_posto_vigia.ativo",
+   "logicalId": "icon_missao_posto_vigia_ativo",
+   "arquivo": "ui/icones/icon_missao_posto_vigia_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_missao_posto_vigia",
+   "estado": "ativo",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_missao_posto_vigia.desabilitado",
+   "logicalId": "icon_missao_posto_vigia_desabilitado",
+   "arquivo": "ui/icones/icon_missao_posto_vigia_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_missao_posto_vigia",
+   "estado": "desabilitado",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_missao_naufrago_sinalizador.normal",
+   "logicalId": "icon_missao_naufrago_sinalizador_normal",
+   "arquivo": "ui/icones/icon_missao_naufrago_sinalizador_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_missao_naufrago_sinalizador",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_missao_naufrago_sinalizador.ativo",
+   "logicalId": "icon_missao_naufrago_sinalizador_ativo",
+   "arquivo": "ui/icones/icon_missao_naufrago_sinalizador_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_missao_naufrago_sinalizador",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_missao_naufrago_sinalizador.desabilitado",
+   "logicalId": "icon_missao_naufrago_sinalizador_desabilitado",
+   "arquivo": "ui/icones/icon_missao_naufrago_sinalizador_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_missao_naufrago_sinalizador",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_missao_caixa_polvora.normal",
+   "logicalId": "icon_missao_caixa_polvora_normal",
+   "arquivo": "ui/icones/icon_missao_caixa_polvora_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_missao_caixa_polvora",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_missao_caixa_polvora.ativo",
+   "logicalId": "icon_missao_caixa_polvora_ativo",
+   "arquivo": "ui/icones/icon_missao_caixa_polvora_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_missao_caixa_polvora",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_missao_caixa_polvora.desabilitado",
+   "logicalId": "icon_missao_caixa_polvora_desabilitado",
+   "arquivo": "ui/icones/icon_missao_caixa_polvora_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_missao_caixa_polvora",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_missao_restos_blindagem.normal",
+   "logicalId": "icon_missao_restos_blindagem_normal",
+   "arquivo": "ui/icones/icon_missao_restos_blindagem_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_missao_restos_blindagem",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_missao_restos_blindagem.ativo",
+   "logicalId": "icon_missao_restos_blindagem_ativo",
+   "arquivo": "ui/icones/icon_missao_restos_blindagem_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_missao_restos_blindagem",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_missao_restos_blindagem.desabilitado",
+   "logicalId": "icon_missao_restos_blindagem_desabilitado",
+   "arquivo": "ui/icones/icon_missao_restos_blindagem_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_missao_restos_blindagem",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_farol_arquipelago_neutro.normal",
+   "logicalId": "icon_farol_arquipelago_neutro_normal",
+   "arquivo": "ui/icones/icon_farol_arquipelago_neutro_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_farol_arquipelago_neutro",
+   "estado": "normal",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_farol_arquipelago_neutro.ativo",
+   "logicalId": "icon_farol_arquipelago_neutro_ativo",
+   "arquivo": "ui/icones/icon_farol_arquipelago_neutro_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_farol_arquipelago_neutro",
+   "estado": "ativo",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_farol_arquipelago_neutro.desabilitado",
+   "logicalId": "icon_farol_arquipelago_neutro_desabilitado",
+   "arquivo": "ui/icones/icon_farol_arquipelago_neutro_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_farol_arquipelago_neutro",
+   "estado": "desabilitado",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_farol_arquipelago_corsarios.normal",
+   "logicalId": "icon_farol_arquipelago_corsarios_normal",
+   "arquivo": "ui/icones/icon_farol_arquipelago_corsarios_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_farol_arquipelago_corsarios",
+   "estado": "normal",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_farol_arquipelago_corsarios.ativo",
+   "logicalId": "icon_farol_arquipelago_corsarios_ativo",
+   "arquivo": "ui/icones/icon_farol_arquipelago_corsarios_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_farol_arquipelago_corsarios",
+   "estado": "ativo",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_farol_arquipelago_corsarios.desabilitado",
+   "logicalId": "icon_farol_arquipelago_corsarios_desabilitado",
+   "arquivo": "ui/icones/icon_farol_arquipelago_corsarios_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_farol_arquipelago_corsarios",
+   "estado": "desabilitado",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_farol_arquipelago_bucaneiros.normal",
+   "logicalId": "icon_farol_arquipelago_bucaneiros_normal",
+   "arquivo": "ui/icones/icon_farol_arquipelago_bucaneiros_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_farol_arquipelago_bucaneiros",
+   "estado": "normal",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_farol_arquipelago_bucaneiros.ativo",
+   "logicalId": "icon_farol_arquipelago_bucaneiros_ativo",
+   "arquivo": "ui/icones/icon_farol_arquipelago_bucaneiros_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_farol_arquipelago_bucaneiros",
+   "estado": "ativo",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_farol_arquipelago_bucaneiros.desabilitado",
+   "logicalId": "icon_farol_arquipelago_bucaneiros_desabilitado",
+   "arquivo": "ui/icones/icon_farol_arquipelago_bucaneiros_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_farol_arquipelago_bucaneiros",
+   "estado": "desabilitado",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_farol_arquipelago_disputado.normal",
+   "logicalId": "icon_farol_arquipelago_disputado_normal",
+   "arquivo": "ui/icones/icon_farol_arquipelago_disputado_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_farol_arquipelago_disputado",
+   "estado": "normal",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_farol_arquipelago_disputado.ativo",
+   "logicalId": "icon_farol_arquipelago_disputado_ativo",
+   "arquivo": "ui/icones/icon_farol_arquipelago_disputado_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_farol_arquipelago_disputado",
+   "estado": "ativo",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_farol_arquipelago_disputado.desabilitado",
+   "logicalId": "icon_farol_arquipelago_disputado_desabilitado",
+   "arquivo": "ui/icones/icon_farol_arquipelago_disputado_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_farol_arquipelago_disputado",
+   "estado": "desabilitado",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_farol_arquipelago_apagado.normal",
+   "logicalId": "icon_farol_arquipelago_apagado_normal",
+   "arquivo": "ui/icones/icon_farol_arquipelago_apagado_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_farol_arquipelago_apagado",
+   "estado": "normal",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_farol_arquipelago_apagado.ativo",
+   "logicalId": "icon_farol_arquipelago_apagado_ativo",
+   "arquivo": "ui/icones/icon_farol_arquipelago_apagado_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_farol_arquipelago_apagado",
+   "estado": "ativo",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_farol_arquipelago_apagado.desabilitado",
+   "logicalId": "icon_farol_arquipelago_apagado_desabilitado",
+   "arquivo": "ui/icones/icon_farol_arquipelago_apagado_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_farol_arquipelago_apagado",
+   "estado": "desabilitado",
+   "obrigatorio_f1": false,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_pa_disponivel.normal",
+   "logicalId": "icon_pa_disponivel_normal",
+   "arquivo": "ui/icones/icon_pa_disponivel_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_pa_disponivel",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_pa_disponivel.ativo",
+   "logicalId": "icon_pa_disponivel_ativo",
+   "arquivo": "ui/icones/icon_pa_disponivel_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_pa_disponivel",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_pa_disponivel.desabilitado",
+   "logicalId": "icon_pa_disponivel_desabilitado",
+   "arquivo": "ui/icones/icon_pa_disponivel_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_pa_disponivel",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_pa_gasto.normal",
+   "logicalId": "icon_pa_gasto_normal",
+   "arquivo": "ui/icones/icon_pa_gasto_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_pa_gasto",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_pa_gasto.ativo",
+   "logicalId": "icon_pa_gasto_ativo",
+   "arquivo": "ui/icones/icon_pa_gasto_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_pa_gasto",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_pa_gasto.desabilitado",
+   "logicalId": "icon_pa_gasto_desabilitado",
+   "arquivo": "ui/icones/icon_pa_gasto_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_pa_gasto",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_pa_movimento.normal",
+   "logicalId": "icon_pa_movimento_normal",
+   "arquivo": "ui/icones/icon_pa_movimento_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_pa_movimento",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_pa_movimento.ativo",
+   "logicalId": "icon_pa_movimento_ativo",
+   "arquivo": "ui/icones/icon_pa_movimento_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_pa_movimento",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_pa_movimento.desabilitado",
+   "logicalId": "icon_pa_movimento_desabilitado",
+   "arquivo": "ui/icones/icon_pa_movimento_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_pa_movimento",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_pa_sobrecarga.normal",
+   "logicalId": "icon_pa_sobrecarga_normal",
+   "arquivo": "ui/icones/icon_pa_sobrecarga_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_pa_sobrecarga",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_pa_sobrecarga.ativo",
+   "logicalId": "icon_pa_sobrecarga_ativo",
+   "arquivo": "ui/icones/icon_pa_sobrecarga_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_pa_sobrecarga",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_pa_sobrecarga.desabilitado",
+   "logicalId": "icon_pa_sobrecarga_desabilitado",
+   "arquivo": "ui/icones/icon_pa_sobrecarga_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_pa_sobrecarga",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_casco_inteiro.normal",
+   "logicalId": "icon_casco_inteiro_normal",
+   "arquivo": "ui/icones/icon_casco_inteiro_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_casco_inteiro",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_casco_inteiro.ativo",
+   "logicalId": "icon_casco_inteiro_ativo",
+   "arquivo": "ui/icones/icon_casco_inteiro_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_casco_inteiro",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_casco_inteiro.desabilitado",
+   "logicalId": "icon_casco_inteiro_desabilitado",
+   "arquivo": "ui/icones/icon_casco_inteiro_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_casco_inteiro",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_casco_danificado.normal",
+   "logicalId": "icon_casco_danificado_normal",
+   "arquivo": "ui/icones/icon_casco_danificado_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_casco_danificado",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_casco_danificado.ativo",
+   "logicalId": "icon_casco_danificado_ativo",
+   "arquivo": "ui/icones/icon_casco_danificado_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_casco_danificado",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_casco_danificado.desabilitado",
+   "logicalId": "icon_casco_danificado_desabilitado",
+   "arquivo": "ui/icones/icon_casco_danificado_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_casco_danificado",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_casco_critico.normal",
+   "logicalId": "icon_casco_critico_normal",
+   "arquivo": "ui/icones/icon_casco_critico_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_casco_critico",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_casco_critico.ativo",
+   "logicalId": "icon_casco_critico_ativo",
+   "arquivo": "ui/icones/icon_casco_critico_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_casco_critico",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_casco_critico.desabilitado",
+   "logicalId": "icon_casco_critico_desabilitado",
+   "arquivo": "ui/icones/icon_casco_critico_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_casco_critico",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_casco_afundado.normal",
+   "logicalId": "icon_casco_afundado_normal",
+   "arquivo": "ui/icones/icon_casco_afundado_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_casco_afundado",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_casco_afundado.ativo",
+   "logicalId": "icon_casco_afundado_ativo",
+   "arquivo": "ui/icones/icon_casco_afundado_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_casco_afundado",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_casco_afundado.desabilitado",
+   "logicalId": "icon_casco_afundado_desabilitado",
+   "arquivo": "ui/icones/icon_casco_afundado_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_casco_afundado",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_velame_inteiro.normal",
+   "logicalId": "icon_velame_inteiro_normal",
+   "arquivo": "ui/icones/icon_velame_inteiro_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_velame_inteiro",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_velame_inteiro.ativo",
+   "logicalId": "icon_velame_inteiro_ativo",
+   "arquivo": "ui/icones/icon_velame_inteiro_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_velame_inteiro",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_velame_inteiro.desabilitado",
+   "logicalId": "icon_velame_inteiro_desabilitado",
+   "arquivo": "ui/icones/icon_velame_inteiro_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_velame_inteiro",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_velame_danificado.normal",
+   "logicalId": "icon_velame_danificado_normal",
+   "arquivo": "ui/icones/icon_velame_danificado_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_velame_danificado",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_velame_danificado.ativo",
+   "logicalId": "icon_velame_danificado_ativo",
+   "arquivo": "ui/icones/icon_velame_danificado_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_velame_danificado",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_velame_danificado.desabilitado",
+   "logicalId": "icon_velame_danificado_desabilitado",
+   "arquivo": "ui/icones/icon_velame_danificado_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_velame_danificado",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_velame_critico.normal",
+   "logicalId": "icon_velame_critico_normal",
+   "arquivo": "ui/icones/icon_velame_critico_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_velame_critico",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_velame_critico.ativo",
+   "logicalId": "icon_velame_critico_ativo",
+   "arquivo": "ui/icones/icon_velame_critico_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_velame_critico",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_velame_critico.desabilitado",
+   "logicalId": "icon_velame_critico_desabilitado",
+   "arquivo": "ui/icones/icon_velame_critico_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_velame_critico",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "icone.icon_velame_rasgado.normal",
+   "logicalId": "icon_velame_rasgado_normal",
+   "arquivo": "ui/icones/icon_velame_rasgado_normal.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_velame_rasgado",
+   "estado": "normal",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado normal (contorno/preenchimento base)."
+  },
+  {
+   "papel": "icone.icon_velame_rasgado.ativo",
+   "logicalId": "icon_velame_rasgado_ativo",
+   "arquivo": "ui/icones/icon_velame_rasgado_ativo.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_velame_rasgado",
+   "estado": "ativo",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado ativo (moldura ciano + cunha + brilho)."
+  },
+  {
+   "papel": "icone.icon_velame_rasgado.desabilitado",
+   "logicalId": "icon_velame_rasgado_desabilitado",
+   "arquivo": "ui/icones/icon_velame_rasgado_desabilitado.png",
+   "tipo": "icone 96x96",
+   "dimensoes": [
+    96,
+    96
+   ],
+   "pivo": [
+    48,
+    48
+   ],
+   "ancora": "centro",
+   "icone_base": "icon_velame_rasgado",
+   "estado": "desabilitado",
+   "obrigatorio_f1": true,
+   "observacao": "Export 96×96 para uso a 48×48. Estado desabilitado (cinza #69777E)."
+  },
+  {
+   "papel": "vfx.disparo_direto",
+   "logicalId": "vfx_disparo_direto_sheet",
+   "arquivo": "vfx/vfx_disparo_direto_sheet.png",
+   "tipo": "folha de sprites VFX",
+   "dimensoes": [
+    1536,
+    256
+   ],
+   "pivo": [
+    128,
+    128
+   ],
+   "ancora": "centro do quadro",
+   "frames": 6,
+   "frame_size": [
+    256,
+    256
+   ],
+   "fps_sugerido": 12,
+   "loop": false,
+   "blend": "normal",
+   "observacao": "Disparo direto: clarão de boca de canhão (6 quadros) até a fumaça se dissipar. Grade horizontal 6×1; recortar quadros de 256×256 da esquerda para a direita. Demais VFX em ../vfx/."
+  },
+  {
+   "papel": "vfx.disparo_arco",
+   "logicalId": "vfx_disparo_arco_sheet",
+   "arquivo": "vfx/vfx_disparo_arco_sheet.png",
+   "tipo": "folha de sprites VFX",
+   "dimensoes": [
+    1536,
+    256
+   ],
+   "pivo": [
+    128,
+    128
+   ],
+   "ancora": "centro do quadro",
+   "frames": 6,
+   "frame_size": [
+    256,
+    256
+   ],
+   "fps_sugerido": 10,
+   "loop": false,
+   "blend": "normal",
+   "observacao": "Disparo em arco (Morteiro): projétil com rastro de fumaça e brilho, descendo em direção ao alvo (6 quadros). Grade horizontal 6×1; recortar quadros de 256×256 da esquerda para a direita. Demais VFX em ../vfx/."
+  },
+  {
+   "papel": "vfx.dano_casco",
+   "logicalId": "vfx_dano_casco_sheet",
+   "arquivo": "vfx/vfx_dano_casco_sheet.png",
+   "tipo": "folha de sprites VFX",
+   "dimensoes": [
+    1536,
+    256
+   ],
+   "pivo": [
+    128,
+    128
+   ],
+   "ancora": "centro do quadro",
+   "frames": 6,
+   "frame_size": [
+    256,
+    256
+   ],
+   "fps_sugerido": 12,
+   "loop": false,
+   "blend": "normal",
+   "observacao": "Dano ao Casco: estilhaços de madeira e fumaça no ponto de impacto (6 quadros). Grade horizontal 6×1; recortar quadros de 256×256 da esquerda para a direita. Demais VFX em ../vfx/."
+  },
+  {
+   "papel": "vfx.afundamento",
+   "logicalId": "vfx_afundamento_sheet",
+   "arquivo": "vfx/vfx_afundamento_sheet.png",
+   "tipo": "folha de sprites VFX",
+   "dimensoes": [
+    1536,
+    256
+   ],
+   "pivo": [
+    128,
+    128
+   ],
+   "ancora": "centro do quadro",
+   "frames": 6,
+   "frame_size": [
+    256,
+    256
+   ],
+   "fps_sugerido": 8,
+   "loop": false,
+   "blend": "normal",
+   "observacao": "Afundamento: casco inclina, entra na água com espuma e bolhas, mastros quebram e só restam destroços (6 quadros). Grade horizontal 6×1; recortar quadros de 256×256 da esquerda para a direita. Demais VFX em ../vfx/."
+  }
+ ]
+}

@@ -1,0 +1,377 @@
+{
+  "id": "slice_full_match",
+  "seed": 1,
+  "mapId": "layout_01",
+  "frotas": [
+    [
+      {
+        "shipId": "escuna",
+        "weaponIds": [
+          "canhao_leve"
+        ],
+        "skillIds": [
+          "manobra_evasao"
+        ]
+      },
+      {
+        "shipId": "escuna",
+        "weaponIds": [
+          "canhao_leve"
+        ],
+        "skillIds": [
+          "manobra_evasao"
+        ]
+      }
+    ],
+    [
+      {
+        "shipId": "escuna",
+        "weaponIds": [
+          "canhao_leve"
+        ],
+        "skillIds": []
+      },
+      {
+        "shipId": "escuna",
+        "weaponIds": [
+          "canhao_leve"
+        ],
+        "skillIds": []
+      }
+    ]
+  ],
+  "commands": [
+    {
+      "type": "MOVE_SHIP",
+      "payload": {
+        "shipId": "p0_escuna_1",
+        "path": [
+          {
+            "x": 4,
+            "y": 7
+          },
+          {
+            "x": 4,
+            "y": 6
+          },
+          {
+            "x": 4,
+            "y": 5
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      }
+    },
+    {
+      "type": "END_ACTIVATION",
+      "payload": {
+        "shipId": "p0_escuna_1"
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 0
+      }
+    },
+    {
+      "type": "MOVE_SHIP",
+      "payload": {
+        "shipId": "p1_escuna_1",
+        "path": [
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 3
+          }
+        ]
+      }
+    },
+    {
+      "type": "END_ACTIVATION",
+      "payload": {
+        "shipId": "p1_escuna_1"
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 1
+      }
+    },
+    {
+      "type": "DECLARE_ENGAGEMENT",
+      "payload": {
+        "shipId": "p0_escuna_1"
+      }
+    },
+    {
+      "type": "PLACE_SHIP",
+      "payload": {
+        "shipId": "p1_escuna_1",
+        "edge": "S",
+        "cell": {
+          "x": 5,
+          "y": 9
+        },
+        "proa": "E"
+      }
+    },
+    {
+      "type": "PLACE_SHIP",
+      "payload": {
+        "shipId": "p0_escuna_1",
+        "edge": "N",
+        "cell": {
+          "x": 5,
+          "y": 2
+        },
+        "proa": "S"
+      }
+    },
+    {
+      "type": "MOVE_SHIP",
+      "payload": {
+        "shipId": "p0_escuna_1",
+        "path": [
+          {
+            "x": 5,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 5
+          }
+        ]
+      }
+    },
+    {
+      "type": "FIRE_WEAPON",
+      "payload": {
+        "shipId": "p0_escuna_1",
+        "weaponSlot": 0,
+        "targetCell": {
+          "x": 5,
+          "y": 9
+        }
+      }
+    },
+    {
+      "type": "END_ACTIVATION",
+      "payload": {
+        "shipId": "p0_escuna_1"
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 0
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 1
+      }
+    },
+    {
+      "type": "FIRE_WEAPON",
+      "payload": {
+        "shipId": "p0_escuna_1",
+        "weaponSlot": 0,
+        "targetCell": {
+          "x": 5,
+          "y": 9
+        }
+      }
+    },
+    {
+      "type": "MOVE_SHIP",
+      "payload": {
+        "shipId": "p0_escuna_2",
+        "path": [
+          {
+            "x": 2,
+            "y": 7
+          },
+          {
+            "x": 1,
+            "y": 6
+          },
+          {
+            "x": 0,
+            "y": 5
+          },
+          {
+            "x": 0,
+            "y": 4
+          }
+        ]
+      }
+    },
+    {
+      "type": "END_ACTIVATION",
+      "payload": {
+        "shipId": "p0_escuna_2"
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 0
+      }
+    },
+    {
+      "type": "MOVE_SHIP",
+      "payload": {
+        "shipId": "p1_escuna_2",
+        "path": [
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": 4
+          }
+        ]
+      }
+    },
+    {
+      "type": "END_ACTIVATION",
+      "payload": {
+        "shipId": "p1_escuna_2"
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 1
+      }
+    },
+    {
+      "type": "DECLARE_ENGAGEMENT",
+      "payload": {
+        "shipId": "p0_escuna_2"
+      }
+    },
+    {
+      "type": "PLACE_SHIP",
+      "payload": {
+        "shipId": "p1_escuna_2",
+        "edge": "S",
+        "cell": {
+          "x": 5,
+          "y": 9
+        },
+        "proa": "E"
+      }
+    },
+    {
+      "type": "PLACE_SHIP",
+      "payload": {
+        "shipId": "p0_escuna_2",
+        "edge": "N",
+        "cell": {
+          "x": 5,
+          "y": 2
+        },
+        "proa": "S"
+      }
+    },
+    {
+      "type": "MOVE_SHIP",
+      "payload": {
+        "shipId": "p0_escuna_2",
+        "path": [
+          {
+            "x": 5,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 4
+          },
+          {
+            "x": 5,
+            "y": 5
+          }
+        ]
+      }
+    },
+    {
+      "type": "FIRE_WEAPON",
+      "payload": {
+        "shipId": "p0_escuna_2",
+        "weaponSlot": 0,
+        "targetCell": {
+          "x": 5,
+          "y": 9
+        }
+      }
+    },
+    {
+      "type": "END_ACTIVATION",
+      "payload": {
+        "shipId": "p0_escuna_2"
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 0
+      }
+    },
+    {
+      "type": "END_TURN",
+      "payload": {
+        "player": 1
+      }
+    },
+    {
+      "type": "FIRE_WEAPON",
+      "payload": {
+        "shipId": "p0_escuna_2",
+        "weaponSlot": 0,
+        "targetCell": {
+          "x": 5,
+          "y": 9
+        }
+      }
+    },
+    {
+      "type": "CONFIRM_RESULT",
+      "payload": {}
+    }
+  ],
+  "expect": {
+    "finalPhase": "RESULT",
+    "winner": 0,
+    "endReason": "FROTA_INIMIGA_ANULADA",
+    "round": 3,
+    "previewMatchesDeclaration": true,
+    "finalHash": "e3bd17c6f436df363ba99b4359c91ea7735216edd6ef512d0b6c122ae2b57c82"
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "1.0",
+  "gddVersion": "1.2",
+  "board": {
+    "size": 9,
+    "visionRadius": 3,
+    "fogVisionRadius": 1,
+    "missionInitial": 2,
+    "missionMax": 3,
+    "engagementDeclareRadius": 1,
+    "engagementPullRadius": 2
+  },
+  "arena": {
+    "size": 12,
+    "deployRows": 3,
+    "fogMaxWeaponRange": 4
+  },
+  "storm": {
+    "startRound": 8,
+    "ringsPerRound": 1,
+    "damage": 10,
+    "ignoresArmorDefenseBrace": true
+  },
+  "combat": {
+    "bracePerCharge": 4,
+    "powderFactor": 1.25,
+    "coveFactor": 0.75,
+    "angleFrontal": 1.0,
+    "angleLateral": 1.25,
+    "angleRear": 1.5
+  },
+  "ships": {
+    "escuna": {
+      "name": "Escuna",
+      "cost": 12,
+      "apBase": 6,
+      "hull": 28,
+      "sail": 6,
+      "boardMove": 4,
+      "slotsWeapons": 1,
+      "slotsSkills": 1
+    },
+    "caravela": {
+      "name": "Caravela",
+      "cost": 18,
+      "apBase": 5,
+      "hull": 42,
+      "sail": 6,
+      "boardMove": 3,
+      "slotsWeapons": 2,
+      "slotsSkills": 1
+    },
+    "fragata": {
+      "name": "Fragata",
+      "cost": 26,
+      "apBase": 6,
+      "hull": 58,
+      "sail": 5,
+      "boardMove": 3,
+      "slotsWeapons": 2,
+      "slotsSkills": 2
+    },
+    "galeao": {
+      "name": "Galeão",
+      "cost": 34,
+      "apBase": 4,
+      "hull": 86,
+      "sail": 4,
+      "boardMove": 2,
+      "slotsWeapons": 3,
+      "slotsSkills": 2
+    }
+  },
+  "weapons": {
+    "canhao_leve": {
+      "name": "Canhão Leve",
+      "cost": 4,
+      "apCost": 2,
+      "range": 5,
+      "damage": 12,
+      "kind": "DIRECT",
+      "requiresLoS": true,
+      "blockedBySmoke": false,
+      "ignoresArmor": false,
+      "ignoresAngle": false,
+      "push": 0,
+      "overload": 0,
+      "aoe": 1
+    },
+    "caronada": {
+      "name": "Caronada",
+      "cost": 6,
+      "apCost": 2,
+      "range": 2,
+      "damage": 22,
+      "kind": "DIRECT",
+      "requiresLoS": true,
+      "blockedBySmoke": false,
+      "ignoresArmor": false,
+      "ignoresAngle": false,
+      "push": 1,
+      "overload": 0,
+      "aoe": 1
+    },
+    "canhao_longo": {
+      "name": "Canhão Longo",
+      "cost": 8,
+      "apCost": 3,
+      "range": 8,
+      "damage": 24,
+      "kind": "DIRECT",
+      "requiresLoS": true,
+      "blockedBySmoke": true,
+      "ignoresArmor": false,
+      "ignoresAngle": false,
+      "push": 0,
+      "overload": 0,
+      "aoe": 1
+    },
+    "morteiro": {
+      "name": "Morteiro",
+      "cost": 10,
+      "apCost": 3,
+      "range": 8,
+      "damage": 18,
+      "kind": "ARC",
+      "requiresLoS": false,
+      "blockedBySmoke": false,
+      "ignoresArmor": true,
+      "ignoresAngle": true,
+      "push": 0,
+      "overload": 0,
+      "aoe": 3
+    },
+    "tiro_corrente": {
+      "name": "Tiro de Corrente",
+      "cost": 5,
+      "apCost": 2,
+      "range": 5,
+      "damage": 6,
+      "kind": "DIRECT",
+      "requiresLoS": true,
+      "blockedBySmoke": false,
+      "ignoresArmor": false,
+      "ignoresAngle": false,
+      "push": 0,
+      "overload": 2,
+      "aoe": 1
+    }
+  },
+  "skills": {
+    "blindagem_reforcada": {
+      "name": "Blindagem Reforçada",
+      "cost": 5,
+      "apCost": 0,
+      "type": "PASSIVE",
+      "armor": 4
+    },
+    "velas_de_corrida": {
+      "name": "Velas de Corrida",
+      "cost": 5,
+      "apCost": 0,
+      "type": "PASSIVE",
+      "boardMoveBonus": 1
+    },
+    "reparo_emergencia": {
+      "name": "Reparo de Emergência",
+      "cost": 5,
+      "apCost": 2,
+      "type": "ACTIVE",
+      "heal": 15,
+      "usesPerArena": 1,
+      "resetOnNewArena": true
+    },
+    "manobra_evasao": {
+      "name": "Manobra de Evasão",
+      "cost": 4,
+      "apCost": 1,
+      "type": "ACTIVE",
+      "defense": 3,
+      "usesPerTurn": 1,
+      "untilStartOfNextTurn": true
+    },
+    "cortina_fumaca": {
+      "name": "Cortina de Fumaça",
+      "cost": 5,
+      "apCost": 2,
+      "type": "ACTIVE",
+      "range": 4,
+      "aoe": 3,
+      "durationTurns": 2,
+      "blocksOnly": "canhao_longo"
+    },
+    "barris_piche": {
+      "name": "Barris de Piche",
+      "cost": 6,
+      "apCost": 2,
+      "type": "ACTIVE",
+      "range": 3,
+      "aoe": 3,
+      "maxActivePerShip": 1
+    }
+  },
+  "missions": {
+    "naufrago": {
+      "name": "Resgate de Náufrago",
+      "type": "COMBAT",
+      "apBonusFirstArenaTurn": 1,
+      "doesNotRaiseMoveCap": true
+    },
+    "polvora": {
+      "name": "Caixa de Suprimentos de Pólvora",
+      "type": "COMBAT",
+      "weaponDamageFactor": 1.25
+    },
+    "blindagem": {
+      "name": "Restos de Blindagem Flutuantes",
+      "type": "COMBAT",
+      "defense": 4
+    },
+    "posto_de_vigia": {
+      "name": "Posto de Vigia",
+      "type": "INFO",
+      "revealRounds": 2,
+      "startsNextRound": true,
+      "consumedInArena": false
+    }
+  },
+  "lighthouse": {
+    "enabled": true,
+    "center": {
+      "x": 4,
+      "y": 4
+    },
+    "effect": "vigia_farol",
+    "evaluateAt": "start_of_round_after_mission_spawn",
+    "requiresSoleOccupant": true,
+    "blockedByStorm": true,
+    "revealsPositions": true,
+    "revealsExecutedMoves": true,
+    "duration": "until_next_round_start",
+    "isMissionCard": false,
+    "excludesMissionSpawn": true
+  },
+  "terrain": {
+    "open": {},
+    "island": {
+      "blocksLoS": true,
+      "impassable": true
+    },
+    "cove": {
+      "longWeaponDamageFactor": 0.75
+    },
+    "reef": {
+      "boardExtraMoveCost": 1,
+      "arenaMoveCost": 2,
+      "sailDamageOnEnter": 1
+    },
+    "fog": {
+      "boardVisionRadius": 1,
+      "arenaMaxWeaponRange": 4
+    },
+    "wind": {
+      "boardBonusMove": 1
+    },
+    "storm": {}
+  },
+  "fire": {
+    "damage": 8,
+    "durationRounds": 2,
+    "aoe": 3,
+    "triggers": [
+      "morteiro"
+    ],
+    "maxOncePerRoundPerShip": true
+  },
+  "smoke": {
+    "aoe": 3,
+    "durationTurns": 2,
+    "blocksOnly": "canhao_longo"
+  },
+  "readingAids": {
+    "threatMapDefaultOn": false,
+    "threatMapOnlyNotActivatedEnemies": true,
+    "threatMapPredictsMovement": false,
+    "mesaAberta": true,
+    "engagementPreview": true
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0",
+  "source": "PLANO_EXECUCAO_TECNICA_v2.md Anexo A.1 (vetores 1-12) / GDD v1.2 §5.4 - subconjunto F1 (sem Armadura, sem Enseada)",
+  "vectors": [
+    { "id": "A1-01", "weapon": "canhao_leve", "baseDamage": 12, "angle": "FRONTAL", "powder": false, "evasion": false, "braceCharges": 0, "expectedFinal": 12, "expectedBraceConsumed": 0 },
+    { "id": "A1-02", "weapon": "canhao_leve", "baseDamage": 12, "angle": "LATERAL", "powder": false, "evasion": false, "braceCharges": 0, "expectedFinal": 15, "expectedBraceConsumed": 0 },
+    { "id": "A1-03", "weapon": "canhao_leve", "baseDamage": 12, "angle": "POPA",    "powder": false, "evasion": false, "braceCharges": 0, "expectedFinal": 18, "expectedBraceConsumed": 0 },
+    { "id": "A1-04", "weapon": "canhao_leve", "baseDamage": 12, "angle": "LATERAL", "powder": true,  "evasion": false, "braceCharges": 0, "expectedFinal": 18, "expectedBraceConsumed": 0 },
+    { "id": "A1-05", "weapon": "canhao_leve", "baseDamage": 12, "angle": "POPA",    "powder": true,  "evasion": false, "braceCharges": 0, "expectedFinal": 22, "expectedBraceConsumed": 0 },
+    { "id": "A1-06", "weapon": "canhao_leve", "baseDamage": 12, "angle": "LATERAL", "powder": false, "evasion": true,  "braceCharges": 2, "expectedFinal": 4,  "expectedBraceConsumed": 2 },
+    { "id": "A1-07", "weapon": "canhao_leve", "baseDamage": 12, "angle": "LATERAL", "powder": false, "evasion": true,  "braceCharges": 1, "expectedFinal": 8,  "expectedBraceConsumed": 1 },
+    { "id": "A1-08", "weapon": "canhao_leve", "baseDamage": 12, "angle": "FRONTAL", "powder": false, "evasion": true,  "braceCharges": 3, "expectedFinal": 0,  "expectedBraceConsumed": 3 },
+    { "id": "A1-09", "weapon": "morteiro",    "baseDamage": 18, "angle": "POPA",    "powder": false, "evasion": false, "braceCharges": 0, "expectedFinal": 18, "expectedBraceConsumed": 0 },
+    { "id": "A1-10", "weapon": "morteiro",    "baseDamage": 18, "angle": "LATERAL", "powder": true,  "evasion": false, "braceCharges": 0, "expectedFinal": 22, "expectedBraceConsumed": 0 },
+    { "id": "A1-11", "weapon": "morteiro",    "baseDamage": 18, "angle": "POPA",    "powder": true,  "evasion": true,  "braceCharges": 2, "expectedFinal": 11, "expectedBraceConsumed": 2 },
+    { "id": "A1-12", "weapon": "canhao_leve", "baseDamage": 12, "angle": "FRONTAL", "powder": false, "evasion": false, "braceCharges": 1, "expectedFinal": 8,  "expectedBraceConsumed": 1 }
+  ]
+}
